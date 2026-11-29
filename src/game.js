@@ -216,9 +216,37 @@ export function boom(x, y, r, col) {
   if (col) puff(x, y, 8, { c: hex(col), s0: 80, s1: 260, l0: .8, l1: 1.4, z0: 3, z1: 6, drag: 2, z: 10, vz0: 120, vz1: 320, grav: 700 });
 }
 
+/* ---------- saved run ----------
+   The run is saved in this browser (localStorage) every time you are in the garage: on arrival and after every
+   buy, reroll, lock or repair. 'Verder rijden' on the menu puts you back in that garage. Dying deletes the save;
+   leaving mid-lap (main menu, closing the tab) keeps the last garage save, so that lap is simply replayed. */
+const SAVE_KEY = 'ottokeirkhof-run', SAVE_V = 1;
+export function saveRun() {
+  if (G.state !== 'shop' || !G.P) return;
+  const sv = { v: SAVE_V, t: Date.now(), car: CARS.indexOf(G.car), wave: G.wave, retry: !!G.retry, scrap: G.scrap, score: G.score, wrecks: G.wrecks,
+    bestDrift: G.bestDrift, build: G.build, offer: G.offer, rerollCost: G.rerollCost, hp: G.P.hp, nitro: G.P.nitro, towerPos: G.towerPos, side: G.crane ? G.crane.side : 0 };
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(sv)) } catch (e) { }
+}
+export function loadRun() {
+  try { const sv = JSON.parse(localStorage.getItem(SAVE_KEY)); if (sv && sv.v === SAVE_V && CARS[sv.car] && sv.wave >= 1) return sv } catch (e) { }
+  return null;
+}
+export function clearRun() { try { localStorage.removeItem(SAVE_KEY) } catch (e) { } }
+export function resumeRun(sv = loadRun()) {
+  if (!sv) return false;
+  start(CARS.indexOf(CARS[sv.car]), true);
+  G.build = {}; for (const [k, b] of Object.entries(sv.build || {})) if (b && PART[b.id] && ALL_SLOTS.includes(k)) G.build[k] = { id: b.id, lvl: clamp(b.lvl | 0, 1, PART[b.id].max) };
+  recompute();
+  Object.assign(G, { wave: sv.wave, retry: !!sv.retry, scrap: Math.max(0, sv.scrap | 0), score: sv.score | 0, wrecks: sv.wrecks | 0, bestDrift: sv.bestDrift | 0, towerPos: sv.towerPos || null });
+  G.offer = (sv.offer || []).filter(it => it && PART[it.id]); G.rerollCost = sv.rerollCost || Math.round(2 * priceScale()) + G.wave;
+  G.P.hp = clamp(sv.hp || G.S.maxhp, 1, G.S.maxhp); G.P.nitro = clamp(sv.nitro ?? .6, 0, 1);
+  G.crane = { st: 'idle', t: 20, side: sv.side || 0, a: CRANE.rest[sv.side || 0], R: 900, hit: new Set() };
+  makeObs(); G.state = 'shop'; G.on.shop && G.on.shop();
+  return true;
+}
 /* ---------- run flow ---------- */
-export function start(i) {
-  const c = CARS[i];
+export function start(i, resuming) {
+  const c = CARS[i]; if (!resuming) clearRun(); // a new run replaces any saved one
   G.S = null; G.P = null;
   G.car = c; G.build = Object.fromEntries(Object.entries(c.build).map(([k, v]) => [k, { id: v[0], lvl: v[1] }]));
   recompute();
@@ -229,7 +257,7 @@ export function start(i) {
   Object.assign(G, { wave: 0, scrap: 0, score: 0, wrecks: 0, bestDrift: 0, offer: [], retry: false });
   Object.assign(G.drift, { on: false, pts: 0, mult: 1, heat: 0, off: 0 });
   G.towerPos = null; makeGround(); G.cam.x = G.P.x; G.cam.y = G.P.y;
-  nextWave();
+  if (!resuming) nextWave();
 }
 export function nextWave() {
   if (!G.retry) G.wave++; G.retry = false; G.hoseCd = 0; G.filling = false; G.driftScrap = 0; G.fuel = G.tank; G.pump = null; G.pumpNext = null; G.pumpT = Math.random() < G.S.pumpChance ? PUMP_FIRST : Infinity; G.cans = []; G.spawnT = 1.2; G.state = 'play'; G.startT = START_T; G.enemies = []; G.pend = []; G.ebul = []; makeObs(); // new field layout every lap (ramps only on some laps); pumps only show up some laps (S.pumpChance)
@@ -310,6 +338,7 @@ function endWave(quit) {
   G.banner = { s: ['outOfFuel'], sub: ['garageOpen'], id: Math.random() };
 }
 function die() {
+  clearRun(); // a wrecked run can't be continued
   G.state = 'dead'; G.clearT = 1.6; const P = G.P;
   boom(P.x, P.y, 50, P.car.color); boom(P.x + 20, P.y - 10, 30); G.shake = 24;
 }
@@ -438,22 +467,22 @@ function roll() {
   }
   return out;
 }
-function openShop() { G.state = 'shop'; G.rerollCost = Math.round(2 * priceScale()) + G.wave; G.offer = roll(); G.on.shop && G.on.shop() }
+function openShop() { G.state = 'shop'; G.rerollCost = Math.round(2 * priceScale()) + G.wave; G.offer = roll(); saveRun(); G.on.shop && G.on.shop() }
 export function buy(i) {
   const it = G.offer[i]; if (!it || it.sold || !canOffer(it)) return false;
   const p = price(it); if (p > G.scrap) return false;
   const d = PART[it.id], cur = G.build[d.slot];
   G.scrap -= p; it.sold = true; it.locked = false;
   G.build[d.slot] = { id: it.id, lvl: targetLvl(it) };
-  recompute();
+  recompute(); saveRun();
   return true;
 }
 export function repair() {
   const c = repairCost(); if (G.scrap < c || G.P.hp >= G.S.maxhp) return false;
-  G.scrap -= c; G.P.hp = Math.min(G.S.maxhp, G.P.hp + G.S.maxhp * .5); return true;
+  G.scrap -= c; G.P.hp = Math.min(G.S.maxhp, G.P.hp + G.S.maxhp * .5); saveRun(); return true;
 }
-export function toggleLock(i) { const it = G.offer[i]; if (it && !it.sold) it.locked = !it.locked }
-export function reroll() { if (G.scrap < G.rerollCost) return; G.scrap -= G.rerollCost; G.rerollCost++; G.offer = roll() }
+export function toggleLock(i) { const it = G.offer[i]; if (it && !it.sold) it.locked = !it.locked; saveRun() }
+export function reroll() { if (G.scrap < G.rerollCost) return; G.scrap -= G.rerollCost; G.rerollCost++; G.offer = roll(); saveRun() }
 
 /* ---------- update ---------- */
 const K = (...c) => c.some(k => G.keys[k]);

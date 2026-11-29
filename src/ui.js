@@ -1,4 +1,5 @@
 // DOM side: loading screen, language picker, menus, garage, game over, HUD, floating numbers.
+import { loadRun, clearRun } from './game.js';
 import { G, CRANE, START_T, OPTS, saveOpts, quitLap, PUMP_RESERVE, price, lvlOf, targetLvl, tierOf, nameOf, descOf, buy, reroll, toggleLock, nextWave, fmt, fmtL, repair, repairCost } from './game.js';
 import { CARS, PART, SLOTS, ALL_SLOTS, TAGC, PACKS, WSTAT } from './data.js';
 import { garageView, garageSet, garageFrame } from './scene.js';
@@ -50,6 +51,14 @@ export function buildMenu(p) {
   $('title').innerHTML = logo ? `<img src="${logo}" alt="${esc(t('title'))}">` : esc(t('title'));
   if (A.menuBg) $('menu').style.backgroundImage = `linear-gradient(rgba(20,21,25,.58),rgba(20,21,25,.72) 45%,rgba(20,21,25,.9)),url(${A.menuBg.src})`;
   set($('bestLine'), best ? t('best', { lap: best.wave, score: fmt(best.score) }) : t('pick'));
+  // a saved run: continue it, or abort it (second click confirms); until then the car cards are locked
+  const sv = loadRun(), cp = $('contPanel');
+  $('menu').classList.toggle('hasSave', !!sv); cp.hidden = !sv;
+  if (sv) {
+    const nm = L().cars[CARS[sv.car].id][0], when = new Date(sv.t || Date.now());
+    cp.innerHTML = `<div class="ctxt"><span class="lbl">${esc(t('contTitle'))}</span><b>${esc(nm)}</b><span>${esc(t('contLine', { n: sv.wave, s: fmt(sv.scrap), w: fmt(sv.wrecks) }))}</span><small>${esc(when.toLocaleString('nl-BE', { dateStyle: 'medium', timeStyle: 'short' }))}</small></div>
+      <div class="cbtns"><button class="btn" id="contGo">▶ ${esc(t('contGo'))}</button><button class="btn alt warnb" id="contAbort">${esc(t('contAbort'))}</button></div>`;
+  }
   const C = L().cars;
   $('cars').innerHTML = CARS.map((c, i) => `
     <button class="car" data-i="${i}">
@@ -217,8 +226,18 @@ export function showOver() {
   show('over');
 }
 
-export function wire(onStart, onMenu, onLang) {
-  $('cars').addEventListener('click', ev => { const b = ev.target.closest('.car'); if (b) onStart(+b.dataset.i) });
+export function wire(onStart, onMenu, onLang, onResume) {
+  $('cars').addEventListener('click', ev => {
+    const b = ev.target.closest('.car'); if (!b) return;
+    if (loadRun()) { const cp = $('contPanel'); cp.classList.remove('nudge'); void cp.offsetWidth; cp.classList.add('nudge'); return } // decide on the saved run first
+    onStart(+b.dataset.i);
+  });
+  $('contPanel').addEventListener('click', ev => {
+    if (ev.target.closest('#contGo')) { onResume(); return }
+    const ab = ev.target.closest('#contAbort'); if (!ab) return;
+    if (!ab.classList.contains('sure')) { ab.classList.add('sure'); ab.textContent = t('contSure'); return }
+    clearRun(); buildMenu();
+  });
   const act = (ev, card) => {
     const lk = ev.target.closest('.lockbtn');
     if (lk) { toggleLock(+lk.dataset.lock); renderShop(); return }

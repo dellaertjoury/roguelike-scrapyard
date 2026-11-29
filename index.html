@@ -178,7 +178,9 @@ html,body{margin:0;height:100%;background:#9fcf7e;color:var(--ink);font:16px/1.4
 /* main menu fills big screens: wider column, vertically centred, bigger cards and type */
 /* main menu: sized from the viewport (no scrolling). A 5-row grid where the car row takes whatever height is left;
    type scales with min(vw, vh) so short-wide and tall-narrow screens both fit. Only below ~560px tall does it scroll. */
-#menu{display:grid;grid-template-rows:auto auto minmax(250px,1fr) auto auto;justify-items:center;align-content:stretch;gap:clamp(6px,1.5vh,20px);padding:clamp(10px,2.4vh,34px) clamp(12px,3vw,44px);box-sizing:border-box}
+#menu{display:grid;grid-template-rows:auto auto minmax(250px,1fr) auto auto;}
+#menu.hasSave{grid-template-rows:auto auto auto minmax(220px,1fr) auto auto}
+#menu{justify-items:center;align-content:stretch;gap:clamp(6px,1.5vh,20px);padding:clamp(10px,2.4vh,34px) clamp(12px,3vw,44px);box-sizing:border-box}
 #menu>*,#settings.menubg>*{width:min(1720px,100%)}#settings.menubg>.opts{width:min(720px,94vw)}#settings.menubg>.row{width:auto}
 #settings>:first-child{margin-top:auto}#settings>:last-child{margin-bottom:auto}
 #menu .menuhead h1 img{max-height:clamp(64px,15vh,200px)}
@@ -400,6 +402,16 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
 .slotgrid{margin:6px 0 0}.slotgrid .chip .tip{top:calc(100% + 8px);bottom:auto}
 .bp3d canvas{inset:-4% -10% 0;width:120%;height:104%;pointer-events:none}
 .bptitle{position:relative;left:auto;top:auto}
+/* saved run panel on the main menu */
+.contp{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;border-radius:12px;background:rgba(28,29,33,.9);box-shadow:inset 0 0 0 2px #ffc23d,0 8px 24px rgba(0,0,0,.4);box-sizing:border-box}
+.contp[hidden]{display:none}
+.contp .ctxt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;min-width:0}.contp .ctxt .lbl{flex-basis:100%;color:#ffc23d}
+.contp b{font:800 clamp(18px,1.5vw,26px) Rubik,sans-serif;color:#fff}.contp span{color:#e8e2d6;font-weight:600}.contp small{color:rgba(255,255,255,.5)}
+.contp .cbtns{display:flex;gap:10px;flex:none}.contp .warnb.sure{background:#c8321f;color:#fff}
+#menu.hasSave .car{opacity:.55;filter:saturate(.6)}#menu.hasSave .car:hover{opacity:.8}
+.contp.nudge{animation:nudge .45s}@keyframes nudge{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media(max-width:700px){.contp{flex-direction:column;align-items:stretch}.contp .cbtns>*{flex:1}}
+#menu.hasSave .pack>.d{display:none}
 </style>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
@@ -441,6 +453,7 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
   <div class="ov" id="menu">
     <div class="menuhead"><h1 id="title">Ottokeirkhof</h1><button class="btn alt gear" id="mSettings" aria-label="Settings">⚙ <span data-i18n="settings">Settings</span></button></div>
     <p class="sub" id="bestLine"></p>
+    <div class="contp" id="contPanel" hidden></div>
     <div class="grid3" id="cars"></div>
     <div id="packs"></div>
     <div class="keys">

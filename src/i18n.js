@@ -12,6 +12,7 @@ const T = {
     best: 'Jen beste: toertje {lap}, {score} punten. Amaai!', startsWith: 'Begint mee {w}', lang: 'Toale',
     stat: ['Rap', 'Grip', 'Pantser', 'Rammen'],
     k_drive: 'rijen', k_hb: 'andrem, ouen vo te slieren', k_nitro: "nitro, slieren vult 't were", k_pause: 'efkes stille',
+    contTitle: 'Je run lopt nog', contLine: 'In de garasje na toertje {n} · {s} schroot · {w} wrakken', contGo: 'Verder rijden', contAbort: 'Run afbreken', contSure: 'Zeker? Klik nog e keer',
     k_tip: 'Slieren maakt je geweren ette: tot +80% rapper skietn.',
     hull: 'Karkasse', nitro: 'Nitro', heat: 'Ette', heatPct: 'Ette · +{p}% rapper skietn', lap: '{n}e TOERTJE', lapShort: 'TOERTJE', go: 'VOLLE GAS!', scrap: 'Schroot',
     wrecks: '{n} kassé', drift: 'Slieren', driftPill: 'SLIEREN', kmh: 'KM/U', boss: 'De Pikdorser',
