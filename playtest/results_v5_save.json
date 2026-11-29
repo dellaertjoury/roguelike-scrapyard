@@ -1,0 +1,1241 @@
+{
+ "saveBytes": 444,
+ "roundtrip": {
+  "menu": {
+   "state": "menu",
+   "contHidden": false,
+   "hasSave": true,
+   "text": "JE RUN LOPT NOG\nRoestbak\nIn de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken\n29 nov 2026, 18:12\n\u25b6 Verder rijden\nRun afbreken"
+  },
+  "cardClick": {
+   "state": "menu",
+   "nudge": true,
+   "save": true
+  },
+  "diff": {},
+  "state": "shop",
+  "shopVisible": true,
+  "tower_matches_pos": true,
+  "title": "Garasje \u00b7 toertje 1 overleefd",
+  "before": {
+   "wave": 1,
+   "scrap": 485,
+   "hp": 37.25,
+   "nitro": 0.33,
+   "side": 1,
+   "rerollCost": 4,
+   "towerPos": {
+    "x": 1655.4663152932726,
+    "y": 1076.1837559864098
+   }
+  },
+  "offer_before": [
+   {
+    "id": "saw",
+    "tier": 1,
+    "locked": true
+   },
+   {
+    "id": "magnet",
+    "tier": 1
+   },
+   {
+    "id": "flame",
+    "tier": 1,
+    "locked": true
+   },
+   {
+    "id": "tank",
+    "tier": 1
+   },
+   {
+    "id": "plow",
+    "tier": 1
+   }
+  ],
+  "offer_after": [
+   {
+    "id": "saw",
+    "tier": 1,
+    "locked": true
+   },
+   {
+    "id": "magnet",
+    "tier": 1
+   },
+   {
+    "id": "flame",
+    "tier": 1,
+    "locked": true
+   },
+   {
+    "id": "tank",
+    "tier": 1
+   },
+   {
+    "id": "plow",
+    "tier": 1
+   }
+  ]
+ },
+ "continueLap": {
+  "waveAfterGo": 2,
+  "state": "pause",
+  "enemies": 2,
+  "firstSpawn": 3.23,
+  "fuel": 25.3,
+  "tower": [
+   1655.4663152932726,
+   1076.1837559864098
+  ],
+  "towerPos": {
+   "x": 1655.4663152932726,
+   "y": 1076.1837559864098
+  },
+  "craneSide": 1,
+  "nan": false,
+  "save_still_garage": 1
+ },
+ "midLapReload": {
+  "midLap": {
+   "wave": 2,
+   "scrap": 497,
+   "hp": 10.25,
+   "wrecks": 10
+  },
+  "resumed": {
+   "state": "shop",
+   "wave": 1,
+   "scrap": 485,
+   "hp": 37.25,
+   "wrecks": 5,
+   "title": "Garasje \u00b7 toertje 1 overleefd"
+  }
+ },
+ "pauseToMenu": {
+  "hint": "Hoofdmenu | Garasje: 't toertje stopt hier, je schroot blijft. Hoofdmenu: je run es kwijt.",
+  "state": "menu",
+  "contShown": true,
+  "save": 1
+ },
+ "quitLapReload": {
+  "waveBefore": 1,
+  "waveAfter": 2,
+  "retry": true,
+  "state": "shop",
+  "scrapDelta": 0,
+  "offerBefore": "saw1,magnet1,flame1,tank1,plow1",
+  "offerAfter": "saw1,flame1,ballast1,rounds1,bullbar1",
+  "rerollCostBefore": 4,
+  "rerollCostAfter": 4,
+  "saveRetry": true,
+  "resumedTitle": "Garasje \u00b7 toertje 2 afgebroken",
+  "resumedRetry": true,
+  "waveAfterGo": 2
+ },
+ "freeReroll": {
+  "scrapSpent": 0,
+  "waveStart": 2,
+  "waveEnd": 2,
+  "distinctOffers": 10,
+  "secondsPerReroll": 2.9,
+  "rerollCost": 4
+ },
+ "rerollBuyReload": {
+  "before": {
+   "o0": "saw,flame,v8,bullbar,ballast",
+   "o1": "saw,flame,cooler,slicks,plate",
+   "s1": 196,
+   "scrapAfterBuy": 168,
+   "bought": true,
+   "build": "{\"turret\":{\"id\":\"mg\",\"lvl\":1},\"trunk\":{\"id\":\"scrapbin\",\"lvl\":1},\"sides\":{\"id\":\"saw\",\"lvl\":1}}"
+  },
+  "after": {
+   "offer": "saw,flame,cooler,slicks,plate",
+   "scrap": 168,
+   "build": "{\"turret\":{\"id\":\"mg\",\"lvl\":1},\"trunk\":{\"id\":\"scrapbin\",\"lvl\":1},\"sides\":{\"id\":\"saw\",\"lvl\":1}}",
+   "sold0": true
+  },
+  "reroll_undone": false,
+  "buy_kept": true
+ },
+ "abort": {
+  "afterOne": {
+   "txt": "Zeker? Klik nog e keer",
+   "save": true
+  },
+  "afterTwo": {
+   "save": false,
+   "hidden": true,
+   "hasSave": false
+  },
+  "carStarts": {
+   "state": "play",
+   "car": "hearse",
+   "wave": 1
+  }
+ },
+ "death": {
+  "hadSave": true,
+  "stateAfterHit": "dead",
+  "final": "over",
+  "saveAfter": null,
+  "menuContHidden": true
+ },
+ "deathOnEmptyFrame": {
+  "stateAfterFrame": "clear",
+  "final": "shop",
+  "hp": 15,
+  "save": true
+ },
+ "corrupt": {
+  "garbage": {
+   "panel": false,
+   "text": "",
+   "newErrors": []
+  },
+  "jsonString": {
+   "panel": false,
+   "text": "",
+   "newErrors": []
+  },
+  "null": {
+   "panel": false,
+   "text": "",
+   "newErrors": []
+  },
+  "array": {
+   "panel": false,
+   "text": "",
+   "newErrors": []
+  },
+  "empty": {
+   "panel": false,
+   "text": "",
+   "newErrors": []
+  },
+  "wrongVersion": {
+   "panel": false,
+   "text": "",
+   "newErrors": []
+  },
+  "noVersion": {
+   "panel": false,
+   "text": "",
+   "newErrors": []
+  },
+  "unknownParts": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 37.25,
+    "maxhp": 175,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 1,
+    "build": "roof",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 1,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 531.6250836772791,
+     "y": 1235.7884225307032,
+     "hp": 37.25,
+     "nan": false,
+     "enemies": 2,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "carOutOfRange": {
+   "panel": false,
+   "text": "",
+   "newErrors": []
+  },
+  "carNegative": {
+   "panel": false,
+   "text": "",
+   "newErrors": []
+  },
+  "carString": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 37.25,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 607.9175001868348,
+     "y": 1170.2567378955775,
+     "hp": 37.25,
+     "nan": false,
+     "enemies": 1,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "carFloat": {
+   "panel": false,
+   "text": "",
+   "newErrors": []
+  },
+  "negativeScrap": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 -500 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 0,
+    "hp": 37.25,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 597.7616265648626,
+     "y": 1220.59334230029,
+     "hp": 37.25,
+     "nan": false,
+     "enemies": 1,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "scrapString": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 NaN schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 0,
+    "hp": 37.25,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 599.6670384183482,
+     "y": 1216.401416140838,
+     "hp": 37.25,
+     "nan": false,
+     "enemies": 1,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "scrapHuge": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 1.000.000.000.000 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 0,
+    "hp": 37.25,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 666.3256536995009,
+     "y": 1270.3904335076088,
+     "hp": 37.25,
+     "nan": false,
+     "enemies": 1,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "wave0": {
+   "panel": false,
+   "text": "",
+   "newErrors": []
+  },
+  "waveString": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 5 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": "5",
+    "waveType": "string",
+    "scrap": 485,
+    "hp": 37.25,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 5 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 6,
+     "x": 636.7948461772419,
+     "y": 1218.1329336841225,
+     "hp": 31.597648771161758,
+     "nan": false,
+     "enemies": 10,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "waveHuge": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 100000 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 100000,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 37.25,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 100000 overleefd",
+    "played": {
+     "state": "over",
+     "wave": 100001,
+     "x": 618.3751072287137,
+     "y": 1294.0683961918548,
+     "hp": 0,
+     "nan": false,
+     "enemies": 72,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "offerString": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "menu",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 100,
+    "maxhp": 100,
+    "nitro": 0.6,
+    "rerollCost": 0,
+    "nOffer": 0,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": null,
+    "crA": null,
+    "shopShown": false,
+    "cards": 0,
+    "rerollBtn": "Reroll",
+    "title": "Garage"
+   },
+   "newErrors": [
+    "(sv.offer || []).filter is not a function"
+   ]
+  },
+  "offerObject": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "menu",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 100,
+    "maxhp": 100,
+    "nitro": 0.6,
+    "rerollCost": 0,
+    "nOffer": 0,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": null,
+    "crA": null,
+    "shopShown": false,
+    "cards": 0,
+    "rerollBtn": "Reroll",
+    "title": "Garage"
+   },
+   "newErrors": [
+    "(sv.offer || []).filter is not a function"
+   ]
+  },
+  "buildString": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 37.25,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 585.6538327069061,
+     "y": 1230.3769944731305,
+     "hp": 30.961851298048284,
+     "nan": false,
+     "enemies": 1,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "buildNull": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 37.25,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 601.2006448910766,
+     "y": 1176.1874973702263,
+     "hp": 25.929937205988885,
+     "nan": false,
+     "enemies": 2,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "hpString": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": "abc",
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 600.0846304487679,
+     "y": 1216.18050748127,
+     "hp": NaN,
+     "nan": true,
+     "enemies": 1,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "hpZero": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 100,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 617.4763479069869,
+     "y": 1293.6057259600245,
+     "hp": 100,
+     "nan": false,
+     "enemies": 1,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "hpHuge": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 100,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 598.7639132968282,
+     "y": 1290.6393283050302,
+     "hp": 100,
+     "nan": false,
+     "enemies": 1,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "hpNegative": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 1,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 592.652038888948,
+     "y": 1225.1043614746668,
+     "hp": 1,
+     "nan": false,
+     "enemies": 1,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "nitroString": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 37.25,
+    "maxhp": 100,
+    "nitro": "x",
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 687.0104899830575,
+     "y": 1262.1578429700883,
+     "hp": 37.25,
+     "nan": true,
+     "enemies": 1,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": [
+    "Error: <g> attribute transform: Expected number, \"rotate(NaN 48 50)\".",
+    "Error: <g> attribute transform: Expected number, \"rotate(NaN 48 50)\".",
+    "Error: <g> attribute transform: Expected number, \"rotate(NaN 48 50)\".",
+    "Error: <g> attribute transform: Expected number, \"rotate(NaN 48 50)\"."
+   ]
+  },
+  "towerBad": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 37.25,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": "a",
+     "y": null
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 699.9288105595059,
+     "y": 1244.0836212356937,
+     "hp": 37.25,
+     "nan": false,
+     "enemies": 2,
+     "enemyNan": true,
+     "towerObs": [
+      [
+       "a",
+       null
+      ]
+     ]
+    }
+   },
+   "newErrors": [
+    "THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The \"position\" attribute is likely to have NaN values. BufferGeometry"
+   ]
+  },
+  "towerNull": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 37.25,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1642.7160818095674,
+     "y": 323.75497681003054
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 601.5696385395313,
+     "y": 1216.0818535088376,
+     "hp": 37.25,
+     "nan": false,
+     "enemies": 1,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1642.7160818095674,
+       323.75497681003054
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "towerOutside": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "clickErr": "Page.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"#contGo\")\n    - locator reso",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 37.25,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": -500,
+     "y": 5000
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 659.1513433088485,
+     "y": 1275.0208313888904,
+     "hp": 37.25,
+     "nan": false,
+     "enemies": 1,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       -500,
+       5000
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "side5": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "clickErr": "Page.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"#contGo\")\n    - locator reso",
+   "after": {
+    "state": "menu"
+   },
+   "newErrors": []
+  },
+  "rerollMissing": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "clickErr": "Page.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"#contGo\")\n    - locator reso",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 37.25,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 3,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 3",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 649.8305910234371,
+     "y": 1292.0805387445002,
+     "hp": 37.25,
+     "nan": false,
+     "enemies": 1,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "rerollNeg": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | 29 nov 2026, 18:12 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 37.25,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": -5,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 -5",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 651.7975994553607,
+     "y": 1274.3716526197888,
+     "hp": 37.25,
+     "nan": false,
+     "enemies": 1,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "partial": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Zwerfotto | In de garasje na toertje 3 \u00b7 NaN schroot \u00b7 NaN wrakken | 29 nov 2026, 18:18 | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 3,
+    "waveType": "number",
+    "scrap": 0,
+    "hp": 70,
+    "maxhp": 70,
+    "nitro": 0.6,
+    "rerollCost": 6,
+    "nOffer": 0,
+    "build": "",
+    "tower": {
+     "x": 1661.6933077187964,
+     "y": 320.85766721016967
+    },
+    "side": 0,
+    "crA": -0.42,
+    "shopShown": true,
+    "cards": 0,
+    "rerollBtn": "Ander brol \u00b7 6",
+    "title": "Garasje \u00b7 toertje 3 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 4,
+     "x": 651.0128343163921,
+     "y": 1306.0534428584886,
+     "hp": 50.9865780515154,
+     "nan": false,
+     "enemies": 3,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1661.6933077187964,
+       320.85766721016967
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  },
+  "tString": {
+   "panel": true,
+   "text": "JE RUN LOPT NOG | Roestbak | In de garasje na toertje 1 \u00b7 485 schroot \u00b7 5 wrakken | Invalid Date | \u25b6 Verder rijden | Run afbreken",
+   "after": {
+    "state": "shop",
+    "wave": 1,
+    "waveType": "number",
+    "scrap": 485,
+    "hp": 37.25,
+    "maxhp": 100,
+    "nitro": 0.33,
+    "rerollCost": 4,
+    "nOffer": 5,
+    "build": "turret,trunk",
+    "tower": {
+     "x": 1655.4663152932726,
+     "y": 1076.1837559864098
+    },
+    "side": 1,
+    "crA": 1.9907963267948965,
+    "shopShown": true,
+    "cards": 5,
+    "rerollBtn": "Ander brol \u00b7 4",
+    "title": "Garasje \u00b7 toertje 1 overleefd",
+    "played": {
+     "state": "pause",
+     "wave": 2,
+     "x": 553.088045763953,
+     "y": 1267.5011141473437,
+     "hp": 37.25,
+     "nan": false,
+     "enemies": 2,
+     "enemyNan": false,
+     "towerObs": [
+      [
+       1655.4663152932726,
+       1076.1837559864098
+      ]
+     ]
+    }
+   },
+   "newErrors": []
+  }
+ },
+ "noStorage_setThrows": {
+  "mode": "setThrows",
+  "toShop": "shop",
+  "buy": true,
+  "exc": "Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#pMenu\")\n    - locator resolved to <button id=\"pMenu\" data-i18n=\"toMenu\" class=\"btn alt warnb\">Hoofdmenu</button>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is not ",
+  "errors": []
+ },
+ "noStorage_noStorage": {
+  "mode": "noStorage",
+  "toShop": "shop",
+  "buy": true,
+  "exc": "Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#pMenu\")\n    - locator resolved to <button id=\"pMenu\" data-i18n=\"toMenu\" class=\"btn alt warnb\">Hoofdmenu</button>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is not ",
+  "errors": []
+ }
+}

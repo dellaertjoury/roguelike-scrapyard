@@ -1,0 +1,40 @@
+== 1920x1080
+  menu OV [] CLIP [] OFF []
+  menu_save OV [['#contPanel', '#contGo', 161, 48], ['#contPanel', '#contAbort', 146, 48]] CLIP [] OFF []
+  menu_abort OV [['#contPanel', '#contGo', 161, 48], ['#contPanel', '#contAbort', 215, 48]] CLIP [] OFF []
+  garage OV [['#cards', '#bpCanvas', 60, 529], ['#blueprint', '#bpCanvas', 795, 743], ['#build', '#bpCanvas', 59, 227], ['#lockHint', '#bpCanvas', 60, 19]] CLIP ['pn: "Gereedschapskiste" 123>111', 'lv: "Lv 2" 22>20'] OFF []
+  hud_busy OV [] CLIP [] OFF []
+  pause OV [['#pause', '#pGarage', 440, 48], ['#pause', '#pMenu', 440, 48], ['#pause', '#resume', 440, 48]] CLIP [] OFF []
+  over OV [['#over', '#again', 177, 48]] CLIP [] OFF []
+  cards [{"cls": "card t3 poor", "nmClip": false, "dClip": false, "off": false, "h": 122}, {"cls": "card locked", "nmClip": false, "dClip": false, "off": false, "h": 122}, {"cls": "card sold", "nmClip": false, "dClip": false, "off": false, "h": 103}, {"cls": "card poor swap", "nmClip": false, "dClip": false, "off": false, "h": 122}, {"cls": "card poor swap", "nmClip": false, "dClip": false, "off": false, "h": 122}] None
+  errs ['[.WebGL-0xb6c00161a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels']
+== 1366x768
+  menu OV [] CLIP [] OFF []
+  menu_save OV [['#contPanel', '#contGo', 161, 48], ['#contPanel', '#contAbort', 146, 48]] CLIP [] OFF []
+  menu_abort OV [['#contPanel', '#contGo', 161, 48], ['#contPanel', '#contAbort', 215, 48]] CLIP [] OFF []
+  garage OV [['#cards', '#bpCanvas', 41, 485], ['#blueprint', '#bpCanvas', 615, 485], ['#build', '#bpCanvas', 41, 227]] CLIP ['sl: "Koepel (vaste)Dakmitraljeur" 95>74', 'sn: "Koepel (vaste)" 95>74', 'pn: "Dakmitraljeur" 85>74', 'lv: "Lv 1" 22>17', 'sl: "Tweede koepelKofferkoepel" 97>74', 'sn: "Tweede koepel" 97>74', 'pn: "Kofferkoepel" 82>74', 'lv: "Lv 2" 22>17', 'pn: "Geweerkoeler" 89>73', 'lv: "Lv 2" 22>18', 'sl: "VoorbarsjokKoeienvanger" 87>73', 'sn: "Voorbarsjok" 87>73', 'pn: "Koeienvanger" 88>73', 'lv: "Lv 1" 22>18', 'sl: "AchterbarsjokMijnenlegger" 101>75', 'sn: "Achterbarsjok" 101>75', 'pn: "Mijnenlegger" 84>75', 'lv: "Lv 1" 22>16', 'pn: "Gereedschapskiste" 123>77', 'lv: "Lv 2" 22>14'] OFF []
+  hud_busy OV [] CLIP [] OFF []
+  pause OV [['#pause', '#pGarage', 440, 48], ['#pause', '#pMenu', 440, 48], ['#pause', '#resume', 440, 48]] CLIP [] OFF []
+  over OV [['#over', '#again', 177, 48]] CLIP [] OFF []
+  cards [{"cls": "card t3 poor swap", "nmClip": false, "dClip": false, "off": false, "h": 130}, {"cls": "card locked", "nmClip": false, "dClip": true, "off": false, "h": 110}, {"cls": "card sold", "nmClip": false, "dClip": true, "off": false, "h": 110}, {"cls": "card poor", "nmClip": false, "dClip": false, "off": false, "h": 110}, {"cls": "card poor", "nmClip": false, "dClip": true, "off": false, "h": 110}] None
+  errs ['[.WebGL-0x13540016da00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels']
+== 1280x720
+  menu OV [] CLIP [] OFF []
+  menu_save OV [['#contPanel', '#contGo', 161, 48], ['#contPanel', '#contAbort', 146, 48]] CLIP [] OFF []
+  menu_abort OV [['#contPanel', '#contGo', 161, 48], ['#contPanel', '#contAbort', 215, 48]] CLIP [] OFF []
+  garage OV [['#cards', '#bpCanvas', 37, 430], ['#blueprint', '#bpCanvas', 572, 443], ['#build', '#bpCanvas', 38, 173]] CLIP ['sl: "Koepel (vaste)Dakmitraljeur" 95>65', 'sn: "Koepel (vaste)" 95>65', 'pn: "Dakmitraljeur" 85>65', 'lv: "Lv 1" 22>15', 'sl: "Tweede koepelKofferkoepel" 97>66', 'sn: "Tweede koepel" 97>66', 'pn: "Kofferkoepel" 82>66', 'lv: "Lv 2" 22>15', 'pn: "Nafteradar" 68>61', 'lv: "Lv 3" 22>20', 'pn: "Geweerkoeler" 89>65', 'lv: "Lv 2" 22>16', 'sl: "VoorbarsjokKoeienvanger" 87>65', 'sn: "Voorbarsjok" 87>65', 'pn: "Koeienvanger" 88>65', 'lv: "Lv 1" 22>16', 'chip on: "AchterbarsjokMijnenleggerLv 1Mijnenlegge" 141>137', 'sl: "AchterbarsjokMijnenlegger" 101>66', 'sn: "Achterbarsjok" 101>66', 'pn: "Mijnenlegger" 84>66'] OFF []
+  hud_busy OV [] CLIP [] OFF []
+  pause OV [['#pause', '#pGarage', 440, 48], ['#pause', '#pMenu', 440, 48], ['#pause', '#resume', 440, 48]] CLIP [] OFF []
+  over OV [['#over', '#again', 177, 48]] CLIP [] OFF []
+  cards [{"cls": "card t3 poor", "nmClip": false, "dClip": true, "off": false, "h": 112}, {"cls": "card t2 locked poor swap", "nmClip": false, "dClip": true, "off": false, "h": 111}, {"cls": "card sold", "nmClip": false, "dClip": true, "off": false, "h": 92}, {"cls": "card poor swap", "nmClip": false, "dClip": true, "off": false, "h": 92}, {"cls": "card poor", "nmClip": false, "dClip": true, "off": false, "h": 92}] None
+  errs ['[.WebGL-0x1c0c001b9a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels']
+== 390x844
+  menu OV [] CLIP [] OFF []
+  menu_save OV [['#contPanel', '#contGo', 160, 60], ['#contPanel', '#contAbort', 160, 60]] CLIP [] OFF ['#packs']
+  menu_abort OV [['#contPanel', '#contGo', 160, 60], ['#contPanel', '#contAbort', 160, 60]] CLIP [] OFF ['#packs']
+  garage OV [['#cards', '#blueprint', 354, 160], ['#cards', '#build', 354, 343], ['#cards', '#reroll', 119, 44], ['#cards', '#repair', 157, 44], ['#cards', '#go', 118, 44], ['#cards', '#bpCanvas', 354, 229], ['#build', '#reroll', 119, 44], ['#build', '#repair', 157, 29], ['#build', '#go', 118, 44], ['#build', '#bpCanvas', 354, 229]] CLIP [] OFF ['#cards', '#lockHint', '#bpCanvas']
+  hud_busy OV [['#hullPlate', '#touch', 172, 83], ['#scrapPlate', '#touch', 160, 77], ['#cluster', '#touch', 205, 142], ['#driftMtr', '#banner', 59, 135], ['#driftMtr', '#touch', 60, 235], ['#banner', '#touch', 359, 153], ['#touch', '#tPause', 48, 48]] CLIP [] OFF []
+  pause OV [['#pause', '#pGarage', 354, 48], ['#pause', '#pMenu', 354, 48], ['#pause', '#resume', 354, 48]] CLIP [] OFF []
+  over OV [['#over', '#again', 177, 48]] CLIP [] OFF []
+  cards [{"cls": "card t3 poor swap", "nmClip": false, "dClip": false, "off": false, "h": 195}, {"cls": "card t2 locked poor swap", "nmClip": false, "dClip": false, "off": false, "h": 159}, {"cls": "card sold", "nmClip": false, "dClip": false, "off": false, "h": 122}, {"cls": "card poor swap", "nmClip": false, "dClip": false, "off": false, "h": 178}, {"cls": "card poor swap", "nmClip": false, "dClip": false, "off": true, "h": 122}] None
+  errs ['[.WebGL-0x1a6c0016f200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels']

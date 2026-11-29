@@ -1,0 +1,179 @@
+{
+ "setThrows": {
+  "mode": "setThrows",
+  "toShop": "shop",
+  "buy": true,
+  "menu": {
+   "state": "menu",
+   "panel": false
+  },
+  "restart": "play",
+  "toShop2": "shop",
+  "dieOk": "pause",
+  "overShown": false,
+  "errors": []
+ },
+ "noStorage": {
+  "mode": "noStorage",
+  "toShop": "shop",
+  "buy": true,
+  "menu": {
+   "state": "menu",
+   "panel": false
+  },
+  "restart": "play",
+  "toShop2": "shop",
+  "dieOk": "pause",
+  "overShown": false,
+  "errors": []
+ },
+ "odd_side5": {
+  "state": "shop",
+  "wave": 1,
+  "rerollCost": 3,
+  "typeofReroll": "number",
+  "scrap": 0,
+  "crA": null,
+  "tower": {
+   "x": 1655.984682914638,
+   "y": 1068.0111523571697
+  },
+  "menuVisible": false,
+  "after": "pause",
+  "crane": "idle",
+  "craneA": NaN,
+  "nanBall": true,
+  "x": 700.8169411714691,
+  "y": 1224.0765007020434,
+  "wave2": 2,
+  "rerollAfterLap": 3,
+  "errors": []
+ },
+ "odd_sideNeg": {
+  "state": "shop",
+  "wave": 1,
+  "rerollCost": 3,
+  "typeofReroll": "number",
+  "scrap": 0,
+  "crA": null,
+  "tower": {
+   "x": 1655.984682914638,
+   "y": 1068.0111523571697
+  },
+  "menuVisible": false,
+  "after": "pause",
+  "crane": "idle",
+  "craneA": NaN,
+  "nanBall": true,
+  "x": 587.4619241613871,
+  "y": 1178.7803112901267,
+  "wave2": 2,
+  "rerollAfterLap": 3,
+  "errors": []
+ },
+ "odd_rerollMissing": {
+  "state": "shop",
+  "wave": 1,
+  "rerollCost": 3,
+  "typeofReroll": "number",
+  "scrap": 0,
+  "crA": -0.42,
+  "tower": {
+   "x": 1655.984682914638,
+   "y": 1068.0111523571697
+  },
+  "menuVisible": false,
+  "after": "pause",
+  "crane": "idle",
+  "craneA": 1.6907963267948967,
+  "nanBall": false,
+  "x": 510.31714553467145,
+  "y": 1188.9842039338118,
+  "wave2": 2,
+  "rerollAfterLap": 3,
+  "errors": []
+ },
+ "odd_towerOutside": {
+  "state": "shop",
+  "wave": 1,
+  "rerollCost": 3,
+  "typeofReroll": "number",
+  "scrap": 0,
+  "crA": -0.42,
+  "tower": {
+   "x": -500,
+   "y": 5000
+  },
+  "menuVisible": false,
+  "after": "pause",
+  "crane": "idle",
+  "craneA": 1.6907963267948967,
+  "nanBall": false,
+  "x": 512.1824672699815,
+  "y": 1180.4931778462226,
+  "wave2": 2,
+  "rerollAfterLap": 3,
+  "errors": []
+ },
+ "odd_rerollNeg": {
+  "state": "shop",
+  "wave": 1,
+  "rerollCost": -5,
+  "typeofReroll": "number",
+  "scrap": 10,
+  "crA": -0.42,
+  "tower": {
+   "x": 1655.984682914638,
+   "y": 1068.0111523571697
+  },
+  "menuVisible": false,
+  "rerollThrice": 12,
+  "after": "pause",
+  "crane": "idle",
+  "craneA": 1.6907963267948967,
+  "nanBall": false,
+  "x": 502.40533868604064,
+  "y": 1179.4132589695116,
+  "wave2": 2,
+  "rerollAfterLap": -2,
+  "errors": []
+ },
+ "odd_waveString": {
+  "state": "shop",
+  "wave": "5",
+  "rerollCost": 3,
+  "typeofReroll": "number",
+  "scrap": 0,
+  "crA": -0.42,
+  "tower": {
+   "x": 1655.984682914638,
+   "y": 1068.0111523571697
+  },
+  "menuVisible": false,
+  "after": "pause",
+  "crane": "idle",
+  "craneA": 1.6907963267948967,
+  "nanBall": false,
+  "x": 524.254840431915,
+  "y": 1196.3233372290229,
+  "wave2": 6,
+  "rerollAfterLap": 3,
+  "errors": []
+ },
+ "odd_offerString": {
+  "state": "menu",
+  "wave": 1,
+  "rerollCost": 0,
+  "typeofReroll": "number",
+  "scrap": 0,
+  "crA": null,
+  "tower": {
+   "x": 1655.984682914638,
+   "y": 1068.0111523571697
+  },
+  "menuVisible": true,
+  "errors": [
+   "(sv.offer || []).filter is not a function"
+  ]
+ }
+}

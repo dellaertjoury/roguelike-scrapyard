@@ -1,0 +1,1913 @@
+{
+ "res": {
+  "post": [
+   {
+    "lap": 1,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 1,
+    "playerDent": 94,
+    "enemyDent": 6,
+    "brokenBy": "player",
+    "fuel": 13.3,
+    "blastDmg": 27,
+    "t": 24.7,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 2,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 8.9,
+    "blastDmg": 27,
+    "t": 68,
+    "byType": {}
+   },
+   {
+    "lap": 3,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 9.9,
+    "blastDmg": 27,
+    "t": 116.1,
+    "byType": {}
+   },
+   {
+    "lap": 4,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 1,
+    "playerDent": 89,
+    "enemyDent": 11,
+    "brokenBy": "player",
+    "fuel": 11.3,
+    "blastDmg": 27,
+    "t": 158,
+    "byType": {
+     "spit": 1
+    }
+   },
+   {
+    "lap": 5,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 9.7,
+    "blastDmg": 27,
+    "t": 211,
+    "byType": {}
+   },
+   {
+    "lap": 6,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 6.6,
+    "blastDmg": 27,
+    "t": 236,
+    "byType": {}
+   },
+   {
+    "lap": 7,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 2,
+    "playerDent": 77,
+    "enemyDent": 23,
+    "brokenBy": "rust",
+    "fuel": 10.1,
+    "blastDmg": 0,
+    "t": 261.1,
+    "byType": {
+     "spit": 1,
+     "rust": 1
+    }
+   },
+   {
+    "lap": 8,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 6,
+    "playerDent": 0,
+    "enemyDent": 94,
+    "brokenBy": null,
+    "fuel": 5.5,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 5,
+     "spit": 1
+    }
+   },
+   {
+    "lap": 9,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 1,
+    "playerDent": 40,
+    "enemyDent": 15,
+    "brokenBy": null,
+    "fuel": 5,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 10,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 2,
+    "playerDent": 84,
+    "enemyDent": 16,
+    "brokenBy": "rust",
+    "fuel": 15.2,
+    "blastDmg": 27,
+    "t": 323.5,
+    "byType": {
+     "rust": 2
+    }
+   },
+   {
+    "lap": 1,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 8,
+    "blastDmg": 27,
+    "t": 356.2,
+    "byType": {}
+   },
+   {
+    "lap": 2,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 1,
+    "playerDent": 96,
+    "enemyDent": 4,
+    "brokenBy": "player",
+    "fuel": 11.7,
+    "blastDmg": 27,
+    "t": 403.6,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 3,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 1,
+    "playerDent": 88,
+    "enemyDent": 12,
+    "brokenBy": "rust",
+    "fuel": 15.6,
+    "blastDmg": 0,
+    "t": 453.3,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 4,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 10.2,
+    "blastDmg": 27,
+    "t": 503,
+    "byType": {}
+   },
+   {
+    "lap": 5,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 2,
+    "playerDent": 75,
+    "enemyDent": 25,
+    "brokenBy": "player",
+    "fuel": 13.2,
+    "blastDmg": 27,
+    "t": 536.2,
+    "byType": {
+     "rust": 2
+    }
+   },
+   {
+    "lap": 6,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 0,
+    "playerDent": 30,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 4.8,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 7,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 1,
+    "playerDent": 88,
+    "enemyDent": 12,
+    "brokenBy": "player",
+    "fuel": 11.9,
+    "blastDmg": 27,
+    "t": 588.7,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 8,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 4.6,
+    "blastDmg": 27,
+    "t": 622.8,
+    "byType": {}
+   },
+   {
+    "lap": 9,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 8.8,
+    "blastDmg": 27,
+    "t": 651.2,
+    "byType": {}
+   },
+   {
+    "lap": 10,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 3,
+    "playerDent": 0,
+    "enemyDent": 100,
+    "brokenBy": "rust",
+    "fuel": 3.6,
+    "blastDmg": 26,
+    "t": 679.7,
+    "byType": {
+     "rust": 3
+    }
+   },
+   {
+    "lap": 1,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 8.9,
+    "blastDmg": 27,
+    "t": 712.5,
+    "byType": {}
+   },
+   {
+    "lap": 2,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 3,
+    "playerDent": 58,
+    "enemyDent": 42,
+    "brokenBy": "player",
+    "fuel": 16.2,
+    "blastDmg": 27,
+    "t": 765.7,
+    "byType": {
+     "rust": 3
+    }
+   },
+   {
+    "lap": 3,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 9.7,
+    "blastDmg": 27,
+    "t": 814.1,
+    "byType": {}
+   },
+   {
+    "lap": 4,
+    "pump": false,
+    "opened": true,
+    "playerHits": 4,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 14.6,
+    "blastDmg": 27,
+    "t": 850.8,
+    "byType": {}
+   },
+   {
+    "lap": 5,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 2,
+    "playerDent": 73,
+    "enemyDent": 27,
+    "brokenBy": "player",
+    "fuel": 14.9,
+    "blastDmg": 27,
+    "t": 896.3,
+    "byType": {
+     "rust": 2
+    }
+   },
+   {
+    "lap": 6,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 1,
+    "playerDent": 83,
+    "enemyDent": 17,
+    "brokenBy": "player",
+    "fuel": 8.1,
+    "blastDmg": 26,
+    "t": 919.4,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 7,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 5,
+    "playerDent": 34,
+    "enemyDent": 66,
+    "brokenBy": "thief",
+    "fuel": 30,
+    "blastDmg": 27,
+    "t": 957.3,
+    "byType": {
+     "thief": 3,
+     "rust": 2
+    }
+   },
+   {
+    "lap": 8,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 2,
+    "playerDent": 91,
+    "enemyDent": 9,
+    "brokenBy": "player",
+    "fuel": 11,
+    "blastDmg": 27,
+    "t": 993.4,
+    "byType": {
+     "rust": 2
+    }
+   },
+   {
+    "lap": 9,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 4,
+    "playerDent": 44,
+    "enemyDent": 56,
+    "brokenBy": "thief",
+    "fuel": 18.6,
+    "blastDmg": 27,
+    "t": 1026.6,
+    "byType": {
+     "thief": 4
+    }
+   },
+   {
+    "lap": 10,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 2,
+    "playerDent": 88,
+    "enemyDent": 12,
+    "brokenBy": "rust",
+    "fuel": 9,
+    "blastDmg": 27,
+    "t": 1051.9,
+    "byType": {
+     "spit": 1,
+     "rust": 1
+    }
+   },
+   {
+    "lap": 1,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 6.8,
+    "blastDmg": 27,
+    "t": 1078.3,
+    "byType": {}
+   },
+   {
+    "lap": 2,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 21.9,
+    "blastDmg": 27,
+    "t": 1135,
+    "byType": {}
+   },
+   {
+    "lap": 3,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 1,
+    "playerDent": 82,
+    "enemyDent": 18,
+    "brokenBy": "player",
+    "fuel": 7.3,
+    "blastDmg": 27,
+    "t": 1178.3,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 4,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 14.9,
+    "blastDmg": 27,
+    "t": 1223.9,
+    "byType": {}
+   },
+   {
+    "lap": 5,
+    "pump": false,
+    "opened": true,
+    "playerHits": 5,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 24,
+    "blastDmg": 27,
+    "t": 1266.9,
+    "byType": {}
+   },
+   {
+    "lap": 6,
+    "pump": false,
+    "opened": true,
+    "playerHits": 5,
+    "enemyHits": 1,
+    "playerDent": 96,
+    "enemyDent": 4,
+    "brokenBy": "player",
+    "fuel": 19.1,
+    "blastDmg": 26,
+    "t": 1303.3,
+    "byType": {
+     "thief": 1
+    }
+   },
+   {
+    "lap": 7,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 5,
+    "playerDent": 57,
+    "enemyDent": 43,
+    "brokenBy": "spit",
+    "fuel": 8.8,
+    "blastDmg": 20,
+    "t": 1341.4,
+    "byType": {
+     "spit": 5
+    }
+   },
+   {
+    "lap": 8,
+    "pump": false,
+    "opened": true,
+    "playerHits": 4,
+    "enemyHits": 1,
+    "playerDent": 96,
+    "enemyDent": 4,
+    "brokenBy": "thief",
+    "fuel": 15.1,
+    "blastDmg": 25,
+    "t": 1373.2,
+    "byType": {
+     "thief": 1
+    }
+   },
+   {
+    "lap": 9,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 4,
+    "playerDent": 64,
+    "enemyDent": 36,
+    "brokenBy": "rust",
+    "fuel": 12.2,
+    "blastDmg": 0,
+    "t": 1403.5,
+    "byType": {
+     "thief": 2,
+     "rust": 2
+    }
+   },
+   {
+    "lap": 10,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 0,
+    "playerDent": 55,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 4.7,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 1,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 1,
+    "playerDent": 80,
+    "enemyDent": 20,
+    "brokenBy": "player",
+    "fuel": 8.5,
+    "blastDmg": 24,
+    "t": 1462.8,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 2,
+    "pump": false,
+    "opened": true,
+    "playerHits": 5,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 22.8,
+    "blastDmg": 24,
+    "t": 1520.8,
+    "byType": {}
+   },
+   {
+    "lap": 3,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 1,
+    "playerDent": 91,
+    "enemyDent": 9,
+    "brokenBy": "player",
+    "fuel": 14.2,
+    "blastDmg": 24,
+    "t": 1571.1,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 4,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 12.2,
+    "blastDmg": 24,
+    "t": 1618,
+    "byType": {}
+   },
+   {
+    "lap": 5,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 12.9,
+    "blastDmg": 24,
+    "t": 1666.9,
+    "byType": {}
+   },
+   {
+    "lap": 6,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 4,
+    "playerDent": 56,
+    "enemyDent": 44,
+    "brokenBy": "player",
+    "fuel": 15.1,
+    "blastDmg": 24,
+    "t": 1728.4,
+    "byType": {
+     "rust": 4
+    }
+   },
+   {
+    "lap": 7,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 4,
+    "playerDent": 52,
+    "enemyDent": 48,
+    "brokenBy": "thief",
+    "fuel": 10.1,
+    "blastDmg": 0,
+    "t": 1751.5,
+    "byType": {
+     "rust": 3,
+     "thief": 1
+    }
+   },
+   {
+    "lap": 8,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 6,
+    "playerDent": 47,
+    "enemyDent": 53,
+    "brokenBy": "rust",
+    "fuel": 30,
+    "blastDmg": 22,
+    "t": 1791.2,
+    "byType": {
+     "thief": 3,
+     "rust": 3
+    }
+   },
+   {
+    "lap": 9,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 5,
+    "playerDent": 66,
+    "enemyDent": 34,
+    "brokenBy": "thief",
+    "fuel": 14.5,
+    "blastDmg": 16,
+    "t": 1832.6,
+    "byType": {
+     "rust": 2,
+     "spit": 2,
+     "thief": 1
+    }
+   },
+   {
+    "lap": 10,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 6,
+    "playerDent": 56,
+    "enemyDent": 44,
+    "brokenBy": "rust",
+    "fuel": 30,
+    "blastDmg": 24,
+    "t": 1876.1,
+    "byType": {
+     "rust": 3,
+     "thief": 3
+    }
+   },
+   {
+    "lap": 1,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 8.7,
+    "blastDmg": 24,
+    "t": 1907.4,
+    "byType": {}
+   },
+   {
+    "lap": 2,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 12.1,
+    "blastDmg": 24,
+    "t": 1954.8,
+    "byType": {}
+   },
+   {
+    "lap": 3,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 1,
+    "playerDent": 85,
+    "enemyDent": 15,
+    "brokenBy": "player",
+    "fuel": 16,
+    "blastDmg": 24,
+    "t": 2000.2,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 4,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 2,
+    "playerDent": 76,
+    "enemyDent": 24,
+    "brokenBy": "player",
+    "fuel": 9.3,
+    "blastDmg": 24,
+    "t": 2039.4,
+    "byType": {
+     "rust": 2
+    }
+   },
+   {
+    "lap": 5,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 0,
+    "playerDent": 100,
+    "enemyDent": 0,
+    "brokenBy": "player",
+    "fuel": 18,
+    "blastDmg": 24,
+    "t": 2085.5,
+    "byType": {}
+   },
+   {
+    "lap": 6,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 2,
+    "playerDent": 55,
+    "enemyDent": 45,
+    "brokenBy": "rust",
+    "fuel": 9.5,
+    "blastDmg": 8,
+    "t": 2127.7,
+    "byType": {
+     "spit": 1,
+     "rust": 1
+    }
+   },
+   {
+    "lap": 7,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 6,
+    "playerDent": 14,
+    "enemyDent": 86,
+    "brokenBy": "rust",
+    "fuel": 30,
+    "blastDmg": 13,
+    "t": 2181.6,
+    "byType": {
+     "rust": 5,
+     "thief": 1
+    }
+   },
+   {
+    "lap": 8,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 8,
+    "playerDent": 54,
+    "enemyDent": 46,
+    "brokenBy": "rust",
+    "fuel": 17.3,
+    "blastDmg": 15,
+    "t": 2226.4,
+    "byType": {
+     "rust": 3,
+     "spit": 5
+    }
+   },
+   {
+    "lap": 9,
+    "pump": false,
+    "opened": true,
+    "playerHits": 5,
+    "enemyHits": 3,
+    "playerDent": 83,
+    "enemyDent": 17,
+    "brokenBy": "player",
+    "fuel": 28.1,
+    "blastDmg": 24,
+    "t": 2266.8,
+    "byType": {
+     "spit": 2,
+     "rust": 1
+    }
+   },
+   {
+    "lap": 10,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 3,
+    "playerDent": 64,
+    "enemyDent": 36,
+    "brokenBy": "monster",
+    "fuel": 17.7,
+    "blastDmg": 24,
+    "t": 2294.1,
+    "byType": {
+     "rust": 2,
+     "monster": 1
+    }
+   }
+  ],
+  "pad": [
+   {
+    "lap": 1,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 0,
+    "playerDent": 7,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 2,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 1,
+    "playerDent": 20,
+    "enemyDent": 26,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 3,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 5,
+    "playerDent": 14,
+    "enemyDent": 60,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "thief": 1,
+     "rust": 3,
+     "spit": 1
+    }
+   },
+   {
+    "lap": 4,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 6,
+    "playerDent": 31,
+    "enemyDent": 69,
+    "brokenBy": "player",
+    "fuel": 30,
+    "blastDmg": 20,
+    "t": 2545.1,
+    "byType": {
+     "spit": 4,
+     "rust": 2
+    }
+   },
+   {
+    "lap": 5,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 5,
+    "playerDent": 0,
+    "enemyDent": 46,
+    "brokenBy": null,
+    "fuel": 22.3,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 2,
+     "thief": 2,
+     "harvester": 1
+    }
+   },
+   {
+    "lap": 6,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 5,
+    "playerDent": 33,
+    "enemyDent": 67,
+    "brokenBy": "player",
+    "fuel": 23.3,
+    "blastDmg": 27,
+    "t": 2616.7,
+    "byType": {
+     "rust": 4,
+     "spit": 1
+    }
+   },
+   {
+    "lap": 7,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 7,
+    "playerDent": 19,
+    "enemyDent": 81,
+    "brokenBy": "thief",
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 2675.8,
+    "byType": {
+     "spit": 2,
+     "thief": 4,
+     "rust": 1
+    }
+   },
+   {
+    "lap": 8,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 2,
+    "playerDent": 0,
+    "enemyDent": 53,
+    "brokenBy": null,
+    "fuel": 15.9,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 2
+    }
+   },
+   {
+    "lap": 9,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 0,
+    "playerDent": 0,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 0,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 10,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 2,
+    "playerDent": 79,
+    "enemyDent": 21,
+    "brokenBy": "rust",
+    "fuel": 6.7,
+    "blastDmg": 18,
+    "t": 2745.4,
+    "byType": {
+     "spit": 1,
+     "rust": 1
+    }
+   },
+   {
+    "lap": 1,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 1,
+    "playerDent": 0,
+    "enemyDent": 15,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 2,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 0,
+    "playerDent": 60,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 3,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 5,
+    "playerDent": 57,
+    "enemyDent": 43,
+    "brokenBy": "player",
+    "fuel": 30,
+    "blastDmg": 27,
+    "t": 2917.2,
+    "byType": {
+     "rust": 2,
+     "spit": 2,
+     "thief": 1
+    }
+   },
+   {
+    "lap": 4,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 4,
+    "playerDent": 22,
+    "enemyDent": 72,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 2,
+     "spit": 2
+    }
+   },
+   {
+    "lap": 5,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 6,
+    "playerDent": 14,
+    "enemyDent": 79,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "thief": 2,
+     "spit": 2,
+     "harvester": 2
+    }
+   },
+   {
+    "lap": 6,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 0,
+    "playerDent": 0,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 9.2,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 7,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 4,
+    "playerDent": 0,
+    "enemyDent": 80,
+    "brokenBy": null,
+    "fuel": 18.2,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "spit": 3,
+     "thief": 1
+    }
+   },
+   {
+    "lap": 8,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 2,
+    "playerDent": 0,
+    "enemyDent": 22,
+    "brokenBy": null,
+    "fuel": 4.2,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "spit": 2
+    }
+   },
+   {
+    "lap": 9,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 0,
+    "playerDent": 0,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 4.2,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 10,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 1,
+    "playerDent": 96,
+    "enemyDent": 4,
+    "brokenBy": "rust",
+    "fuel": 7.8,
+    "blastDmg": 26,
+    "t": 3147.7,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 1,
+    "pump": false,
+    "opened": true,
+    "playerHits": 5,
+    "enemyHits": 1,
+    "playerDent": 13,
+    "enemyDent": 13,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 2,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 0,
+    "playerDent": 4,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 3,
+    "pump": false,
+    "opened": true,
+    "playerHits": 4,
+    "enemyHits": 4,
+    "playerDent": 42,
+    "enemyDent": 58,
+    "brokenBy": "player",
+    "fuel": 30,
+    "blastDmg": 14,
+    "t": 3323.4,
+    "byType": {
+     "rust": 3,
+     "spit": 1
+    }
+   },
+   {
+    "lap": 4,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 2,
+    "playerDent": 58,
+    "enemyDent": 34,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "spit": 1,
+     "thief": 1
+    }
+   },
+   {
+    "lap": 5,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 5,
+    "playerDent": 30,
+    "enemyDent": 58,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 1,
+     "thief": 3,
+     "spit": 1
+    }
+   },
+   {
+    "lap": 6,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 8,
+    "playerDent": 1,
+    "enemyDent": 99,
+    "brokenBy": "thief",
+    "fuel": 26.3,
+    "blastDmg": 17,
+    "t": 3483.3,
+    "byType": {
+     "thief": 3,
+     "spit": 5
+    }
+   },
+   {
+    "lap": 7,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 2,
+    "playerDent": 1,
+    "enemyDent": 24,
+    "brokenBy": null,
+    "fuel": 11,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "spit": 2
+    }
+   },
+   {
+    "lap": 8,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 0,
+    "playerDent": 0,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 0,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 9,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 7,
+    "playerDent": 0,
+    "enemyDent": 100,
+    "brokenBy": "spit",
+    "fuel": 24,
+    "blastDmg": 16,
+    "t": 3557.3,
+    "byType": {
+     "rust": 6,
+     "spit": 1
+    }
+   },
+   {
+    "lap": 10,
+    "pump": false,
+    "opened": true,
+    "playerHits": 5,
+    "enemyHits": 5,
+    "playerDent": 40,
+    "enemyDent": 45,
+    "brokenBy": null,
+    "fuel": 18.5,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 4,
+     "spit": 1
+    }
+   },
+   {
+    "lap": 1,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 0,
+    "playerDent": 0,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 2,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 0,
+    "playerDent": 0,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 5.1,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 3,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 0,
+    "playerDent": 0,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 5.6,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 4,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 5,
+    "playerDent": 2,
+    "enemyDent": 52,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "spit": 2,
+     "rust": 3
+    }
+   },
+   {
+    "lap": 5,
+    "pump": false,
+    "opened": true,
+    "playerHits": 5,
+    "enemyHits": 3,
+    "playerDent": 59,
+    "enemyDent": 41,
+    "brokenBy": "player",
+    "fuel": 30,
+    "blastDmg": 27,
+    "t": 3835.4,
+    "byType": {
+     "rust": 2,
+     "spit": 1
+    }
+   },
+   {
+    "lap": 6,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 8,
+    "playerDent": 0,
+    "enemyDent": 100,
+    "brokenBy": "thief",
+    "fuel": 30,
+    "blastDmg": 19,
+    "t": 3865.5,
+    "byType": {
+     "thief": 3,
+     "rust": 5
+    }
+   },
+   {
+    "lap": 7,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 1,
+    "playerDent": 0,
+    "enemyDent": 12,
+    "brokenBy": null,
+    "fuel": 9.7,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 8,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 2,
+    "playerDent": 0,
+    "enemyDent": 41,
+    "brokenBy": null,
+    "fuel": 14.7,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 1,
+     "thief": 1
+    }
+   },
+   {
+    "lap": 9,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 0,
+    "playerDent": 1,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 7.8,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 10,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 1,
+    "playerDent": 0,
+    "enemyDent": 16,
+    "brokenBy": null,
+    "fuel": 4.6,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 1,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 0,
+    "playerDent": 0,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 2,
+    "pump": false,
+    "opened": true,
+    "playerHits": 4,
+    "enemyHits": 0,
+    "playerDent": 70,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 3,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 1,
+    "playerDent": 2,
+    "enemyDent": 15,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 1
+    }
+   },
+   {
+    "lap": 4,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 4,
+    "playerDent": 3,
+    "enemyDent": 58,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 3,
+     "thief": 1
+    }
+   },
+   {
+    "lap": 5,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 2,
+    "playerDent": 0,
+    "enemyDent": 17,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 1,
+     "harvester": 1
+    }
+   },
+   {
+    "lap": 6,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 1,
+    "playerDent": 1,
+    "enemyDent": 12,
+    "brokenBy": null,
+    "fuel": 11.2,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "thief": 1
+    }
+   },
+   {
+    "lap": 7,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 7,
+    "playerDent": 34,
+    "enemyDent": 66,
+    "brokenBy": "thief",
+    "fuel": 30,
+    "blastDmg": 24,
+    "t": 4354.5,
+    "byType": {
+     "rust": 2,
+     "spit": 4,
+     "thief": 1
+    }
+   },
+   {
+    "lap": 8,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 9,
+    "playerDent": 0,
+    "enemyDent": 100,
+    "brokenBy": "spit",
+    "fuel": 30,
+    "blastDmg": 7,
+    "t": 4395,
+    "byType": {
+     "rust": 4,
+     "thief": 1,
+     "spit": 4
+    }
+   },
+   {
+    "lap": 9,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 5,
+    "playerDent": 52,
+    "enemyDent": 48,
+    "brokenBy": "player",
+    "fuel": 30,
+    "blastDmg": 17,
+    "t": 4434.2,
+    "byType": {
+     "rust": 1,
+     "spit": 4
+    }
+   },
+   {
+    "lap": 10,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 4,
+    "playerDent": 0,
+    "enemyDent": 100,
+    "brokenBy": "rust",
+    "fuel": 14.5,
+    "blastDmg": 13,
+    "t": 4463.4,
+    "byType": {
+     "rust": 3,
+     "thief": 1
+    }
+   },
+   {
+    "lap": 1,
+    "pump": false,
+    "opened": true,
+    "playerHits": 5,
+    "enemyHits": 0,
+    "playerDent": 59,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 2,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 0,
+    "playerDent": 1,
+    "enemyDent": 0,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {}
+   },
+   {
+    "lap": 3,
+    "pump": false,
+    "opened": true,
+    "playerHits": 4,
+    "enemyHits": 2,
+    "playerDent": 25,
+    "enemyDent": 34,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "thief": 1,
+     "rust": 1
+    }
+   },
+   {
+    "lap": 4,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 1,
+    "playerDent": 18,
+    "enemyDent": 8,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "spit": 1
+    }
+   },
+   {
+    "lap": 5,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 2,
+    "playerDent": 51,
+    "enemyDent": 31,
+    "brokenBy": null,
+    "fuel": 30,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 1,
+     "spit": 1
+    }
+   },
+   {
+    "lap": 6,
+    "pump": false,
+    "opened": true,
+    "playerHits": 2,
+    "enemyHits": 5,
+    "playerDent": 40,
+    "enemyDent": 60,
+    "brokenBy": "player",
+    "fuel": 30,
+    "blastDmg": 24,
+    "t": 4827.2,
+    "byType": {
+     "thief": 1,
+     "rust": 2,
+     "spit": 2
+    }
+   },
+   {
+    "lap": 7,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 12,
+    "playerDent": 7,
+    "enemyDent": 93,
+    "brokenBy": "thief",
+    "fuel": 30,
+    "blastDmg": 16,
+    "t": 4871.1,
+    "byType": {
+     "rust": 1,
+     "spit": 9,
+     "thief": 2
+    }
+   },
+   {
+    "lap": 8,
+    "pump": false,
+    "opened": true,
+    "playerHits": 3,
+    "enemyHits": 6,
+    "playerDent": 41,
+    "enemyDent": 59,
+    "brokenBy": "player",
+    "fuel": 27.9,
+    "blastDmg": 24,
+    "t": 4905.8,
+    "byType": {
+     "rust": 6
+    }
+   },
+   {
+    "lap": 9,
+    "pump": false,
+    "opened": true,
+    "playerHits": 0,
+    "enemyHits": 2,
+    "playerDent": 0,
+    "enemyDent": 18,
+    "brokenBy": null,
+    "fuel": 0,
+    "blastDmg": 0,
+    "t": 0,
+    "byType": {
+     "rust": 2
+    }
+   },
+   {
+    "lap": 10,
+    "pump": false,
+    "opened": true,
+    "playerHits": 1,
+    "enemyHits": 8,
+    "playerDent": 11,
+    "enemyDent": 89,
+    "brokenBy": "spit",
+    "fuel": 23.5,
+    "blastDmg": 18,
+    "t": 4950.6,
+    "byType": {
+     "thief": 2,
+     "monster": 1,
+     "rust": 4,
+     "spit": 1
+    }
+   }
+  ]
+ },
+ "errs": [
+  "[.WebGL-0x2eb4001bda00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "coneRamp": {
+  "maxZ": 29.3,
+  "endX": 1338,
+  "endZ": 0
+ },
+ "thief": {
+  "events": [
+   {
+    "t": 7.5,
+    "id": 0,
+    "hose": true,
+    "stolen": 0
+   },
+   {
+    "t": 7.5,
+    "id": 1,
+    "hose": true,
+    "stolen": 0
+   },
+   {
+    "t": 9.5,
+    "id": 0,
+    "hose": false,
+    "stolen": 6
+   },
+   {
+    "t": 9.5,
+    "id": 1,
+    "hose": false,
+    "stolen": 6
+   }
+  ],
+  "perThief": [
+   6,
+   6
+  ],
+  "hooksPerThief": [
+   1,
+   1
+  ]
+ },
+ "quitElite": {
+  "eliteBefore": true,
+  "waveAfterQuit": 5,
+  "waveReplayed": 5,
+  "eliteAgain": true,
+  "banner": "harvester"
+ },
+ "v8": [
+  {
+   "v8": 0,
+   "top": 285,
+   "rustSpd": 150,
+   "ratio": 0.526
+  },
+  {
+   "v8": 3,
+   "top": 371,
+   "rustSpd": 195,
+   "ratio": 0.526
+  }
+ ],
+ "closeDuringClear": {
+  "stateBefore": "clear",
+  "saveBefore": false,
+  "panelAfterReload": false
+ },
+ "abortArmed": {
+  "stillArmedAfterClickingElsewhere2s": true,
+  "saveAfterNextSingleClick": false
+ },
+ "errs": [
+  "[.WebGL-0x1394001bda00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+ ]
+}

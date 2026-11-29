@@ -1,0 +1,84 @@
+{
+ "runs": [
+  {
+   "sim": {
+    "n": 10541,
+    "mean": 0.16,
+    "p99": 2.4,
+    "max": 11
+   },
+   "shopOpen": {
+    "n": 10,
+    "mean": 2.82,
+    "p99": 9.8,
+    "max": 9.8
+   },
+   "other": {
+    "n": 830,
+    "mean": 0.04,
+    "p99": 0.3,
+    "max": 4.1
+   },
+   "wallPenMax": 13.2,
+   "wallPenFrames": 51,
+   "penTypes": {
+    "rust": 13.2,
+    "monster": 2.5
+   },
+   "car": 0
+  },
+  {
+   "sim": {
+    "n": 9912,
+    "mean": 0.1,
+    "p99": 0.7,
+    "max": 6.8
+   },
+   "shopOpen": {
+    "n": 10,
+    "mean": 1.55,
+    "p99": 2.1,
+    "max": 2.1
+   },
+   "other": {
+    "n": 830,
+    "mean": 0.01,
+    "p99": 0.1,
+    "max": 0.3
+   },
+   "wallPenMax": 1.4,
+   "wallPenFrames": 9,
+   "penTypes": {
+    "spit": 1.4
+   },
+   "car": 0
+  },
+  {
+   "sim": {
+    "n": 10852,
+    "mean": 0.16,
+    "p99": 1,
+    "max": 14.4
+   },
+   "shopOpen": {
+    "n": 10,
+    "mean": 1.74,
+    "p99": 2.8,
+    "max": 2.8
+   },
+   "other": {
+    "n": 830,
+    "mean": 0.01,
+    "p99": 0.2,
+    "max": 0.7
+   },
+   "wallPenMax": 0,
+   "wallPenFrames": 0,
+   "penTypes": {},
+   "car": 2
+  }
+ ],
+ "errs": [
+  "[.WebGL-0x38d4001b1a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+ ]
+}
