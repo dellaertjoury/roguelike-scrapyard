@@ -120,8 +120,8 @@ export function makeObs() {
   // pump pads, spread out: each new pad is the best of a few tries, scored by its distance to the others
   for (let k = 0; k < 3; k++) {
     let best = null, bd = -1;
-    for (let i = 0; i < 60; i++) {
-      const x = rnd(280, AW - 280), y = rnd(260, AH - 260); if (!clear(x, y, PUMP_R + 40, 60)) continue;
+    for (let i = 0; i < 200; i++) {
+      const x = rnd(260, AW - 260), y = rnd(240, AH - 240); if (!clear(x, y, PUMP_R + 30, 40)) continue;
       const d = Math.min(1e9, ...pads.map(p => Math.hypot(p.x - x, p.y - y))); if (d > bd) { bd = d; best = { x, y } }
     }
     if (best) pads.push(best);
@@ -132,7 +132,7 @@ export function makeObs() {
     const d = (Math.random() < .7 ? (Math.random() < .5 ? 0 : Math.PI) : rnd(0, TAU)) + rnd(-.45, .45);
     const L = 150, W = 130, H = 30, x = rnd(300, AW - 300), y = rnd(260, AH - 260);
     const c = Math.cos(d), s = Math.sin(d), cx = x + c * L / 2, cy = y + s * L / 2, lx = x + c * (L + 170), ly = y + s * (L + 170);
-    if (kept(cx, cy, 90) || kept(lx, ly, 60) || inCraneLane(x, y, 40) || onHandLine(x, y, 80) || onHandLine(x + c * L, y + s * L, 80)) continue;
+    if (kept(cx, cy, 90) || kept(lx, ly, 60) || inCraneLane(x, y, 40) || inCraneLane(cx, cy, 120) || inCraneLane(x + c * L, y + s * L, 60) || onHandLine(x, y, 80) || onHandLine(x + c * L, y + s * L, 80)) continue;
     if (wallDist(x + c * L, y + s * L, c, s) < RUNWAY) continue; // room to fly and land
     if (wallDist(x, y, -c, -s) < 300) continue;                  // room for a run-up
     if (Math.min(wallDist(cx, cy, -s, c), wallDist(cx, cy, s, -c)) < 160) continue; // not hugging a side wall
@@ -184,6 +184,8 @@ export function makeObs() {
   const cones = []; n = 0;
   while (cones.length < 4 && n++ < 300) {
     const x = rnd(260, AW - 260), y = rnd(260, AH - 260), a = rnd(0, TAU), k = 3 + (Math.random() * 3 | 0);
+    const row = Array.from({ length: k }, (_, i) => [x + Math.cos(a) * i * 46, y + Math.sin(a) * i * 46]);
+    if (row.some(([cx, cy]) => obs.some(o => Math.hypot(o.x - cx, o.y - cy) < o.r + 40) || oil.some(o => Math.hypot(o.x - cx, o.y - cy) < o.r + 30) || inCraneLane(cx, cy) || cx < 120 || cx > AW - 120 || cy < 120 || cy > AH - 120)) continue;
     if (obs.some(o => Math.hypot(o.x - x, o.y - y) < o.r + 120) || oil.some(o => Math.hypot(o.x - x, o.y - y) < o.r + 60) || ramps.some(r => Math.hypot(r.cx - x, r.cy - y) < 220) || pads.some(p => Math.hypot(p.x - x, p.y - y) < PUMP_R + 60) || Math.hypot(x - GATE.x, y - GATE.y1) < 200 || inCraneLane(x, y) || onHandLine(x, y, 40) || onHandLine(x + Math.cos(a) * 46 * (k - 1), y + Math.sin(a) * 46 * (k - 1), 40)) continue;
     for (let i = 0; i < k && cones.length < 4; i++) cones.push({ hx: x + Math.cos(a) * i * 46, hy: y + Math.sin(a) * i * 46 });
   }
@@ -207,7 +209,26 @@ export function puff(x, y, n, o) {
     });
   }
 }
-export function txt(x, y, s, col, size = 16, life = .8) { if (G.texts.length > 40) G.texts.shift(); G.texts.push({ x, y, s, col, size, life, max: life }) }
+export function txt(x, y, s, col, size = 16, life = .8) {
+  if (G.texts.length > 40) G.texts.shift(); const o = { x, y, s, col, size, life, max: life }; G.texts.push(o);
+  if (size >= 18 && s !== '!' && !/^[-+]?\d/.test(s)) logMsg(s, col); // real messages also go to the history list
+  return o;
+}
+// message history (bottom-right of the HUD): what happened, with the lap and the time into the lap
+export function logMsg(s, col = '#efe3c8') {
+  const L = G.log || (G.log = []);
+  L.push({ s: String(s).replace(/\n/g, ' · '), col, lap: G.wave, t: G.lapClock || 0, at: G.time });
+  if (L.length > 60) L.shift(); G.logV = (G.logV || 0) + 1;
+}
+// scrap pickups: one '+N schroot' popup over the car that keeps counting while you hoover up a pile
+function scrapGot(v) {
+  const P = G.P, p = G.scrapPop;
+  if (p && G.time - p.at < .7 && p.o.life > 0) { p.v += v; p.at = G.time; Object.assign(p.o, { s: t('fScrap', { s: p.v }), x: P.x, y: P.y - 34, life: p.o.max }) }
+  else { G.scrapPop = { v, at: G.time, o: null }; G.scrapPop.o = txt(P.x, P.y - 34, t('fScrap', { s: v }), '#ffd25a', 17, 1.1) }
+  const q = G.scrapLog; // the history gets one line per pile (a few seconds), not one per piece
+  if (q && G.time - q.at < 2.5 && G.log && G.log[G.log.length - 1] === q.row) { q.v += v; q.at = G.time; q.row.s = t('logScrap', { s: q.v }); q.row.at = G.time; G.logV++ }
+  else { logMsg(t('logScrap', { s: v }), '#ffd25a'); G.scrapLog = { v, at: G.time, row: G.log[G.log.length - 1] } }
+}
 export function boom(x, y, r, col) {
   puff(x, y, Math.round(r * .5), { c: Math.random() < .5 ? 0xffa040 : 0xff6a20, glow: true, s0: 20, s1: r * 4, l0: .25, l1: .55, z0: r * .2, z1: r * .45, grow: 20, drag: 4, z: 10, vz0: 10, vz1: 80 });
   puff(x, y, Math.round(r * .3), { c: 0xffd070, glow: true, s0: 10, s1: r * 2, l0: .2, l1: .4, z0: r * .2, z1: r * .35, drag: 4, z: 14 });
@@ -227,22 +248,40 @@ export function saveRun() {
     bestDrift: G.bestDrift, build: G.build, offer: G.offer, rerollCost: G.rerollCost, hp: G.P.hp, nitro: G.P.nitro, towerPos: G.towerPos, side: G.crane ? G.crane.side : 0 };
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(sv)) } catch (e) { }
 }
+// a save is only accepted when every value makes sense; anything else is dropped (never half-loaded)
+const okNum = (v, lo, hi) => typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi;
+function sanitize(sv) {
+  if (!sv || typeof sv !== 'object' || sv.v !== SAVE_V) return null;
+  if (!Number.isInteger(sv.car) || !CARS[sv.car] || !Number.isInteger(sv.wave) || !okNum(sv.wave, 1, 999)) return null;
+  for (const k of ['scrap', 'score', 'wrecks', 'bestDrift']) if (!okNum(sv[k], 0, 1e9)) return null;
+  if (!okNum(sv.hp, .01, 1e5) || !okNum(sv.nitro ?? 0, 0, 1) || !okNum(sv.rerollCost ?? 1, 1, 1e6) || !okNum(sv.t ?? 0, 0, 1e15)) return null;
+  if (sv.side != null && sv.side !== 0 && sv.side !== 1) return null;
+  if (sv.towerPos != null && !(sv.towerPos && okNum(sv.towerPos.x, 200, AW - 200) && okNum(sv.towerPos.y, 200, AH - 200))) return null;
+  if (!sv.build || typeof sv.build !== 'object' || Array.isArray(sv.build) || !Array.isArray(sv.offer)) return null;
+  for (const [k, b] of Object.entries(sv.build)) if (!ALL_SLOTS.includes(k) || !b || !PART[b.id] || PART[b.id].slot !== k || !Number.isInteger(b.lvl) || b.lvl < 1 || b.lvl > PART[b.id].max) return null;
+  if (sv.offer.length > 8 || sv.offer.some(it => !it || typeof it !== 'object' || !PART[it.id] || (it.tier != null && ![1, 2, 3].includes(it.tier)))) return null;
+  return sv;
+}
 export function loadRun() {
-  try { const sv = JSON.parse(localStorage.getItem(SAVE_KEY)); if (sv && sv.v === SAVE_V && CARS[sv.car] && sv.wave >= 1) return sv } catch (e) { }
+  try { const sv = sanitize(JSON.parse(localStorage.getItem(SAVE_KEY))); if (sv) return sv } catch (e) { }
   return null;
 }
 export function clearRun() { try { localStorage.removeItem(SAVE_KEY) } catch (e) { } }
 export function resumeRun(sv = loadRun()) {
-  if (!sv) return false;
-  start(CARS.indexOf(CARS[sv.car]), true);
-  G.build = {}; for (const [k, b] of Object.entries(sv.build || {})) if (b && PART[b.id] && ALL_SLOTS.includes(k)) G.build[k] = { id: b.id, lvl: clamp(b.lvl | 0, 1, PART[b.id].max) };
-  recompute();
-  Object.assign(G, { wave: sv.wave, retry: !!sv.retry, scrap: Math.max(0, sv.scrap | 0), score: sv.score | 0, wrecks: sv.wrecks | 0, bestDrift: sv.bestDrift | 0, towerPos: sv.towerPos || null });
-  G.offer = (sv.offer || []).filter(it => it && PART[it.id]); G.rerollCost = sv.rerollCost || Math.round(2 * priceScale()) + G.wave;
-  G.P.hp = clamp(sv.hp || G.S.maxhp, 1, G.S.maxhp); G.P.nitro = clamp(sv.nitro ?? .6, 0, 1);
-  G.crane = { st: 'idle', t: 20, side: sv.side || 0, a: CRANE.rest[sv.side || 0], R: 900, hit: new Set() };
-  makeObs(); G.state = 'shop'; G.on.shop && G.on.shop();
-  return true;
+  if (!sv) { clearRun(); return false }
+  try {
+    start(sv.car, true);
+    G.build = {}; for (const [k, b] of Object.entries(sv.build)) G.build[k] = { id: b.id, lvl: b.lvl };
+    recompute();
+    Object.assign(G, { wave: sv.wave, retry: !!sv.retry, scrap: sv.scrap, score: sv.score, wrecks: sv.wrecks, bestDrift: sv.bestDrift, towerPos: sv.towerPos || null });
+    G.lapScrap0 = sv.scrap;
+    G.offer = sv.offer.map(it => ({ id: it.id, tier: it.tier || 1, locked: !!it.locked, sold: !!it.sold }));
+    G.rerollCost = sv.rerollCost || Math.round(2 * priceScale()) + G.wave;
+    G.P.hp = clamp(sv.hp, 1, G.S.maxhp); G.P.nitro = clamp(sv.nitro ?? .6, 0, 1);
+    G.crane = { st: 'idle', t: 20, side: sv.side || 0, a: CRANE.rest[sv.side || 0], R: 900, hit: new Set() };
+    makeObs(); G.state = 'shop'; G.on.shop && G.on.shop();
+    return true;
+  } catch (e) { console.warn('saved run could not be loaded', e); clearRun(); return false }
 }
 /* ---------- run flow ---------- */
 export function start(i, resuming) {
@@ -253,14 +292,14 @@ export function start(i, resuming) {
   G.P = { x: AW / 2, y: AH / 2, a: -Math.PI / 2, vx: 0, vy: 0, hp: 0, inv: 0, nitro: .6, car: c, len: c.len, wid: c.wid, r: (c.len + c.wid) / 4 + 2, wl: null, boost: false, gunA: -Math.PI / 2, lat: 0, fwd: 0, steer: 0, slipDeg: 0, sp: 0, z: 0, vz: 0, air: false, airT: 0, pitch: 0 };
   G.P.hp = G.S.maxhp;
   G.CD = { mg: 0, mg2: 0, mines: 0, tesla: 0, flame: 0 };
-  for (const k of ['enemies', 'bullets', 'ebul', 'mines', 'fires', 'scraps', 'parts', 'texts', 'pend', 'zaps']) G[k] = [];
+  for (const k of ['enemies', 'bullets', 'ebul', 'mines', 'fires', 'scraps', 'parts', 'texts', 'pend', 'zaps', 'log']) G[k] = []; G.logV = 0;
   Object.assign(G, { wave: 0, scrap: 0, score: 0, wrecks: 0, bestDrift: 0, offer: [], retry: false });
   Object.assign(G.drift, { on: false, pts: 0, mult: 1, heat: 0, off: 0 });
   G.towerPos = null; makeGround(); G.cam.x = G.P.x; G.cam.y = G.P.y;
   if (!resuming) nextWave();
 }
 export function nextWave() {
-  if (!G.retry) G.wave++; G.retry = false; G.hoseCd = 0; G.filling = false; G.driftScrap = 0; G.fuel = G.tank; G.pump = null; G.pumpNext = null; G.pumpT = Math.random() < G.S.pumpChance ? PUMP_FIRST : Infinity; G.cans = []; G.spawnT = 1.2; G.state = 'play'; G.startT = START_T; G.enemies = []; G.pend = []; G.ebul = []; makeObs(); // new field layout every lap (ramps only on some laps); pumps only show up some laps (S.pumpChance)
+  if (!G.retry) G.wave++; G.retry = false; G.lapScrap0 = G.scrap; G.stolen = 0; G.lapClock = 0; G.hoseCd = 0; G.filling = false; G.driftScrap = 0; G.fuel = G.tank; G.pump = null; G.pumpNext = null; G.pumpT = Math.random() < G.S.pumpChance ? PUMP_FIRST : Infinity; G.cans = []; G.spawnT = 1.2; G.state = 'play'; G.startT = START_T; G.enemies = []; G.pend = []; G.ebul = []; makeObs(); // new field layout every lap (ramps only on some laps); pumps only show up some laps (S.pumpChance)
   G.crane = { st: 'idle', t: rnd(16, 26), side: G.crane ? G.crane.side : 0, a: CRANE.rest[G.crane ? G.crane.side : 0], R: 900, hit: new Set() };
   Object.assign(G.P, { x: GATE.x, y: GATE.y0, a: -Math.PI / 2, vx: 0, vy: 0, z: 0, vz: 0, air: false, intro: true, iy: GATE.y0, ix: GATE.x, iwl: null, stun: 0 }); G.gateV = 1; G.cam.x = GATE.x; G.cam.y = AH + 420;
   const elite = G.wave % 5 === 0 ? ELITES[(G.wave / 5 - 1) % ELITES.length] : null;
@@ -333,8 +372,9 @@ function endWave(quit) {
   G.enemies = []; G.pend = []; G.ebul = [];
   // scrap still on the ground only counts if it's within reach of your magnet (twice its range); the rest is lost
   const P0 = G.P; for (const s of G.scraps) if (Math.hypot(s.x - P0.x, s.y - P0.y) < G.S.magnet * 2) G.scrap += s.v * SCRAP_VAL; G.scraps = [];
-  if (!quit) G.P.hp = Math.min(G.S.maxhp, G.P.hp + G.S.maxhp * .2);
-  bankDrift(); G.state = 'clear'; G.clearT = 2.8; // let the 'out of fuel' sign hang a while before the garage
+  if (!quit) { G.P.hp = Math.min(G.S.maxhp, G.P.hp + G.S.maxhp * .2); bankDrift() }
+  else G.scrap = Math.min(G.scrap, G.lapScrap0 ?? G.scrap); // a quit lap pays nothing: replaying it can't farm scrap
+  logMsg(quit ? t('logQuit', { n: G.wave }) : t('logLap', { n: G.wave, s: fmt(Math.max(0, G.scrap - (G.lapScrap0 || 0))) }), quit ? '#ff9a8a' : '#7fdcaa'); G.state = 'clear'; G.clearT = 2.8; // let the 'out of fuel' sign hang a while before the garage
   G.banner = { s: ['outOfFuel'], sub: ['garageOpen'], id: Math.random() };
 }
 function die() {
@@ -359,7 +399,7 @@ function bankDrift() {
 // is used up, then it closes and another opens 15 s later. Fuel keeps burning while you fill, so a pump
 // is worth exactly its reserve (+30 s of lap) and there is no way to freeze the lap clock.
 // paint per enemy type, after the portraits: olive wreckers, teal spitters, mustard brutes (a few shades each)
-const SPEED_K = { rust: .51, spit: .46, thief: .54, brute: .44 }; // of the (now honest) top speed: same absolute speeds as before the H1 fix // share of the player's top speed
+const SPEED_K = { rust: .46, spit: .41, thief: .49, brute: .40 }; // ~10% slower again (v6) // of the (now honest) top speed: same absolute speeds as before the H1 fix // share of the player's top speed
 const TYPE_COL = { rust: ['#7f8f3a', '#6f8034', '#8d9a4a'], spit: ['#3f8a8f', '#367a80', '#4b9499'], brute: ['#e0a92a', '#d49a22'] };
 export const START_T = 3; // 3-2-1 countdown: no fuel burn, spawns, throttle or guns until GO
 // a pump holds 30 L (= 30 s of lap) and pours it straight in while you stand on the pad: 6 L/s, so ~5 s to drain
@@ -372,7 +412,7 @@ function dropHose(e, snapped) {
   e.siph = 0;
 }
 export const PUMP_WARN = 4, PUMP_POST = 18; // marker shows 4 s before the pump opens; solid post radius
-export const BURN = 1, PUMP_R = 140, PUMP_FLOW = 6, PUMP_RESERVE = 30, PUMP_FIRST = 8, THIEF_STEAL = 6;
+export const BURN = 1, PUMP_R = 140, PUMP_FLOW = 6, PUMP_RESERVE = 30, PUMP_FIRST = 8, THIEF_STEAL = 6, THEFT_CAP = 9; // at most 9 L stolen per lap
 export const fmtL = l => (Math.round(l * 10) / 10).toLocaleString('nl-BE');
 // Is (x, y) within m of a ramp's lane: 260 of run-up, the ramp, and the flight/landing strip?
 export function inLane(r, x, y, m) {
@@ -391,6 +431,7 @@ function pumpSpot() {
     if (G.obs.some(o => Math.hypot(o.x - x, o.y - y) < o.r + PUMP_R + 30)) continue;
     if (G.ramps.some(r => inLane(r, x, y, PUMP_R + 40))) continue;
     if (Math.hypot(x - GATE.x, y - (AH - 200)) < PUMP_R + 160) continue; // keep the pit entry clear
+    if (inCraneLane(x, y, PUMP_R) || (G.oil || []).some(o => Math.hypot(o.x - x, o.y - y) < o.r + PUMP_R)) continue;
     return { x, y };
   }
   return null;
@@ -467,7 +508,8 @@ function roll() {
   }
   return out;
 }
-function openShop() { G.state = 'shop'; G.rerollCost = Math.round(2 * priceScale()) + G.wave; G.offer = roll(); saveRun(); G.on.shop && G.on.shop() }
+// after a quit (G.retry) you get the same shop back: quitting is not a free reroll
+function openShop() { G.state = 'shop'; if (!G.retry || !G.offer.length) { G.rerollCost = Math.round(2 * priceScale()) + G.wave; G.offer = roll() } saveRun(); G.on.shop && G.on.shop() }
 export function buy(i) {
   const it = G.offer[i]; if (!it || it.sold || !canOffer(it)) return false;
   const p = price(it); if (p > G.scrap) return false;
@@ -502,6 +544,11 @@ function bounceOff(o, nx, ny, bounce, tire, cx, cy) {
   puff(cx, cy, 6 + 10 * k | 0, { c: 0xffd27a, glow: true, k: 's', s0: 100, s1: 300, l0: .15, l1: .35, z: 8, vz0: 40, vz1: 140, grav: 400 });
   if (tire) puff(cx, cy, 4 + 6 * k | 0, { c: 0x2a2826, s0: 40, s1: 140, l0: .5, l1: .9, z0: 2, z1: 4, z: 10, vz0: 80, vz1: 200, grav: 600 });
   puff(cx, cy, 5, { c: 0xdccbad, s0: 10, s1: 50, l0: .5, l1: .9, z0: 3, z1: 6, grow: 10, z: 4, vz0: 10, vz1: 30 });
+}
+function settle(o, r) { // position only, no bounce or damage
+  if (o.intro || G.state !== "play") return; // still in the pit lane (outside the arena)
+  for (const b of G.obs) { if (o.z >= (b.h || 26)) continue; const dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy), m = r + b.r; if (d < m && d > 0) { o.x = b.x + dx / d * m; o.y = b.y + dy / d * m } }
+  o.x = clamp(o.x, EDGE + r, AW - EDGE - r); o.y = clamp(o.y, EDGE + r, AH - EDGE - r);
 }
 function collideStatic(o, r, bounce) {
   for (const b of G.obs) {
@@ -850,9 +897,10 @@ function impactCrash(b, vIn, x, y) {
    gone, and a wrecked pump with burning scrap stays on the pad for the rest of the lap. */
 export const PUMP_HP = 100, PUMP_BLAST = 300;
 function pumpHit(vIn, o) {
-  const pu = G.pump; if (!pu || pu.broken || vIn < 50 || G.state !== 'play') return;
+  // only YOUR hard hits dent it (enemies bumping it while you fill no longer blow it up), from 110 u/s
+  const pu = G.pump; if (!pu || pu.broken || o !== G.P || vIn < 110 || G.state !== 'play') return;
   if (G.time < (o.pumpT || 0)) return; o.pumpT = G.time + .3;
-  pu.hp -= (vIn - 50) * .32 * (o === G.P ? 1 : .8);
+  pu.hp -= (vIn - 110) * .45;
   puff(pu.x, pu.y, 6, { c: 0xffe08c, glow: true, k: 's', s0: 100, s1: 300, l0: .15, l1: .35, z: 20, vz0: 40, vz1: 180, grav: 500 });
   if (pu.hp <= 0) pumpBoom();
 }
@@ -989,14 +1037,15 @@ export function update(dt) {
 
   /* waves */
   pumpStep(dt);
+  if (live && G.startT <= 0 && G.state === 'play') G.lapClock = (G.lapClock || 0) + dt;
   if (live) { fuelStep(dt); G.spawnT -= dt; G.hoseCd = Math.max(0, (G.hoseCd || 0) - dt) }
   if (live && G.spawnT <= 0 && G.fuel > 2) {
     // slower enemies, but more of them: a car every ~2.5 s from lap 1, bigger groups and a higher cap as laps go up
     G.spawnT = Math.max(.42, 3.6 - G.wave * .34) * rnd(.8, 1.2); // calm first laps, then busier
-    const n = 1 + Math.floor(G.wave / 3) + (G.wave >= 3 && Math.random() < .35 ? 1 : 0), cap = Math.min(72, 2 + G.wave * 4);
+    const n = 1 + Math.floor((G.wave - 1) / 3) + (G.wave >= 4 && Math.random() < .35 ? 1 : 0), cap = Math.min(72, 2 + G.wave * 4); // laps 1–3 single cars
     for (let i = 0; i < n && G.enemies.length + G.pend.length < cap; i++) {
       const r = Math.random();
-      queue(G.wave >= 2 && r > .85 ? 'thief' : G.wave >= 3 && r < .35 ? 'spit' : 'rust'); // three kinds for now: rammers, gunners, fuel thieves
+      queue(G.wave >= 2 && r > .85 ? 'thief' : G.wave >= 3 && r < (G.wave === 3 ? .2 : .35) ? 'spit' : 'rust'); // three kinds for now: rammers, gunners, fuel thieves
     }
   }
   if (live) for (const s of G.pend) {
@@ -1012,6 +1061,7 @@ export function update(dt) {
     }
   }
   G.pend = G.pend.filter(s => !s.done);
+  if (G.state !== 'play') return; // died this frame: no 'out of fuel' rescue
   if (G.fuel <= 0) { G.fuel = 0; endWave(); return }
 
   craneStep(dt, live);
@@ -1034,18 +1084,18 @@ export function update(dt) {
       else if (e.hose) {
         if (d > HOSE_BREAK || P.z > 20 || G.fuel <= 0) dropHose(e, d > HOSE_BREAK);
         else {
-          const l = Math.min(HOSE_RATE * dt, G.fuel, THIEF_STEAL - e.siph); G.fuel -= l; e.siph += l; e.hoseT += dt; G.siphon = true;
+          const l = Math.max(0, Math.min(HOSE_RATE * dt, G.fuel, THIEF_STEAL - e.siph, THEFT_CAP - (G.stolen || 0))); G.fuel -= l; e.siph += l; G.stolen = (G.stolen || 0) + l; e.hoseT += dt; G.siphon = true;
           if (d < 80) spd *= .35; // hang back on the hose instead of ramming
           if (e.siph >= THIEF_STEAL - .01) dropHose(e, false);
         }
-      } else if (!e.done && G.hoseCd <= 0 && d < HOSE_R && P.z < 10 && G.fuel > 0 && G.enemies.filter(o => o.hose).length < 2) { e.hose = true; e.siph = 0; e.hoseT = 0 }
+      } else if (!e.done && G.hoseCd <= 0 && d < HOSE_R && P.z < 10 && G.fuel > 0 && (G.stolen || 0) < THEFT_CAP && !G.enemies.some(o => o.hose)) { e.hose = true; e.siph = 0; e.hoseT = 0; G.hoseCd = 3.5 } // one hose at a time
     }
     if (e.type === 'spit') {
       if (d < 220) want += Math.PI * .3; // gunners hang back a little, but keep you in range
       e.cd -= dt;
       if (e.cd <= 0 && d < 600) {
         // same round as your MG (700 u/s), red, fired about once a second with a little spread; each hit is lighter to match
-        e.cd = rnd(1.5, 2.2); const a = Math.atan2(dy, dx) + rnd(-.07, .07); // was .7–1.1 s: too much lead in the air
+        e.cd = rnd(1.5, 2.2); const tl = d / 470 * .7, a = Math.atan2(dy + P.vy * tl, dx + P.vx * tl) + rnd(-.07, .07); // aims partly ahead of you // was .7–1.1 s: too much lead in the air
         G.ebul.push({ x: e.x + Math.cos(a) * 20, y: e.y + Math.sin(a) * 20, vx: Math.cos(a) * 470 + e.vx * .3, vy: Math.sin(a) * 470 + e.vy * .3, life: 1.4, dmg: e.dmg * .55 });
         puff(e.x + Math.cos(a) * 22, e.y + Math.sin(a) * 22, 4, { c: 0xff5a40, glow: true, a, sp: .4, s0: 60, s1: 160, l0: .1, l1: .25, z0: 3, z1: 5, z: 14 });
       }
@@ -1091,9 +1141,12 @@ export function update(dt) {
         const j = 1.5 * rel / (1 / pm + 1 / em);
         let self = 0;
         P.vx -= j / pm * nx; P.vy -= j / pm * ny; e.vx += j / em * nx; e.vy += j / em * ny;
+        // ram damage counts YOUR speed into the hit (being rammed while parked deals little), scaled by ram × √mass
+        // so heavy cars are strong but don't one-shot everything; the light hatch gets a ram bonus
+        const drive = Math.min(rel, Math.max(0, pv) + 25);
         if (rel > 42) {
-          hurt(e, rel * .25 * S.ram * pm * (P.boost ? 1.4 : 1));
-          self = rel * .035 * Math.sqrt(em / pm) * S.ramGuard; // was .05: rams that wreck a car cost you less
+          if (drive > 30) hurt(e, drive * .32 * S.ram * Math.sqrt(pm) * (P.car.id === 'hatch' ? 1.25 : 1) * (P.boost ? 1.4 : 1));
+          self = rel * .03 * Math.sqrt(em / pm) * S.ramGuard * (P.car.id === 'hatch' ? .75 : 1); // the light hatch takes less from its own rams // was .05: rams that wreck a car cost you less
           puff(P.x + nx * P.r, P.y + ny * P.r, 10 + rel / 25 | 0, { c: 0xffd27a, glow: true, k: 's', s0: 120, s1: 360, l0: .15, l1: .4, z: 10, vz0: 40, vz1: 200, grav: 500 });
           G.shake = Math.max(G.shake, rel / 30);
         }
@@ -1103,6 +1156,8 @@ export function update(dt) {
   }
 
   for (const e of E) rampSolid(e); rampSolid(P);
+  // car-to-car shoves run after the obstacle pass: push anything they shoved into a wall or obstacle back out
+  for (const o of [P, ...E]) if (!o.dead) settle(o, o.r);
 
   /* weapons */
   if (W.mg && live) {
@@ -1194,7 +1249,7 @@ export function update(dt) {
     if (d < S.magnet && s.t > .25) { s.mag = true }
     if (s.mag) { const v = 320 + P.sp * 1.4; s.vx = dx / d * v; s.vy = dy / d * v } // once caught, it homes in faster than you can drive
     else { s.vx *= 1 - Math.min(1, 3 * dt); s.vy *= 1 - Math.min(1, 3 * dt) } s.x += s.vx * dt; s.y += s.vy * dt;
-    if (d < P.r + 10 && s.t > .25) { G.scrap += s.v * SCRAP_VAL; s.got = true }
+    if (d < P.r + 10 && s.t > .25) { G.scrap += s.v * SCRAP_VAL; s.got = true; scrapGot(s.v * SCRAP_VAL) }
   }
   G.scraps = G.scraps.filter(s => !s.got);
 

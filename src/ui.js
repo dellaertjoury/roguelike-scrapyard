@@ -1,5 +1,5 @@
 // DOM side: loading screen, language picker, menus, garage, game over, HUD, floating numbers.
-import { loadRun, clearRun } from './game.js';
+import { loadRun, clearRun, logMsg } from './game.js';
 import { G, CRANE, START_T, OPTS, saveOpts, quitLap, PUMP_RESERVE, price, lvlOf, targetLvl, tierOf, nameOf, descOf, buy, reroll, toggleLock, nextWave, fmt, fmtL, repair, repairCost } from './game.js';
 import { CARS, PART, SLOTS, ALL_SLOTS, TAGC, PACKS, WSTAT } from './data.js';
 import { garageView, garageSet, garageFrame } from './scene.js';
@@ -164,7 +164,7 @@ let gHover = null, gLoop = false;
 function slotChip(slot) {
   const b = G.build[slot], on = b ? ' on' : '';
   const tip = b ? `<span class="tip"><b>${esc(partName(b.id))} · Lv ${b.lvl}/${PART[b.id].max}</b><span>${esc(partDescAt(b.id, b.lvl))}</span><i style="color:${TAGC[PART[b.id].tag]}">${esc(L().tags[PART[b.id].tag])}</i></span>` : '';
-  return `<div class="chip${on}" data-slot="${slot}" tabindex="${b ? 0 : -1}">${b ? icon(b.id, 'ico xs') : '<span class="ico xs empty"></span>'}<span class="sl"><span class="sn">${esc(L().slots[slot])}</span><span class="pn${b ? '' : ' empty'}">${b ? esc(partName(b.id)) : esc(t('empty'))}</span></span>${b ? `<span class="lv">Lv ${b.lvl}</span>` : ''}${tip}</div>`;
+  return `<div class="chip${on}" data-slot="${slot}" title="${esc(L().slots[slot] + (b ? ': ' + partName(b.id) + ' Lv ' + b.lvl : ''))}" tabindex="${b ? 0 : -1}">${b ? icon(b.id, 'ico xs') : '<span class="ico xs empty"></span>'}<span class="sl"><span class="sn">${esc(L().slots[slot])}</span><span class="pn${b ? '' : ' empty'}">${b ? esc(partName(b.id)) : esc(t('empty'))}</span></span>${b ? `<span class="lv">Lv ${b.lvl}</span>` : ''}${tip}</div>`;
 }
 function renderBlueprint() {
   const id = G.P.car.id;
@@ -191,7 +191,7 @@ export function renderShop() {
     const d = PART[it.id], p = price(it), col = TAGC[d.tag], poor = p > G.scrap, l = lvlOf(it), cur = G.build[d.slot];
     const tl = targetLvl(it), tr2 = !it.sold && tierOf(it) > 1 ? tl : 1; // badge = the level the find fits at
     const note = it.sold ? t('fitted') : l ? (l >= d.max ? t('maxed') : t('upTo', { n: tl })) : cur ? t('replaces', { x: partName(cur.id) }) + (tl > 1 ? ' · ' + t('upTo', { n: tl }) : '') : tl > 1 ? t('upTo', { n: tl }) : '';
-    return `<div class="card${tr2 > 1 ? ' t' + tr2 : ''}${it.sold ? ' sold' : ''}${it.locked ? ' locked' : ''}${poor && !it.sold ? ' poor' : ''}${cur && !l && !it.sold ? ' swap' : ''}" data-i="${i}" data-slot="${d.slot}" role="button" tabindex="${it.sold ? -1 : 0}" aria-disabled="${!!it.sold || poor}">
+    return `<div class="card${tr2 > 1 ? ' t' + tr2 : ''}${it.sold ? ' sold' : ''}${it.locked ? ' locked' : ''}${poor && !it.sold ? ' poor' : ''}${cur && !l && !it.sold ? ' swap' : ''}" data-i="${i}" data-slot="${d.slot}" title="${esc(nameOf(it) + ': ' + descOf(it))}" role="button" tabindex="${it.sold ? -1 : 0}" aria-disabled="${!!it.sold || poor}">
       ${icon(it.id)}
       <span class="cbody"><span class="tag"><b style="color:${col}">${esc(L().tags[d.tag])}</b> · ${esc(L().slots[d.slot])}</span>
       <b class="nm">${esc(nameOf(it))}${tr2 > 1 ? `<span class="tierb">${esc(t('tier', { n: tr2 }))}</span>` : ''}</b><span class="d">${esc(descOf(it))}</span>${note ? `<span class="note">${esc(note)}</span>` : ''}</span>
@@ -235,7 +235,7 @@ export function wire(onStart, onMenu, onLang, onResume) {
   $('contPanel').addEventListener('click', ev => {
     if (ev.target.closest('#contGo')) { onResume(); return }
     const ab = ev.target.closest('#contAbort'); if (!ab) return;
-    if (!ab.classList.contains('sure')) { ab.classList.add('sure'); ab.textContent = t('contSure'); return }
+    if (!ab.classList.contains('sure')) { ab.classList.add('sure'); ab.textContent = t('contSure'); clearTimeout(ab._t); ab._t = setTimeout(() => { ab.classList.remove('sure'); ab.textContent = t('contAbort') }, 3000); return } // disarms after 3 s
     clearRun(); buildMenu();
   });
   const act = (ev, card) => {
@@ -413,9 +413,16 @@ export function hud() {
     const subKey = Array.isArray(G.banner.sub) ? G.banner.sub[0] : ''; // sign style: yellow caution for elites and new enemies, green when the garage opens
     b.classList.toggle('caution', ['eliteSub', 'thiefIntro', 'spitIntro', 'bruteIntro'].includes(subKey)); b.classList.toggle('info', key === 'outOfFuel' || key === 'lapQuit');
     b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
+    const sub = tr(G.banner.sub); logMsg(tr(G.banner.s) + (sub ? ' · ' + sub : ''), key === 'outOfFuel' || key === 'lapQuit' ? '#7fdcaa' : b.classList.contains('caution') ? '#ffc23d' : '#ffffff');
+  }
+  // message history: the last lines, newest at the bottom, older ones fading
+  if (G.logV !== logV) {
+    logV = G.logV; const rows = (G.log || []).slice(-7), n = rows.length;
+    $('logList').innerHTML = rows.map((r, i) => `<li style="color:${r.col};opacity:${(.45 + .55 * (i + 1) / n).toFixed(2)}"><time>${r.lap}·${Math.floor(r.t / 60)}:${String(Math.floor(r.t % 60)).padStart(2, '0')}</time>${esc(r.s)}</li>`).join('');
   }
 }
 
+let logV = -1;
 /* floating numbers and off-screen spawn arrows, projected from the 3D world */
 const fx = $('fx'), pool = [], arrows = [];
 for (let i = 0; i < 40; i++) { const d = document.createElement('div'); fx.appendChild(d); pool.push(d) }
@@ -455,7 +462,7 @@ export function texts(project) {
       d.style.display = 'block';
       d.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-50%)`;
       d.style.opacity = Math.min(1, tx.life / tx.max * 2);
-      d.style.fontSize = tx.size + 'px'; d.style.color = tx.col;
+      d.style.fontSize = Math.round(tx.size * 1.4) + 'px'; d.style.color = tx.col; // 40% bigger than before
       set(d, tx.s);
     }
     // a red arrow at the screen edge for every spawn marker you can't see, a yellow one for an elite
