@@ -36,6 +36,7 @@ html,body{margin:0;height:100%;background:#9fcf7e;color:var(--ink);font:16px/1.4
   background:url(assets/loading-bg.jpg) center/cover,url(assets/menu-bg.jpg) center/cover,#24262b;transition:opacity .5s}
 #loading::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(24,26,30,.55),rgba(24,26,30,.85))}
 #loading.done{opacity:0;pointer-events:none}
+
 .ld{position:relative;display:grid;justify-items:center;gap:18px;width:min(560px,100%)}
 .ld img.lg{max-width:min(520px,100%);max-height:30vh;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
 .ld .tyre{width:68px;height:68px;border-radius:50%;border:9px dashed #141312;background:radial-gradient(circle,#c9ccd2 0 18%,#2a2826 19% 54%,#e24a32 55% 62%,#2a2826 63%);box-shadow:0 0 0 3px #2a2826,0 6px 0 rgba(0,0,0,.3);animation:spin 1s linear infinite}
@@ -109,13 +110,8 @@ html,body{margin:0;height:100%;background:#9fcf7e;color:var(--ink);font:16px/1.4
 .ang{color:var(--rust);font:600 18px Inter,sans-serif}
 .big{font:600 clamp(44px,6vw,64px)/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
 .big small,.num small{font:700 12px Inter,sans-serif;letter-spacing:.14em;margin-left:6px;color:var(--mute)}
-@keyframes bank{0%{transform:translateY(-50%) scale(1.12);box-shadow:0 0 0 3px #7fdcaa,0 0 30px rgba(127,220,170,.8)}100%{transform:translateY(-50%) scale(1)}}
-/* red pulse on the screen edges while a thief's hose drains your tank */
-  background:#1d1b1a;box-shadow:0 0 0 5px #ffc23d,0 0 0 8px #1d1b1a,0 16px 32px rgba(0,0,0,.5);transition:opacity .2s,transform .25s}
-@keyframes signShake{0%,100%{transform:translate(-50%,0) rotate(-2deg)}50%{transform:translate(-50%,2px) rotate(1.5deg)}}
-@keyframes swingB{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
-@media(prefers-reduced-motion:reduce){#craneSign.on,#craneSign .cs-swing{animation:none}}
-  background:linear-gradient(#2c2b29,#1a1918);box-shadow:0 0 0 2px #0d0c0b,0 0 0 4px #4a4844,0 10px 24px rgba(0,0,0,.5)}
+
+
 /* pause menu and settings */
 .btn.wide{min-width:min(300px,80vw)}
 .pmenu{display:grid;gap:10px;width:min(380px,92vw)}.pmenu .btn{width:100%}.pmenu .small{text-align:center;margin:0}
@@ -140,20 +136,6 @@ html,body{margin:0;height:100%;background:#9fcf7e;color:var(--ink);font:16px/1.4
 #fx .ptag i{display:block;height:5px;margin-top:3px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}.ptag u{display:block;height:100%;background:#7fdcaa}
 #fx .ptag.dry{color:#ff6b5a;box-shadow:0 0 0 2px #ff4a30}#fx .ptag.dry i{display:none}#fx .ptag.soon{color:#7fdcaa;animation:blink .8s steps(2) infinite}#fx .ptag.soon i{display:none}
 #fx .ptag.on{color:#7fdcaa;box-shadow:0 0 0 2px #7fdcaa,0 0 14px rgba(127,220,170,.6)}
-/* lap banner as a battered road sign: enamel plate, screws, a red oval header; yellow caution plate for elites,
-   green info plate when the garage opens */
-#banner{position:absolute;left:0;right:0;margin:0 auto;top:18%;width:max-content;min-width:min(620px,92vw);max-width:96vw;box-sizing:border-box;padding:20px 32px 22px;text-align:center;opacity:0;pointer-events:none;
-  background:linear-gradient(170deg,#f4f1ea,#d9d4c8 60%,#c7c0b0);border-radius:6px;box-shadow:0 0 0 3px #2a2826,0 0 0 6px #d9d4c8,0 14px 30px rgba(0,0,0,.5);color:#1d1b1a}
-#banner::before,#banner::after{content:"";position:absolute;top:10px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#8a857c 40%,#55514b 45%)}#banner::before{left:8px}#banner::after{right:8px}
-#banner b{display:inline-block;white-space:nowrap;padding:14px clamp(44px,7vw,84px) 16px;border-radius:50%;background:#d62a1f;color:#fff;font:900 clamp(40px,6.4vw,68px)/1 Rubik,Impact,sans-serif;letter-spacing:.01em;-webkit-text-stroke:1px #fff;box-shadow:0 0 0 4px #1d1b1a,0 0 0 8px #fff,0 0 0 12px #1d1b1a}
-#banner span{display:block;margin-top:30px;white-space:pre-line;font:800 clamp(19px,2.6vw,28px)/1.3 Rubik,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;-webkit-text-stroke:.4px currentColor}
-#banner.caution{background:repeating-linear-gradient(-45deg,#1d1b1a 0 16px,#ffc23d 16px 32px) top/100% 14px no-repeat,repeating-linear-gradient(-45deg,#1d1b1a 0 16px,#ffc23d 16px 32px) bottom/100% 14px no-repeat,linear-gradient(170deg,#ffd24d,#f2b62a);padding:32px 28px 34px}
-#banner.caution b{background:#1d1b1a;color:#ffc23d;box-shadow:0 0 0 4px #ffc23d,0 0 0 8px #1d1b1a}
-#banner.info{background:linear-gradient(170deg,#2f8a4f,#1f6a3a);color:#fff;box-shadow:0 0 0 3px #f4f1ea,0 0 0 6px #1f6a3a,0 14px 30px rgba(0,0,0,.5)}
-#banner.info b{background:#f4f1ea;color:#1f6a3a;box-shadow:0 0 0 4px #1f6a3a,0 0 0 8px #f4f1ea}
-#banner.go{animation:ban 2.6s ease-out forwards}
-#banner.go{transform-origin:50% 0}
-@keyframes ban{0%{opacity:0;transform:scale(1.3)}12%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0}}
 
 /* overlays */
 .ov{position:absolute;inset:0;background:linear-gradient(rgba(24,26,30,.35),rgba(24,26,30,.8));background-size:cover;background-position:center;overflow:auto;padding:clamp(18px,4vw,44px);display:flex;flex-direction:column;align-items:center;gap:16px}
@@ -250,11 +232,11 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
 .hint{font-size:13px;color:var(--mute);margin:0}
 .bp{background:rgba(22,40,58,.85);border:1px solid rgba(143,208,234,.35);border-radius:16px;padding:12px;background-image:linear-gradient(rgba(143,208,234,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(143,208,234,.08) 1px,transparent 1px);background-size:20px 20px}
 /* blueprint views: drawing + markers in SVG, label chips laid over it in % so they track the drawing */
-.bpview{position:relative;margin-top:6px;z-index:1}.bpview:hover,.bpview:focus-within{z-index:4}.chip:hover,.chip:focus{z-index:6}.bpview+.bpview{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(143,208,234,.3)}
-.vlbl{font:800 11px Rubik,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(143,208,234,.75)}
-.bpstage{position:relative;width:min(100%,calc((100vh - 380px) * 600 / 490));min-width:min(100%,380px);margin:0 auto}.bpstage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.car-o path,.car-o circle{fill:rgba(143,208,234,.08);stroke:var(--bp);stroke-width:2}.car-o .dent{fill:none;stroke-width:1.5;opacity:.8}.car-o .patch{fill:rgba(143,208,234,.18);stroke-dasharray:3 2}.car-o .rivet{fill:var(--bp);stroke:none}.car-o .spoiler{fill:rgba(255,194,61,.18);stroke:var(--haz)}
-.ld{stroke:rgba(143,208,234,.45);stroke-width:1.5;stroke-dasharray:4 4}.ld.on{stroke:var(--bp);stroke-dasharray:none}
+.chip:hover,.chip:focus{z-index:6}
+
+
+
+
 .chip{position:absolute;display:flex;align-items:center;gap:8px;width:max-content;max-width:52%;padding:6px 10px 6px 6px;border-radius:10px;background:rgba(16,28,40,.92);border:1.5px solid rgba(143,208,234,.35);white-space:nowrap;transform:translate(0,-50%);outline:none}
 .chip.r{transform:translate(-100%,-50%)}.chip.c{transform:translate(-50%,-50%)}
 .chip.on{border-color:var(--bp);cursor:help}.chip.hl{border-color:var(--haz);box-shadow:0 0 0 3px rgba(255,194,61,.3)}
@@ -266,21 +248,21 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
 .chip.up .tip{top:auto;bottom:calc(100% + 8px)}
 .chip .tip b{display:block;font:800 14px Rubik,sans-serif;color:#fff;margin-bottom:4px}.chip .tip span{display:block;font:500 13px/1.35 Inter,sans-serif;color:#d9dde3}.chip .tip i{display:block;margin-top:6px;font:800 11px Rubik,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase}
 .chip.on:hover .tip,.chip.on:focus .tip{display:block}
-.car-o rect{fill:rgba(143,208,234,.08);stroke:var(--bp);stroke-width:2}.car-o line{stroke:var(--bp);stroke-width:1.5;stroke-dasharray:4 4}
-.mk circle{fill:#16283a;stroke:rgba(143,208,234,.7);stroke-width:2}.mk.on circle{fill:var(--bp);stroke:#fff}
-.mk text{font:800 14px Rubik,sans-serif;text-anchor:middle;fill:var(--bp)}.mk.on text{fill:#16283a}
-.mk.hl circle{stroke:var(--haz);stroke-width:4}
+
+
+
+
 /* car stats on a riveted plate, like the in-game HUD */
 .plate.static{position:relative;padding:16px 18px 16px 24px;display:block}.plate.static h3{margin:0 0 8px;font:900 20px Rubik,sans-serif;color:#ffc23d;letter-spacing:.02em}
 .plate.static .stat{border-bottom:1px solid rgba(255,255,255,.08);padding:5px 0;font:600 14px Inter,sans-serif;color:#d9d3c4}.plate.static .stat span+span{font:800 14px Rubik,sans-serif;color:#fff}
-.bplist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
-.bprow{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;align-items:center;gap:8px;background:rgba(16,28,40,.85);border:1.5px solid rgba(143,208,234,.3);border-radius:10px;padding:5px 8px;transition:border-color .12s,box-shadow .12s}
-.bprow.on{border-color:rgba(143,208,234,.7)}.bprow.hl{border-color:var(--haz);box-shadow:0 0 0 3px rgba(255,194,61,.3)}
-.bprow .num{font:800 13px Rubik,sans-serif;color:var(--bp);text-align:center}
-.bprow .sl{display:grid;gap:1px}
+
+
+
+
+
 .sn{font:700 10px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--bp)}
 .pn{font-size:13.5px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}.pn.empty{color:var(--mute);font-weight:500;font-style:italic}
-.bprow .lv{font-size:11px;color:var(--haz);white-space:nowrap}
+
 /* sticky footer, pushed to the bottom of the screen when the garage is shorter than the window: a full-width frosted bar (box-shadow + clip-path bleed it to both screen edges) */
 .gfoot{margin-top:auto;position:sticky;bottom:calc(-1 * clamp(18px,4vw,44px));margin-bottom:calc(-1 * clamp(18px,4vw,44px));padding:14px 0 clamp(18px,4vw,44px);background:rgba(20,21,25,.9);box-shadow:0 0 0 100vmax rgba(20,21,25,.9);clip-path:inset(0 -100vmax);border-top:1px solid rgba(255,255,255,.08);backdrop-filter:blur(8px);z-index:2}
 .panel{background:var(--glass2);border-radius:16px;padding:14px 16px}
@@ -312,17 +294,17 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
 @media(pointer:coarse){#touch{display:block}#cluster{bottom:184px;left:8px;width:clamp(190px,34vw,260px)}#tPause{bottom:116px}}
 @media(max-width:900px){.tl{width:min(240px,30vw)}#bossPnl{width:min(360px,36vw)}}
 @media(max-width:700px){.plate .hd{font-size:9.5px;letter-spacing:.05em}.tl{width:52vw;padding:8px 10px 8px 14px;gap:6px}.badge{width:30px;height:30px}.badge.sm{width:24px;height:24px}.plate .hd .val{font-size:13px}.plate .hd .chip{display:none}.tr{padding:8px 12px 8px 16px;gap:8px}.sico{width:44px;height:44px}.snum{font-size:26px}.num{font-size:22px}
-  #bossPnl{top:84px;width:min(300px,76vw)}#cluster{width:205px}#banner{top:26%}#count{top:60%}.meter span{font-size:9.5px;padding:0 6px}.big{font-size:36px}}
+  #bossPnl{top:84px;width:min(300px,76vw)}#cluster{width:205px}#count{top:60%}.meter span{font-size:9.5px;padding:0 6px}.big{font-size:36px}}
 @media(max-width:1200px){.garage{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(170px,.55fr);gap:14px}}
 @media(max-width:1200px){.lockbtn span{display:none}.card .tierb{margin-left:6px}.card .price{font-size:15px}}
 @media(max-width:1200px) and (max-height:860px){.card .d{-webkit-line-clamp:2!important}}
 @media(max-width:1000px){.garage{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.garage .panel{grid-column:1/-1}}
 @media(max-width:600px){.chip{padding:4px 6px 4px 4px;gap:5px}.chip .pn{font-size:11px}.chip .sn{font-size:8px}.chip .lv{display:none}.ico.xs.empty,.chip .ico.xs{width:20px;height:20px}}
 @media(max-width:820px){.grid3{grid-template-columns:minmax(0,1fr)}.car{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:12px}.car img{grid-row:span 7}.garage{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){#banner{padding:16px 14px 18px}#banner b{font-size:34px;padding:10px 34px 11px}#banner span{font-size:16px;margin-top:22px}.gfoot .btn{padding:10px 14px;font-size:14px;min-height:44px}.gfoot{gap:8px}.grid2{grid-template-columns:minmax(0,1fr)}.car{grid-template-columns:minmax(0,1fr)}.car img{grid-row:auto}.tl{width:44vw;padding:10px}.lockbtn span{display:none}}
-@media(prefers-reduced-motion:reduce){#vign.on{animation:none;opacity:.7}.car,.card,#banner.go{animation-duration:.01s;opacity:1}.ld .tyre{animation:none}}
+@media(max-width:600px){.gfoot .btn{padding:10px 14px;font-size:14px;min-height:44px}.gfoot{gap:8px}.grid2{grid-template-columns:minmax(0,1fr)}.car{grid-template-columns:minmax(0,1fr)}.car img{grid-row:auto}.tl{width:44vw;padding:10px}.lockbtn span{display:none}}
+@media(prefers-reduced-motion:reduce){#vign.on{animation:none;opacity:.7}.car,.card{transition:none}.ld .tyre{animation:none}}
 /* very short screens (≤ 740px tall): one-line card descriptions, smaller header and stats rows */
-@media(max-height:740px) and (min-width:1001px){.card .d{-webkit-line-clamp:2!important;font-size:12.5px;line-height:1.25}.card .tag{font-size:11px}#build .stat{padding:3px 0;font-size:13px}#build h3{margin:0 0 4px}.bpview+.bpview{margin-top:8px;padding-top:6px}.gfoot .btn{min-height:42px;padding:8px 16px}}
+@media(max-height:740px) and (min-width:1001px){.card .d{-webkit-line-clamp:2!important;font-size:12.5px;line-height:1.25}.card .tag{font-size:11px}#build .stat{padding:3px 0;font-size:13px}#build h3{margin:0 0 4px}.gfoot .btn{min-height:42px;padding:8px 16px}}
 #menu .pack .d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 /* garage on short screens: tighter cards (2-line descriptions), so the whole garage fits without scrolling */
 @media(max-height:860px) and (min-width:901px){#shop{padding-top:16px;gap:10px}#shop h2{font-size:26px}#cards{gap:6px}.card{padding:7px 10px;gap:10px;grid-template-columns:44px minmax(0,1fr) auto}.card .ico{width:44px;height:44px}
@@ -331,43 +313,29 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
 .bp{--ink2:#4b3220;--red2:#8a2b1a;border-radius:3px;padding:24px 24px 18px;border:10px solid #1d1b1a;
   background-color:#e7d9b9;background-image:radial-gradient(ellipse at 18% 28%,rgba(150,105,55,.2),transparent 42%),radial-gradient(ellipse at 82% 74%,rgba(140,95,45,.22),transparent 46%),radial-gradient(circle at 60% 15%,rgba(170,130,80,.14),transparent 30%),radial-gradient(ellipse at center,transparent 52%,rgba(95,62,30,.38));
   background-size:auto;box-shadow:inset 0 0 0 11px #f2ede3,inset 0 0 0 12px rgba(0,0,0,.12),0 12px 30px rgba(0,0,0,.55)}
-.bp .bplbl{color:var(--ink2);font:italic 600 13px Georgia,'Times New Roman',serif;letter-spacing:.14em}
-.bp .vlbl{font:italic 600 13px Georgia,'Times New Roman',serif;letter-spacing:.06em;text-transform:none;color:#5a3d22}
-.bp .bpview+.bpview{border-top:0;margin-top:4px;padding-top:0}
+
+
+
 .bptitle{display:table;margin:2px auto 0;padding:3px 16px;border:1px solid var(--ink2);background:rgba(250,244,230,.55);font:600 14px Georgia,'Times New Roman',serif;color:#2a1c10;position:relative;z-index:2}
 .bp pattern line{stroke:#4b3220;stroke-width:.7;opacity:.75}
-.bp .car-o path,.bp .car-o circle,.bp .car-o rect{fill:rgba(75,50,32,.035);stroke:var(--ink2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.bp .car-o line{stroke:var(--ink2);stroke-width:1.2;stroke-dasharray:none}
-.bp .car-o.ghost{opacity:.32}.bp .car-o.ghost .hatch,.bp .car-o.ghost .tyre{fill:none}
-.bp .side .car-o .hatch{fill:url(#hside);stroke:none}.bp .top .car-o .hatch{fill:url(#htop);stroke:none}
-.bp .side .car-o .tyre{fill:url(#xside)}.bp .top .car-o .tyre{fill:url(#xtop)}
-.bp .car-o .dent{fill:none;stroke-width:1.3}.bp .car-o .patch{fill:rgba(75,50,32,.08);stroke-dasharray:3 2}.bp .car-o .rivet{fill:var(--ink2);stroke:none}
-.bp .car-o .spoiler{fill:rgba(138,43,26,.12);stroke:var(--red2)}
-.bp .cons line,.bp .cons circle,.bp .cons path{fill:none;stroke:rgba(75,50,32,.22);stroke-width:.8}
+
+
+
+
+
+
+
+
 .bp .nt{fill:none;stroke:rgba(75,50,32,.42);stroke-width:.8;stroke-linecap:round}
 .bp line.ld{stroke:rgba(75,50,32,.5);stroke-width:1.2;stroke-dasharray:4 3}.bp line.ld.on{stroke:var(--red2);stroke-dasharray:none;stroke-width:1.4}
-.bp .mk circle{fill:#f3ead3;stroke:var(--ink2);stroke-width:1.6}.bp .mk.on circle{fill:var(--red2);stroke:#f6efe0;stroke-width:2}.bp .mk.hl circle{stroke:#e8a92a;stroke-width:3.5}
+
 .bp .chip{background:rgba(247,240,224,.96);border:1.5px solid rgba(75,50,32,.45);box-shadow:1px 2px 0 rgba(75,50,32,.22)}
 .bp .chip.on{border-color:var(--ink2)}.bp .chip.hl{border-color:#e8a92a;box-shadow:0 0 0 3px rgba(232,169,42,.35)}
 .bp .chip .sn{color:#8a5a2a}.bp .chip .pn{color:#2a1c10}.bp .chip .pn.empty{color:#8b7a62}.bp .chip .lv{color:var(--red2)}
 .bp .ico.xs.empty{border-color:rgba(75,50,32,.45)}
 .bp .chip .tip{background:#f7f0e0;border-color:var(--ink2);box-shadow:0 10px 24px rgba(0,0,0,.4)}.bp .chip .tip b{color:#2a1c10}.bp .chip .tip span{color:#4b3a2a}
-@media(max-height:860px){.bp{padding:14px 16px 10px;border-width:8px}.bptitle{font-size:12px;padding:2px 12px}.bp .vlbl{font-size:12px}}
+@media(max-height:860px){.bp{padding:14px 16px 10px;border-width:8px}.bptitle{font-size:12px;padding:2px 12px}}
 @media(max-height:800px) and (min-width:1001px){#lockHint{display:none}}
-/* wrecking-ball warning: a see-through red HUD frame (cut corners, chevrons, hazard bands) high on the screen that
-   fades in and out slowly for the whole warning, so it never hides your car */
-#craneSign{position:absolute;left:50%;top:clamp(74px,12vh,120px);width:min(560px,88vw);transform:translateX(-50%);padding:12px 40px 14px;text-align:center;pointer-events:none;opacity:0;visibility:hidden;color:#ff4a3a;
-  background:linear-gradient(rgba(140,10,8,.26),rgba(60,4,4,.3));box-shadow:inset 0 0 0 2px rgba(255,58,42,.85),inset 0 0 26px rgba(255,40,30,.45);
-  clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% calc(100% - 20px),calc(100% - 20px) 100%,20px 100%,0 calc(100% - 20px),0 20px)}
-#craneSign::before,#craneSign::after{content:"";position:absolute;left:24px;right:24px;height:7px;background:repeating-linear-gradient(-45deg,rgba(255,58,42,.8) 0 9px,transparent 9px 18px)}
-#craneSign::before{top:6px}#craneSign::after{bottom:6px}
-#craneSign.on{visibility:visible;animation:csFlash 1.2s ease-in-out infinite alternate}
-#craneSign .cs-head{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:6px;font:900 clamp(30px,4.6vw,46px)/1 Rubik,Impact,sans-serif;letter-spacing:.24em;text-shadow:0 0 14px rgba(255,50,30,.9)}
-#craneSign .cs-head i{font-style:normal;font-size:.42em;letter-spacing:-.05em;opacity:.85}
-#craneSign .cs-body b{display:block;margin:6px 0 4px;font:800 clamp(13px,1.7vw,18px)/1.2 Rubik,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffb0a6;text-shadow:0 0 8px rgba(255,50,30,.7)}
-#craneSign .cs-body span{display:none}
-@keyframes csFlash{from{opacity:.18}to{opacity:.88}}
-@media(prefers-reduced-motion:reduce){#craneSign.on{animation:none;opacity:.75}}
 /* garage showroom: the 3D turntable (canvas) under a work lamp, the slot grid below it */
 .showroom{min-width:0;display:flex;flex-direction:column;align-self:stretch;min-height:0}
 .bp3d{position:relative;width:100%;flex:1 1 auto;min-height:220px;overflow:visible} /* no frame: the car stands on the garage floor of the backdrop */
@@ -420,101 +388,86 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
 }
 /* phone HUD: full hull number */
 @media(max-width:700px){.tl{width:auto;max-width:70vw}.plate .hd .val{overflow:visible;text-overflow:clip;white-space:nowrap}}
-#banner,#craneSign{z-index:2} /* signs above the floating texts */
 #log li{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-/* v7: signs get more breathing room; the wrecking-ball warning is more solid and readable */
-#banner{padding:30px clamp(40px,4.5vw,64px) 34px}#banner span{margin-top:34px;padding:0 6px}
-#banner.caution{padding:40px clamp(40px,4.5vw,64px) 44px}
-@media(max-width:600px){#banner{padding:20px 20px 24px}#banner.caution{padding:30px 20px 32px}#banner span{margin-top:24px}}
-#craneSign{padding:16px 48px 18px;background:linear-gradient(rgba(70,6,4,.93),rgba(40,3,3,.95));box-shadow:inset 0 0 0 2px rgba(255,70,50,.95),inset 0 0 26px rgba(255,40,30,.45),0 8px 26px rgba(0,0,0,.45)}
-#craneSign .cs-head{color:#ff5a46;text-shadow:0 0 10px rgba(255,50,30,.8),0 2px 0 rgba(0,0,0,.6)}
-#craneSign .cs-body b{color:#ffd6cf;text-shadow:0 1px 0 rgba(0,0,0,.7),0 0 8px rgba(255,50,30,.5)}
-@keyframes csFlash{from{opacity:.8}to{opacity:1}}
-/* ---------- plate signs (v7) ----------
-   Each plate is split down the middle of its top tab into two images, and each half is a 9-slice (border-image):
-   corners and the tab half keep their size, the plain strips in between and the face stretch. So a sign can be any
-   width (≥ its corners + tab) and still show crisp bolts, stripes and lamps. --s scales the whole plate. */
-.sg{--s:.82;position:relative;isolation:isolate;box-sizing:border-box;background:none!important;box-shadow:none!important;clip-path:none!important;border-radius:0!important;
-  padding:calc(var(--T)*var(--s)*1px + 6px) calc(var(--cL)*var(--s)*1px + 24px) calc(var(--B)*var(--s)*1px + 4px)!important;
-  min-width:calc((var(--cL) + var(--ht)) * 2 * var(--s) * 1px + 24px)!important}
-.sg::before,.sg::after{content:"";position:absolute!important;top:0!important;bottom:0!important;height:auto!important;width:calc(50% + .5px)!important;border-radius:0!important;margin:0!important;transform:none!important;box-sizing:border-box;border-style:solid;z-index:-1;background:none!important;animation:none}
-.sg::before{left:0!important;right:auto!important;border-width:calc(var(--T)*var(--s)*1px) calc(var(--ht)*var(--s)*1px) calc(var(--B)*var(--s)*1px) calc(var(--cL)*var(--s)*1px);border-image:var(--L) var(--T) var(--ht) var(--B) var(--cL) fill stretch}
-.sg::after{right:0!important;left:auto!important;border-width:calc(var(--T)*var(--s)*1px) calc(var(--cR)*var(--s)*1px) calc(var(--B)*var(--s)*1px) calc(var(--ht)*var(--s)*1px);border-image:var(--R) var(--T) var(--cR) var(--B) var(--ht) fill stretch}
-@media(max-width:700px){.sg{--s:.5}}
-.pl-steel_dark{--L:url(assets/signs/steel_dark-l.png);--R:url(assets/signs/steel_dark-r.png);--T:65;--B:60;--cL:63;--cR:63;--ht:10;--tc:#ffc23d;--sc:#efe3c8}
-.pl-steel_yellow{--L:url(assets/signs/steel_yellow-l.png);--R:url(assets/signs/steel_yellow-r.png);--T:78;--B:58;--cL:60;--cR:60;--ht:101;--tc:#1d1b1a;--sc:#2a2622}
-.pl-steel_green{--L:url(assets/signs/steel_green-l.png);--R:url(assets/signs/steel_green-r.png);--T:59;--B:57;--cL:60;--cR:60;--ht:10;--tc:#f6efd9;--sc:#e6f3e0}
-.pl-lamp_dark{--L:url(assets/signs/lamp_dark-l.png);--R:url(assets/signs/lamp_dark-r.png);--T:132;--B:63;--cL:64;--cR:64;--ht:162;--tc:#ffc23d;--sc:#efe3c8}
-.pl-lamp_yellow{--L:url(assets/signs/lamp_yellow-l.png);--R:url(assets/signs/lamp_yellow-r.png);--T:97;--B:66;--cL:59;--cR:59;--ht:86;--tc:#1d1b1a;--sc:#2a2622}
-.pl-lamp_green{--L:url(assets/signs/lamp_green-l.png);--R:url(assets/signs/lamp_green-r.png);--T:98;--B:62;--cL:61;--cR:61;--ht:106;--tc:#f6efd9;--sc:#e6f3e0}
-.pl-wood_dark{--L:url(assets/signs/wood_dark-l.png);--R:url(assets/signs/wood_dark-r.png);--T:81;--B:65;--cL:64;--cR:64;--ht:172;--tc:#ffc23d;--sc:#efe3c8}
-.pl-wood_cream{--L:url(assets/signs/wood_cream-l.png);--R:url(assets/signs/wood_cream-r.png);--T:85;--B:67;--cL:61;--cR:61;--ht:146;--tc:#3a2414;--sc:#3a2c20}
-.pl-wood_teal{--L:url(assets/signs/wood_teal-l.png);--R:url(assets/signs/wood_teal-r.png);--T:68;--B:63;--cL:60;--cR:60;--ht:10;--tc:#f6efd9;--sc:#e3f1f0}
-/* the big lap / warning sign on a plate */
-#banner.sg{min-width:0;width:max-content;max-width:96vw}
-#banner.sg b{display:block;padding:0 6px;border-radius:0;background:none;box-shadow:none;-webkit-text-stroke:0;color:var(--tc);font:900 clamp(34px,4.8vw,58px)/1.05 Rubik,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-shadow:0 2px 0 rgba(0,0,0,.35)}
-#banner.sg span{margin-top:12px;color:var(--sc);font-size:clamp(16px,2vw,22px);-webkit-text-stroke:0;text-shadow:none}
-#banner.sg.pl-lamp_dark b,#banner.sg.pl-steel_dark b,#banner.sg.pl-wood_dark b{text-shadow:0 0 14px rgba(255,194,61,.45),0 2px 0 rgba(0,0,0,.6)}
-#banner.sg span:empty{display:none}
-/* wrecking-ball warning on the dark plate, red text, pulsing */
-#craneSign.sg{width:auto;min-width:0;color:#ff5a46}
-#craneSign.sg .cs-head{color:#ff5a46;text-shadow:0 0 12px rgba(255,50,30,.85),0 2px 0 rgba(0,0,0,.7)}
-#craneSign.sg .cs-body b{color:#ffe0d8}
-#craneSign.sg.on{animation:csFlash 1.2s ease-in-out infinite alternate}
 /* v7 fixes: phone garage leaves room for the 2-row footer; chip names wrap at word boundaries; the history panel
    gets shorter on short screens and steps aside while a sign is up on phones */
 @media(max-width:700px){#shop{padding-bottom:150px}#build{width:100%}}
 .slotgrid .chip .pn,.chip .pn{overflow-wrap:normal;word-break:normal;hyphens:auto}
 @media(max-height:860px){#log li:nth-last-child(n+5){display:none}}@media(max-height:860px) and (min-width:701px){#log{width:min(460px,38vw)}}
 #log{transition:opacity .25s}#log.hush{opacity:0}
-#banner .note:empty,#dangerSign .note:empty{display:none!important} /* lap signs have no white board */
 .plate .hd .chip:empty{display:none} /* the fire-rate chip next to ETTE showed an empty bubble */
 .slotgrid .chip{position:relative}.slotgrid .chip .lv{position:absolute;right:6px;bottom:5px;top:auto;font-size:10px}.slotgrid .chip.on .pn{padding-right:22px}.slotgrid .chip .pn{font-size:12px}.slotgrid .chip .sl{padding-right:0;min-width:0;flex:1}
-.pl-lamp_blue{--L:url(assets/signs/lamp_blue-l.png);--R:url(assets/signs/lamp_blue-r.png);--T:98;--B:62;--cL:61;--cR:61;--ht:106;--tc:#f6efd9;--sc:#f6efd9}
-.pl-lamp_amber{--L:url(assets/signs/lamp_amber-l.png);--R:url(assets/signs/lamp_amber-r.png);--T:98;--B:62;--cL:61;--cR:61;--ht:106;--tc:#1d1b1a;--sc:#1d1b1a}
-.pl-lamp_orange{--L:url(assets/signs/lamp_orange-l.png);--R:url(assets/signs/lamp_orange-r.png);--T:98;--B:62;--cL:61;--cR:61;--ht:106;--tc:#fff4e2;--sc:#fff4e2}
-.pl-lamp_purple{--L:url(assets/signs/lamp_purple-l.png);--R:url(assets/signs/lamp_purple-r.png);--T:98;--B:62;--cL:61;--cR:61;--ht:106;--tc:#f6efd9;--sc:#f6efd9}
-.pl-lamp_grey{--L:url(assets/signs/lamp_grey-l.png);--R:url(assets/signs/lamp_grey-r.png);--T:98;--B:62;--cL:61;--cR:61;--ht:106;--tc:#f6efd9;--sc:#f6efd9}
-/* v8 signs: a coloured title plate (the lamp plate in 6 colours) with the explanation on a white board below.
-   Colour = what kind of message: blue a new lap, amber a new kind of enemy, orange a boss, green the lap is over,
-   grey you stopped the lap. The red wrecking-ball warning is separate and unchanged. */
-#banner{background:none!important;box-shadow:none!important;padding:0!important;min-width:0!important;width:max-content;max-width:96vw;display:flex;flex-direction:column;align-items:center}
-#banner::before,#banner::after{display:none!important}
-.tsign .ttl b{display:block;padding:0;border-radius:0;background:none;box-shadow:none;-webkit-text-stroke:0;color:var(--tc);font:900 clamp(34px,4.6vw,56px)/1.05 Rubik,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.4)}
-.tsign .ttl.pl-lamp_amber b{text-shadow:0 1px 0 rgba(255,255,255,.35)}
-.tsign .note{display:block;position:relative;max-width:min(580px,88vw);margin-top:0;padding:12px 24px 14px;color:#1d1b1a;text-align:center;white-space:pre-line;
-  font:800 clamp(15px,1.7vw,20px)/1.3 Rubik,sans-serif;text-transform:uppercase;letter-spacing:.02em;-webkit-text-stroke:0;text-shadow:none;
-  background:linear-gradient(170deg,#fdfcf7,#e8e3d6);box-shadow:0 8px 18px rgba(0,0,0,.4);transform:rotate(-2deg)}
-.tsign .note:empty{display:none}
-/* Hangend: a white enamel board on two chains */
-.tsign[data-note=hang] .note{margin-top:26px;border-radius:6px;box-shadow:inset 0 0 0 3px #2a2c30,inset 0 0 0 5px #fdfcf7,inset 0 0 0 6px rgba(42,44,48,.35),0 8px 18px rgba(0,0,0,.4)}
-.tsign[data-note=hang] .note::before,.tsign[data-note=hang] .note::after{content:"";position:absolute;top:-30px;width:7px;height:32px;border-radius:3px;
-  background:repeating-linear-gradient(#9a968e 0 6px,#55585e 6px 8px,transparent 8px 9px,#9a968e 9px 15px,#3a3c40 15px 16px);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
-.tsign[data-note=hang] .note::before{left:18%;transform:rotate(2deg)}.tsign[data-note=hang] .note::after{right:18%;transform:rotate(1deg);height:28px;top:-27px}
-/* Plakbriefke: a paper note stuck on with hazard tape */
-.tsign[data-note=tape] .note{margin-top:-6px;transform:rotate(1.6deg);border-radius:2px;background:linear-gradient(175deg,#fffef9,#efeadd);padding:16px 26px 14px}
-.tsign[data-note=tape] .note::before,.tsign[data-note=tape] .note::after{content:"";position:absolute;top:-9px;width:64px;height:18px;background:repeating-linear-gradient(-45deg,#1d1b1a 0 8px,#ffc23d 8px 16px);opacity:.92;box-shadow:0 1px 2px rgba(0,0,0,.35)}
-.tsign[data-note=tape] .note::before{left:-14px;transform:rotate(-24deg)}.tsign[data-note=tape] .note::after{right:-14px;transform:rotate(22deg)}
-/* Geschroefd: a white plate bolted on just under the title plate */
-.tsign[data-note=bolt] .note{margin-top:-10px;transform:rotate(-1.4deg);border-radius:4px;padding:14px 34px 14px;
-  background:radial-gradient(circle,#b7b2a8 0 3px,#4a4740 3.5px,transparent 4.5px) 12px 50%/9px 9px no-repeat,radial-gradient(circle,#b7b2a8 0 3px,#4a4740 3.5px,transparent 4.5px) calc(100% - 12px) 50%/9px 9px no-repeat,linear-gradient(170deg,#fdfcf7,#e5e0d2);
-  box-shadow:inset 0 0 0 2px #3a3c40,0 6px 14px rgba(0,0,0,.4)}
-@media(max-width:700px){.tsign .note{padding:9px 16px 10px}}
-.pl-lamp_red{--L:url(assets/signs/lamp_red-l.png);--R:url(assets/signs/lamp_red-r.png);--T:98;--B:62;--cL:61;--cR:61;--ht:106;--tc:#fff3ea;--sc:#fff3ea}
-/* v9: all signs (lap, lap over, stopped, danger) hang at the top centre, drop in from above with a bounce, and
-   their white board swings on its chains before settling */
-.tsign{position:absolute!important;left:0;right:0;margin:0 auto;top:8px!important;width:max-content;max-width:96vw;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:2;opacity:0}
-.tsign .ttl{--s:.6}
-.tsign .ttl b{position:relative;top:-.14em;font-size:clamp(26px,3.3vw,42px)!important} /* caps sit optically low: lift them to the middle of the plate */
-.tsign .note{--rot:-2deg;transform-origin:50% -24px;font-size:clamp(13px,1.35vw,17px)!important;padding:9px 20px 10px!important}
-.tsign[data-note=tape] .note{--rot:1.6deg;transform-origin:50% 0}.tsign[data-note=bolt] .note{--rot:-1.4deg;transform-origin:50% 0}
-#banner.tsign.go{animation:signDrop 3s cubic-bezier(.3,.7,.4,1) both}
-#banner.tsign.go .note{animation:noteSwing 1.9s .3s ease-out both}
-#dangerSign{opacity:0;visibility:hidden}
-#dangerSign.on{visibility:visible;animation:signIn .5s cubic-bezier(.3,.7,.4,1) both}
-#dangerSign.on .note{animation:noteSwing 1.9s .3s ease-out both}
-#dangerSign.on .ttl{animation:redPulse .6s ease-in-out infinite alternate}
+/* ---------- signs ----------
+   Every on-screen sign (#banner: lap / out of fuel / lap stopped, #dangerSign: wrecking ball) is a .tsign:
+   a coloured lamp plate (.ttl) that falls in at the top centre, with an optional white board (.board) hanging
+   under it on two chains. The board style follows the "Uitleg-bordje" setting (data-note: hang, tape, bolt).
+
+   Plate art: each plate PNG is cut down the middle of its top tab into two halves, and each half is drawn as a
+   9-slice border-image (.sg ::before / ::after). Corners and the tab keep their size, the strips and face stretch,
+   so a plate fits any text width with crisp bolts and lamp. --s scales the whole plate; --T/--B/--cL/--cR/--ht
+   are the slice sizes in image pixels, --tc the text colour and --lc the colour of the lamp glow. */
+.sg{--s:.6;position:relative;isolation:isolate;box-sizing:border-box;
+  padding:calc(var(--T)*var(--s)*1px + 6px) calc(var(--cL)*var(--s)*1px + 24px) calc(var(--B)*var(--s)*1px + 4px);
+  min-width:calc((var(--cL) + var(--ht)) * 2 * var(--s) * 1px + 24px)}
+.sg::before,.sg::after{content:"";position:absolute;top:0;bottom:0;width:calc(50% + .5px);box-sizing:border-box;border-style:solid;z-index:-1}
+.sg::before{left:0;border-width:calc(var(--T)*var(--s)*1px) calc(var(--ht)*var(--s)*1px) calc(var(--B)*var(--s)*1px) calc(var(--cL)*var(--s)*1px);border-image:var(--L) var(--T) var(--ht) var(--B) var(--cL) fill stretch}
+.sg::after{right:0;border-width:calc(var(--T)*var(--s)*1px) calc(var(--cR)*var(--s)*1px) calc(var(--B)*var(--s)*1px) calc(var(--ht)*var(--s)*1px);border-image:var(--R) var(--T) var(--cR) var(--B) var(--ht) fill stretch}
+/* lamp plate colours: blue = lap, green = lap over, grey = lap stopped, red = danger; amber/orange/purple/yellow/dark
+   are spare variants for future sign types */
+[class*=pl-lamp_]{--T:98;--B:62;--cL:61;--cR:61;--ht:106;--tc:#f6efd9;--lc:225,240,255}
+.pl-lamp_blue{--L:url(assets/signs/lamp_blue-l.png);--R:url(assets/signs/lamp_blue-r.png);--lc:190,232,255}
+.pl-lamp_green{--L:url(assets/signs/lamp_green-l.png);--R:url(assets/signs/lamp_green-r.png);--lc:190,255,150}
+.pl-lamp_grey{--L:url(assets/signs/lamp_grey-l.png);--R:url(assets/signs/lamp_grey-r.png);--lc:255,244,210}
+.pl-lamp_red{--L:url(assets/signs/lamp_red-l.png);--R:url(assets/signs/lamp_red-r.png);--tc:#fff3ea;--lc:255,190,150}
+.pl-lamp_amber{--L:url(assets/signs/lamp_amber-l.png);--R:url(assets/signs/lamp_amber-r.png);--tc:#1d1b1a}
+.pl-lamp_orange{--L:url(assets/signs/lamp_orange-l.png);--R:url(assets/signs/lamp_orange-r.png);--tc:#fff4e2}
+.pl-lamp_purple{--L:url(assets/signs/lamp_purple-l.png);--R:url(assets/signs/lamp_purple-r.png)}
+.pl-lamp_yellow{--L:url(assets/signs/lamp_yellow-l.png);--R:url(assets/signs/lamp_yellow-r.png);--tc:#1d1b1a}
+.pl-lamp_dark{--L:url(assets/signs/lamp_dark-l.png);--R:url(assets/signs/lamp_dark-r.png)}
+
+.tsign{position:absolute;left:0;right:0;top:8px;margin:0 auto;width:max-content;max-width:96vw;display:flex;flex-direction:column;align-items:center;
+  pointer-events:none;z-index:2;opacity:0;transform-origin:50% 0}
+.tsign .ttl{position:relative;z-index:2}
+/* caps sit optically low on the plate, so the title is lifted a little to look centred */
+.tsign .ttl b{display:block;position:relative;top:-.14em;color:var(--tc);font:900 clamp(26px,3.3vw,42px)/1.05 Rubik,Impact,sans-serif;
+  letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.tsign .pl-lamp_amber b,.tsign .pl-lamp_yellow b{text-shadow:0 1px 0 rgba(255,255,255,.35)}
 #dangerSign .ttl b{letter-spacing:.16em}
+
+/* the lamp on the plate's top tab: a glow (::after) that flickers, and a dark cover (::before) for the dips */
+.tsign .lamp{position:absolute;left:50%;top:calc(18px*var(--s));width:calc(104px*var(--s));height:calc(22px*var(--s));transform:translate(-50%,-50%);border-radius:40%;z-index:1}
+.tsign .lamp::after{content:"";position:absolute;inset:-60% -25%;border-radius:50%;mix-blend-mode:screen;animation:lampFlick 3.1s linear infinite;
+  background:radial-gradient(ellipse at center,rgba(var(--lc),.95) 0 30%,rgba(var(--lc),.45) 50%,rgba(var(--lc),0) 72%)}
+.tsign .lamp::before{content:"";position:absolute;inset:8% 4%;border-radius:30%;background:rgba(18,20,26,.85);mix-blend-mode:multiply;opacity:0;animation:lampDim 3.1s linear infinite}
+#dangerSign .lamp::after,#dangerSign .lamp::before{animation-duration:1.7s}
+
+/* the white explanation board; --rot is its resting tilt, it swings around transform-origin */
+.tsign .board{--rot:-2deg;display:block;position:relative;z-index:1;max-width:min(580px,88vw);padding:9px 20px 10px;color:#1d1b1a;text-align:center;white-space:pre-line;
+  font:800 clamp(13px,1.35vw,17px)/1.3 Rubik,sans-serif;text-transform:uppercase;letter-spacing:.02em;
+  background:linear-gradient(170deg,#fdfcf7,#e8e3d6);box-shadow:0 8px 18px rgba(0,0,0,.4);transform:rotate(var(--rot))}
+.tsign .board:empty{display:none}
+/* Hangend: an enamel board on two long chains that run up behind the plate */
+.tsign[data-note=hang] .board{margin-top:6px;transform-origin:50% -40px;border-radius:6px;box-shadow:inset 0 0 0 3px #2a2c30,inset 0 0 0 5px #fdfcf7,inset 0 0 0 6px rgba(42,44,48,.35),0 8px 18px rgba(0,0,0,.4)}
+.tsign[data-note=hang] .board::before,.tsign[data-note=hang] .board::after{content:"";position:absolute;top:-86px;width:7px;height:88px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.35);
+  background:repeating-linear-gradient(#9a968e 0 6px,#55585e 6px 8px,transparent 8px 9px,#9a968e 9px 15px,#3a3c40 15px 16px)}
+.tsign[data-note=hang] .board::before{left:18%}.tsign[data-note=hang] .board::after{right:18%}
+/* Plakbriefke: a paper note stuck on with hazard tape */
+.tsign[data-note=tape] .board{--rot:1.6deg;margin-top:-6px;transform-origin:50% 0;border-radius:2px;background:linear-gradient(175deg,#fffef9,#efeadd);padding:16px 26px 14px}
+.tsign[data-note=tape] .board::before,.tsign[data-note=tape] .board::after{content:"";position:absolute;top:-9px;width:64px;height:18px;opacity:.92;box-shadow:0 1px 2px rgba(0,0,0,.35);
+  background:repeating-linear-gradient(-45deg,#1d1b1a 0 8px,#ffc23d 8px 16px)}
+.tsign[data-note=tape] .board::before{left:-14px;transform:rotate(-24deg)}.tsign[data-note=tape] .board::after{right:-14px;transform:rotate(22deg)}
+/* Geschroefd: a white plate bolted on just under the title plate */
+.tsign[data-note=bolt] .board{--rot:-1.4deg;margin-top:-10px;transform-origin:50% 0;border-radius:4px;padding:14px 34px 14px;box-shadow:inset 0 0 0 2px #3a3c40,0 6px 14px rgba(0,0,0,.4);
+  background:radial-gradient(circle,#b7b2a8 0 3px,#4a4740 3.5px,transparent 4.5px) 12px 50%/9px 9px no-repeat,radial-gradient(circle,#b7b2a8 0 3px,#4a4740 3.5px,transparent 4.5px) calc(100% - 12px) 50%/9px 9px no-repeat,linear-gradient(170deg,#fdfcf7,#e5e0d2)}
+
+/* motion: a lap sign falls in, bounces, hangs ~2 s and is pulled back up; the danger sign falls in and stays
+   while .on (pulsing red); the board swings out when the plate lands */
+#banner.go{animation:signDrop 3s both}
+#banner.go .board{animation:noteSwing 2.4s .3s ease-in-out both}
+#dangerSign{visibility:hidden}
+#dangerSign.on{visibility:visible;animation:signIn .9s both}
+#dangerSign.on .board{animation:noteSwing 2.4s .32s ease-in-out both}
+#dangerSign.on .ttl{animation:redPulse .6s ease-in-out infinite alternate}
 @keyframes signDrop{0%{opacity:1;transform:translateY(-170%) rotate(-3deg);animation-timing-function:cubic-bezier(.55,0,1,.45)}
 11%{transform:translateY(0) rotate(1.6deg);animation-timing-function:cubic-bezier(0,.55,.45,1)}
 16%{transform:translateY(-8%) rotate(-.9deg);animation-timing-function:cubic-bezier(.55,0,1,.45)}
@@ -533,27 +486,10 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
 @keyframes lampFlick{0%,100%{opacity:.85}7%{opacity:.95}8%{opacity:.15}9%{opacity:.9}10.5%{opacity:.25}12%{opacity:1}40%{opacity:.8}52%{opacity:.95}53%{opacity:.35}54%{opacity:.9}78%{opacity:.75}79%{opacity:.1}80.5%{opacity:.85}}
 @keyframes lampDim{0%,7%,9%,10%,12%,52%,54%,78%,80.5%,100%{opacity:0}8%{opacity:.75}10.5%{opacity:.6}53%{opacity:.45}79%{opacity:.8}}
 @keyframes redPulse{from{filter:brightness(.92) drop-shadow(0 0 0 rgba(255,40,20,0))}to{filter:brightness(1.25) drop-shadow(0 0 14px rgba(255,40,20,.8))}}
-#banner.tsign .ttl b,#banner.tsign.caution .ttl b,#banner.tsign.info .ttl b{padding:0;border-radius:0;background:none;box-shadow:none;-webkit-text-stroke:0;color:var(--tc);letter-spacing:.03em;text-shadow:0 2px 0 rgba(0,0,0,.4)} /* drop the old oval banner styling */
-#banner.tsign .ttl.pl-lamp_amber b{text-shadow:0 1px 0 rgba(255,255,255,.35)}
-#banner.tsign .note{color:#1d1b1a;-webkit-text-stroke:0;text-shadow:none}
-/* v10: falling signs, swinging board, flickering lamp */
-.tsign{transform-origin:50% 0}
-.tsign[data-note] .note{transform:rotate(var(--rot))}
-#banner.tsign.go .note{animation:noteSwing 2.4s .3s ease-in-out both}
-#dangerSign.on .note{animation:noteSwing 2.4s .32s ease-in-out both}
-.tsign .ttl{--lc:225,240,255}.tsign .pl-lamp_blue{--lc:190,232,255}.tsign .pl-lamp_green{--lc:190,255,150}.tsign .pl-lamp_red{--lc:255,190,150}.tsign .pl-lamp_grey{--lc:255,244,210}
-.tsign .lamp{position:absolute;left:50%;top:calc(18px*var(--s));width:calc(104px*var(--s));height:calc(22px*var(--s));transform:translate(-50%,-50%);border-radius:40%;pointer-events:none;z-index:1}
-.tsign .lamp::after{content:"";position:absolute;inset:-60% -25%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(var(--lc),.95) 0 30%,rgba(var(--lc),.45) 50%,rgba(var(--lc),0) 72%);mix-blend-mode:screen;animation:lampFlick 3.1s linear infinite}
-.tsign .lamp::before{content:"";position:absolute;inset:8% 4%;border-radius:30%;background:rgba(18,20,26,.85);mix-blend-mode:multiply;opacity:0;animation:lampDim 3.1s linear infinite}
-#dangerSign .lamp::after,#dangerSign .lamp::before{animation-duration:1.7s}
-@media(prefers-reduced-motion:reduce){.tsign .lamp::after,.tsign .lamp::before{animation:none}}
-/* v11: long chains that run up behind the plate, pivot where they enter it */
-.tsign .ttl{position:relative;z-index:2}.tsign .note{z-index:1}
-.tsign[data-note=hang] .note{transform-origin:50% -40px;margin-top:6px!important}
-.tsign[data-note=hang] .note::before,.tsign[data-note=hang] .note::after{top:-86px!important;height:88px!important}
-.tsign[data-note=hang] .note::before{transform:none!important}.tsign[data-note=hang] .note::after{transform:none!important}
-@media(max-width:700px){.tsign{top:86px!important}.tsign .ttl{--s:.42}}
-@media(prefers-reduced-motion:reduce){#banner.tsign.go{animation:ban 2.6s both}.tsign .note{animation:none!important}#dangerSign.on{animation:none;opacity:1}#dangerSign.on .ttl{animation:none}}
+@media(max-width:700px){.tsign{top:86px}.tsign .ttl{--s:.42}.tsign .board{padding:9px 16px 10px}}
+@media(prefers-reduced-motion:reduce){#banner.go{animation:signFade 2.6s both}#dangerSign.on{animation:none;opacity:1}
+  .tsign .board,.tsign .lamp::after,.tsign .lamp::before,#dangerSign.on .ttl{animation:none!important}}
+@keyframes signFade{0%,100%{opacity:0}8%,85%{opacity:1}}
 </style>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
@@ -582,9 +518,9 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
     <div id="vign"></div>
     <section id="log" class="plate" aria-live="polite"><h4 data-i18n="logTitle">Log</h4><ol id="logList"></ol></section>
     <!-- wrecking-ball warning: a battered DANGER road sign that drops in during the crane warning -->
-    <div id="dangerSign" class="tsign" data-note="hang" aria-live="assertive"><div class="ttl sg pl-lamp_red"><i class="lamp"></i><b id="dsTop">GEVAAR</b></div><span class="note" id="dsNote"></span></div>
+    <div id="dangerSign" class="tsign" data-note="hang" aria-live="assertive"><div class="ttl sg pl-lamp_red"><i class="lamp"></i><b id="dsTop">GEVAAR</b></div><span class="board" id="dsNote"></span></div>
     <div id="count" aria-live="polite"></div>
-    <div id="banner" class="tsign" data-note="hang"><div class="ttl"><i class="lamp"></i><b></b></div><span class="note"></span></div>
+    <div id="banner" class="tsign" data-note="hang"><div class="ttl"><i class="lamp"></i><b></b></div><span class="board"></span></div>
     <div id="touch" aria-hidden="true">
       <div class="tl2"><button class="b" data-key="ArrowLeft">◀</button><button class="b" data-key="ArrowRight">▶</button></div>
       <div class="tr2"><button class="s nitro" data-key="ShiftLeft">NOS</button><button class="b gas" data-key="ArrowUp">▲</button>

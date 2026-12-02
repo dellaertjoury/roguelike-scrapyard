@@ -438,9 +438,6 @@ function buildObstacles() {
 // oil puddles: a glossy black slick with an irregular edge, a faint rainbow sheen on top, and a few drips around it
 const oilG = new THREE.Group(); scene.add(oilG);
 const oilM = keep(new THREE.MeshPhongMaterial({ color: 0x0b0a0e, specular: 0x9aa0c0, shininess: 90 }));
-const sheenTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 4, 64, 64, 64);
-  [[0, 'rgba(0,0,0,0)'], [.3, 'rgba(120,60,200,.55)'], [.45, 'rgba(40,160,200,.5)'], [.6, 'rgba(90,200,90,.45)'], [.75, 'rgba(220,180,60,.35)'], [1, 'rgba(0,0,0,0)']].forEach(([o, col]) => gr.addColorStop(o, col));
-  g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.userData.keep = true; return t })();
 const sheenM = keep(new THREE.MeshBasicMaterial({ color: 0x5a4c8a, transparent: true, opacity: .55, depthWrite: false })), glintM = keep(new THREE.MeshBasicMaterial({ color: 0xd8e4ff, transparent: true, opacity: .5, depthWrite: false })); // purple-blue oily gloss and a white glint
 function blobGeo(r, seed, n = 20) {
   const sh = new THREE.Shape();
@@ -644,7 +641,7 @@ const streaks = pool(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial
 const scrapPool = pool(new THREE.CylinderGeometry(7, 7, 3, 6), lam(0xffffff), 400); scrapPool.castShadow = true;
 const minePool = pool(new THREE.CylinderGeometry(9, 10, 4, 8), lam(0x2e2e30), 20); minePool.castShadow = true;
 const sawG = (() => { const sh = new THREE.Shape(); for (let k = 0; k <= 16; k++) { const r = k % 2 ? 9 : 13, b = k / 16 * TAU; k ? sh.lineTo(Math.cos(b) * r, Math.sin(b) * r) : sh.moveTo(r, 0) } return new THREE.ExtrudeGeometry(sh, { depth: 2, bevelEnabled: false }).rotateX(-Math.PI / 2) })();
-const sawM = keep(lam(0xd0d3d8)), armM = keep(lam(0x6b6e74)), hubM = keep(lam(0x2f3033)); keep(sawG);
+const sawM = keep(lam(0xd0d3d8)); keep(sawG);
 // ---------- visible garage parts ----------
 // Every installed part gets a model on its slot. Rebuilt when the build changes.
 const M = {

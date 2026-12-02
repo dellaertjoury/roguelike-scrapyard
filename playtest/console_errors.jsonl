@@ -939,3 +939,25 @@
 {"run": "v4leak", "kind": "http", "text": "404 http://localhost:8822/assets/icons/tank.png", "t": 1795550019.117961}
 {"run": "v4leak", "kind": "http", "text": "404 http://localhost:8822/assets/icons/radar.png", "t": 1795550019.119877}
 {"run": "v4leak", "kind": "warning", "text": "[.WebGL-0x39e4001d0400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)", "t": 1795550020.331098}
+{"run": "t", "kind": "warning", "text": "[.WebGL-0x226c001ada00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796207111.0274284}
+{"run": "t", "kind": "warning", "text": "[.WebGL-0x180401806a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796207159.4250815}
+{"run": "t", "kind": "warning", "text": "[.WebGL-0x87c001c0a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796207185.0447214}
+{"run": "t", "kind": "warning", "text": "[.WebGL-0x29400171800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796207210.007512}
+{"run": "ph", "kind": "warning", "text": "[.WebGL-0x2d6c001cb200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796207315.0942302}
+{"run": "t", "kind": "warning", "text": "[.WebGL-0x113c001be600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796208452.8202565}
+{"run": "f", "kind": "warning", "text": "[.WebGL-0x1814001a7200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796209479.5749493}
+{"run": "f", "kind": "warning", "text": "[.WebGL-0x2c400169a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796209521.9660037}
+{"run": "f", "kind": "warning", "text": "[.WebGL-0x3a8c001a7200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796212577.8215606}
+{"run": "f", "kind": "warning", "text": "[.WebGL-0x4ac001aa600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796212618.041644}
+{"run": "f", "kind": "warning", "text": "[.WebGL-0x208c001a7200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796213060.947505}
+{"run": "ph", "kind": "warning", "text": "[.WebGL-0xe4c00183800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796213092.8917983}
+{"run": "h", "kind": "warning", "text": "[.WebGL-0x1cf4001bda00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796215112.3056803}
+{"run": "h", "kind": "warning", "text": "[.WebGL-0x33b400bb9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796215135.3076608}
+{"run": "h", "kind": "warning", "text": "[.WebGL-0x2dbc0102b600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796215168.865804}
+{"run": "h", "kind": "warning", "text": "[.WebGL-0x4c40016b200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796215189.538291}
+{"run": "h", "kind": "warning", "text": "[.WebGL-0x1b54001af200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796215222.8381135}
+{"run": "h", "kind": "warning", "text": "[.WebGL-0x1ebc00163200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796215241.4004495}
+{"run": "h", "kind": "warning", "text": "[.WebGL-0x2e3c001b3e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796215256.3606431}
+{"run": "h", "kind": "warning", "text": "[.WebGL-0x2bbc001b1800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796215276.9261208}
+{"run": "t", "kind": "warning", "text": "[.WebGL-0x285c0017b200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796215510.733912}
+{"run": "s", "kind": "warning", "text": "[.WebGL-0x1db4001bda00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", "t": 1796215560.9798708}

@@ -1,8 +1,8 @@
 // Game simulation: driving, drifting, jumping, enemies, weapons, laps, garage.
 // (Internally a lap is still called a 'wave'.)
 // Runs on a flat 2D plane (x, y). The 3D scene maps sim y to world z.
-import { CARS, BASE, PARTS, PART, SLOTS, ALL_SLOTS, WSTAT, ENEMY, ECOL, ELITES } from './data.js';
-import { t, L, num, lang } from './i18n.js';
+import { CARS, BASE, PARTS, PART, ALL_SLOTS, WSTAT, ENEMY, ECOL, ELITES } from './data.js';
+import { t, L, num } from './i18n.js';
 
 export const AW = 2000, AH = 1360, EDGE = 34, GS = .6;
 // player settings (pause menu / main menu): camera zoom, screen shake, amount of particles
@@ -508,7 +508,7 @@ function openShop() { G.state = 'shop'; if (!G.retry || !G.offer.length) { G.rer
 export function buy(i) {
   const it = G.offer[i]; if (!it || it.sold || !canOffer(it)) return false;
   const p = price(it); if (p > G.scrap) return false;
-  const d = PART[it.id], cur = G.build[d.slot];
+  const d = PART[it.id];
   G.scrap -= p; it.sold = true; it.locked = false;
   G.build[d.slot] = { id: it.id, lvl: targetLvl(it) };
   recompute(); saveRun();

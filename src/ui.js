@@ -1,7 +1,7 @@
 // DOM side: loading screen, language picker, menus, garage, game over, HUD, floating numbers.
 import { loadRun, clearRun, logMsg } from './game.js';
-import { G, CRANE, START_T, OPTS, saveOpts, quitLap, PUMP_RESERVE, price, lvlOf, targetLvl, tierOf, nameOf, descOf, buy, reroll, toggleLock, nextWave, fmt, fmtL, repair, repairCost } from './game.js';
-import { CARS, PART, SLOTS, ALL_SLOTS, TAGC, PACKS, WSTAT } from './data.js';
+import { G, OPTS, saveOpts, quitLap, PUMP_RESERVE, price, lvlOf, targetLvl, tierOf, nameOf, descOf, buy, reroll, toggleLock, nextWave, fmt, fmtL, repair, repairCost } from './game.js';
+import { CARS, PART, ALL_SLOTS, TAGC, PACKS, WSTAT } from './data.js';
 import { garageView, garageSet, garageFrame } from './scene.js';
 import { t, L } from './i18n.js';
 import { A } from './assets.js';
@@ -86,77 +86,9 @@ const lockSvg = on => `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidd
 
 // Blueprint: top-down car outline (front up) with a numbered marker on each slot,
 // and a list underneath so part names are never cut off, in any language.
-/* ---------- blueprint: a top view (bumpers, boot) and a side view (turret, roof, hood, skirts) ----------
-   Each slot has a marker on the drawing, a leader line and a label chip next to it; installed parts can be
-   hovered (or focused) for a card with what they do at their current level. */
-const VW = 600;
-// Drawn like an old pencil/ink study on parchment: sepia lines traced twice (a sketchy ghost line), hatching on the
-// lower panels and tyres, faint construction lines and compass arcs, and scribbled notes in the empty corners.
-// Front of the car on the LEFT, the back with its bolted-on spoiler on the RIGHT, in both views. Still scrappy:
-// crooked door, riveted patch, dent, bent bumpers, one wheel cover that doesn't sit right.
-// slots in drawing coordinates: [marker x, marker y, label x, label y, label side]
-const BPV = {
-  side: { h: 250, slots: { turret: [300, 46, 190, 22, 'r'], roof: [350, 56, 305, 22, 'c'], turret2: [446, 98, 600, 22, 'r'], hood: [168, 110, 130, 228, 'c'], sides: [300, 146, 370, 228, 'c'] } },
-  top: { h: 240, slots: { front: [140, 120, 120, 22, 'c'], rear: [462, 120, 480, 22, 'c'], trunk: [420, 120, 300, 222, 'c'] } }
-};
+// model year shown after the car name in the garage title
 const YEAR = { hatch: 1987, muscle: 1972, hearse: 1979 };
-// tiny deterministic random so the sketch doesn't change on every re-render
-const srand = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-// scribbled 'handwriting': rows of small irregular loops
-function notes(x, y, w, rows, seed) {
-  const r = srand(seed); let d = '';
-  for (let k = 0; k < rows; k++) {
-    const yy = y + k * 9, len = w * (.55 + r() * .45); let xx = x;
-    d += `M${xx.toFixed(1)} ${yy}`;
-    while (xx < x + len) { const s = 2 + r() * 3; xx += s; d += ` q${(s / 2).toFixed(1)} ${(-(1.5 + r() * 3)).toFixed(1)} ${s.toFixed(1)} 0`; if (r() < .12) { xx += 4; d += ` m4 0` } }
-  }
-  return `<path class="nt" d="${d}"/>`;
-}
-const DEFS = id => `<defs><pattern id="h${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="5"/></pattern>
-  <pattern id="x${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="5"/><line x1="0" y1="0" x2="5" y2="0"/></pattern></defs>`;
-const sketch = s => `<g class="car-o">${s}</g><g class="car-o ghost" transform="translate(1.3 .8) rotate(.25 300 120)">${s}</g>`;
-const wheel = (x, y, r, off = 0) => `<circle class="tyre" cx="${x}" cy="${y}" r="${r}"/><circle cx="${x + off}" cy="${y}" r="${r * .62}"/><circle cx="${x + off}" cy="${y}" r="${r * .16}"/>` +
-  [0, 72, 144, 216, 288].map(a => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return `<line class="sp" x1="${(x + off + c * r * .18).toFixed(1)}" y1="${(y + s * r * .18).toFixed(1)}" x2="${(x + off + c * r * .58).toFixed(1)}" y2="${(y + s * r * .58).toFixed(1)}"/>` }).join('');
-const BP_DRAW = {
-  side: id => DEFS(id) + `<g class="cons"><line x1="20" y1="178" x2="580" y2="178"/><line x1="190" y1="20" x2="190" y2="240"/><line x1="410" y1="20" x2="410" y2="240"/>
-    <circle cx="190" cy="152" r="62"/><path d="M300 30 A150 150 0 0 1 450 180"/><line x1="112" y1="200" x2="500" y2="200"/><path d="M112 196 L112 204 M500 196 L500 204"/></g>` +
-    notes(470, 186, 112, 6, 7 + id.length) + notes(24, 66, 80, 4, 31) +
-    sketch(`<path d="M118 150 L116 128 Q118 116 134 113 L214 106 L262 60 Q266 56 274 56 L366 56 Q374 56 378 62 L420 102 L470 106 Q482 108 482 122 L482 150 L436 150 A26 26 0 0 0 384 150 L216 150 A26 26 0 0 0 164 150 Z"/>
-    <path class="hatch" d="M134 130 L470 126 L480 148 L436 148 A26 26 0 0 0 384 148 L216 148 A26 26 0 0 0 164 148 L120 148 Z"/>
-    <path d="M272 64 L316 64 L316 100 L232 102 Z"/><path d="M324 64 L362 64 Q368 64 372 70 L398 100 L324 100 Z"/><path class="hatch" d="M276 68 L312 68 L312 96 L246 98 Z"/>
-    <path d="M226 104 L232 147 M320 102 L323 148" transform="rotate(-2.5 275 125)"/><path d="M396 102 L398 147"/><path d="M296 116 l12 0 M376 116 l12 -1"/>
-    <path d="M134 118 L470 113"/><path d="M150 146 L452 145"/><path d="M238 100 l-8 -6 l-4 6 z"/>
-    <rect x="120" y="117" width="12" height="8" rx="2"/><rect x="472" y="111" width="8" height="10" rx="1"/>
-    <path d="M118 128 L106 131 L106 147 L120 146"/><path d="M482 136 L500 141 L499 148 L482 146"/><path d="M462 154 L478 154 L478 158 L462 158 Z"/>
-    ${wheel(190, 152, 26)}${wheel(410, 152, 26, 2.5)}
-    <path class="dent" d="M444 112 l6 7 l-6 4 l7 6"/><rect class="patch" x="344" y="114" width="28" height="18" transform="rotate(-6 358 123)"/>
-    <circle class="rivet" cx="348" cy="118" r="1.6"/><circle class="rivet" cx="367" cy="116" r="1.6"/><circle class="rivet" cx="350" cy="129" r="1.6"/><circle class="rivet" cx="369" cy="127" r="1.6"/>
-    <path class="spoiler" d="M428 80 L490 84 L488 94 L426 90 Z"/><path d="M448 90 L446 104 M472 92 L471 106"/>`),
-  top: id => DEFS(id) + `<g class="cons"><line x1="20" y1="120" x2="580" y2="120"/><line x1="200" y1="30" x2="200" y2="210"/><line x1="400" y1="30" x2="400" y2="210"/><circle cx="300" cy="120" r="104"/></g>` +
-    notes(24, 168, 120, 6, 53) + notes(478, 168, 100, 5, 89) +
-    sketch(`<rect class="tyre" x="178" y="50" width="44" height="13" rx="4"/><rect class="tyre" x="378" y="50" width="44" height="13" rx="4"/><rect class="tyre" x="178" y="177" width="44" height="13" rx="4" transform="rotate(-4 200 183)"/><rect class="tyre" x="378" y="177" width="44" height="13" rx="4"/>
-    <path d="M178 62 L428 60 Q456 62 458 92 L458 148 Q456 178 428 180 L178 178 Q146 176 144 146 L144 94 Q146 64 178 62 Z"/>
-    <path d="M250 70 L276 76 L276 164 L250 170 Q244 120 250 70 Z"/><path class="hatch" d="M254 76 L272 80 L272 160 L254 164 Q249 120 254 76 Z"/>
-    <path d="M282 74 L366 74 Q372 74 372 80 L372 160 Q372 166 366 166 L282 166 Q276 166 276 160 L276 80 Q276 74 282 74 Z"/>
-    <path d="M372 78 L392 84 L392 156 L372 162"/><path d="M160 92 L246 88 M160 148 L246 152"/><path d="M168 74 L168 166" />
-    <path d="M300 62 L302 178" transform="rotate(1.5 300 120)"/><path d="M340 62 L340 178"/><path d="M256 60 l-6 -8 l8 -1 z M256 180 l-6 8 l8 1 z"/>
-    <path d="M144 100 L134 98 L134 142 L144 140"/><path d="M458 98 L468 100 L467 140 L458 143"/>
-    <path class="dent" d="M196 80 l7 5 l-4 6 l8 4"/><rect class="patch" x="404" y="134" width="24" height="18" transform="rotate(7 416 143)"/>
-    <circle class="rivet" cx="408" cy="138" r="1.6"/><circle class="rivet" cx="424" cy="141" r="1.6"/><circle class="rivet" cx="406" cy="149" r="1.6"/><circle class="rivet" cx="422" cy="152" r="1.6"/>
-    <rect class="spoiler" x="476" y="64" width="14" height="112" rx="2" transform="rotate(-3 483 120)"/><path d="M468 86 L476 86 M468 154 L476 154"/>`)
-};
 const partDescAt = (id, l) => { const d = PART[id]; return d.w ? L().w[d.w][1](l, ...WSTAT[d.w](l)) : L().parts[id][1] };
-function bpView(view) {
-  const V = BPV[view], marks = [], chips = [];
-  for (const [slot, [mx, my, cx, cy, al]] of Object.entries(V.slots)) {
-    const b = G.build[slot], on = b ? ' on' : '';
-    marks.push(`<line class="ld${on}" x1="${mx}" y1="${my}" x2="${cx}" y2="${cy}"/><g class="mk${on}" data-slot="${slot}"><circle cx="${mx}" cy="${my}" r="9"/></g>`);
-    const tip = b ? `<span class="tip"><b>${esc(partName(b.id))} · Lv ${b.lvl}/${PART[b.id].max}</b><span>${esc(partDescAt(b.id, b.lvl))}</span><i style="color:${TAGC[PART[b.id].tag]}">${esc(L().tags[PART[b.id].tag])}</i></span>` : '';
-    chips.push(`<div class="chip ${al}${on}${view === 'side' && cy < 60 ? ' up' : ''}" data-slot="${slot}" style="left:${cx / VW * 100}%;top:${cy / V.h * 100}%" tabindex="${b ? 0 : -1}">
-      ${b ? icon(b.id, 'ico xs') : '<span class="ico xs empty"></span>'}<span class="sl"><span class="sn">${esc(L().slots[slot])}</span><span class="pn${b ? '' : ' empty'}">${b ? esc(partName(b.id)) : esc(t('empty'))}</span></span>${b ? `<span class="lv">Lv ${b.lvl}</span>` : ''}${tip}</div>`);
-  }
-  return `<div class="bpview ${view}"><div class="vlbl">${esc(L().bpViews[view])}</div><div class="bpstage" style="aspect-ratio:${VW}/${V.h}"><svg viewBox="0 0 ${VW} ${V.h}" aria-hidden="true">${BP_DRAW[view](view)}${marks.join('')}</svg>${chips.join('')}</div></div>`;
-}
 // The garage shows your car as a live 3D model on a turntable (scene.js garageView) instead of the old drawings:
 // every fitted part is on it, a slot grid underneath lists what's where (hover for details), and hovering a part
 // for sale previews it fitted on the car with its slot outlined.
@@ -410,7 +342,7 @@ export function hud() {
     // lap signs are just the blue plate; the lap's extra info (tank, new enemy, elite) only goes in the history.
     // Lap over is green, a stopped lap grey, and those keep their white board.
     const col = key === 'lapQuit' ? 'grey' : key === 'outOfFuel' ? 'green' : 'blue';
-    b.querySelector('b').textContent = tr(G.banner.s); b.querySelector('.note').textContent = key === 'lap' ? '' : sub;
+    b.querySelector('b').textContent = tr(G.banner.s); b.querySelector('.board').textContent = key === 'lap' ? '' : sub;
     fitSign(b.querySelector('b'));
     b.className = 'tsign'; b.dataset.note = OPTS.note || 'hang';
     b.querySelector('.ttl').className = 'ttl sg pl-lamp_' + col;
