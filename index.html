@@ -540,7 +540,7 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
 72%{transform:translateY(0) rotate(.5deg);animation-timing-function:cubic-bezier(0,.55,.45,1)}
 84%{transform:translateY(-2%) rotate(-.2deg);animation-timing-function:cubic-bezier(.55,0,1,.45)}
 100%{opacity:1;transform:translateY(0) rotate(0)}}
-@keyframes noteSwing{0%{transform:rotate(var(--rot))}10%{transform:rotate(calc(var(--rot) + 13deg))}26%{transform:rotate(calc(var(--rot) - 10deg))}42%{transform:rotate(calc(var(--rot) + 6.5deg))}58%{transform:rotate(calc(var(--rot) - 4deg))}74%{transform:rotate(calc(var(--rot) + 2deg))}88%{transform:rotate(calc(var(--rot) - .8deg))}100%{transform:rotate(var(--rot))}}
+@keyframes noteSwing{0%{transform:rotate(var(--rot))}12%{transform:rotate(calc(var(--rot) + 5deg))}30%{transform:rotate(calc(var(--rot) - 3.6deg))}48%{transform:rotate(calc(var(--rot) + 2.2deg))}66%{transform:rotate(calc(var(--rot) - 1.2deg))}82%{transform:rotate(calc(var(--rot) + .5deg))}100%{transform:rotate(var(--rot))}}
 @keyframes lampFlick{0%,100%{opacity:.85}7%{opacity:.95}8%{opacity:.15}9%{opacity:.9}10.5%{opacity:.25}12%{opacity:1}40%{opacity:.8}52%{opacity:.95}53%{opacity:.35}54%{opacity:.9}78%{opacity:.75}79%{opacity:.1}80.5%{opacity:.85}}
 @keyframes lampDim{0%,7%,9%,10%,12%,52%,54%,78%,80.5%,100%{opacity:0}8%{opacity:.75}10.5%{opacity:.6}53%{opacity:.45}79%{opacity:.8}}
 @keyframes redPulse{from{filter:brightness(.92) drop-shadow(0 0 0 rgba(255,40,20,0))}to{filter:brightness(1.25) drop-shadow(0 0 14px rgba(255,40,20,.8))}}
@@ -558,6 +558,11 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
 .tsign .lamp::before{content:"";position:absolute;inset:8% 4%;border-radius:30%;background:rgba(18,20,26,.85);mix-blend-mode:multiply;opacity:0;animation:lampDim 3.1s linear infinite}
 #dangerSign .lamp::after,#dangerSign .lamp::before{animation-duration:1.7s}
 @media(prefers-reduced-motion:reduce){.tsign .lamp::after,.tsign .lamp::before{animation:none}}
+/* v11: long chains that run up behind the plate, pivot where they enter it */
+.tsign .ttl{position:relative;z-index:2}.tsign .note{z-index:1}
+.tsign[data-note=hang] .note{transform-origin:50% -60px}
+.tsign[data-note=hang] .note::before,.tsign[data-note=hang] .note::after{top:-86px!important;height:88px!important}
+.tsign[data-note=hang] .note::before{transform:none!important}.tsign[data-note=hang] .note::after{transform:none!important}
 @media(max-width:700px){.tsign{top:86px!important}.tsign .ttl{--s:.42}}
 @media(prefers-reduced-motion:reduce){#banner.tsign.go{animation:ban 2.6s both}.tsign .note{animation:none!important}#dangerSign.on{animation:none;opacity:1}#dangerSign.on .ttl{animation:none}}
 </style>
