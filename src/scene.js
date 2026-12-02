@@ -4,8 +4,7 @@ import * as THREE from 'three';
 import { G, OPTS, AW, AH, EDGE, GATE, gateOpen, CRANE, ground, composeGround, TAU, rnd, clamp, sawLayout, harvesterBlades, PUMP_R, PUMP_RESERVE, PUMP_WARN, canZ } from './game.js';
 import { A } from './assets.js';
 import { t } from './i18n.js';
-import { ALL_SLOTS } from './data.js';
-import { ECOL } from './data.js';
+import { ALL_SLOTS, ECOL } from './data.js';
 
 const host = document.getElementById('gl');
 export const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -20,6 +19,7 @@ scene.background = new THREE.Color(SKY);
 scene.fog = new THREE.Fog(SKY, 1500, 3200);
 const camera = new THREE.PerspectiveCamera(36, 1, 10, 6000);
 let VW = 800, VH = 500;
+/** Fit the renderer and camera to the size of the game area (on start and on window resize). */
 function resize() {
   const r = host.getBoundingClientRect(); VW = Math.max(200, r.width); VH = Math.max(200, r.height);
   renderer.setSize(VW, VH, false); camera.aspect = VW / VH; camera.updateProjectionMatrix();
@@ -39,6 +39,7 @@ const SUN_OFF = new THREE.Vector3(-520, 1100, 380);
 // Batching: many small static meshes are baked into a few meshes with per-vertex colours,
 // which cuts draw calls (and shadow draws) a lot. Geometry/materials flagged keep are shared.
 const keep = (...xs) => { for (const x of xs) x.userData.keep = true; return xs[0] };
+/** Free the GPU geometry (and non-shared materials) of every mesh under obj. */
 function dispose(obj) {
   obj.traverse(m => {
     if (!m.isMesh) return;
@@ -46,6 +47,7 @@ function dispose(obj) {
     for (const mt of Array.isArray(m.material) ? m.material : [m.material]) if (!mt.userData.keep) mt.dispose();
   });
 }
+/** Copy mesh m's geometry with the given matrix applied and its material colour as vertex colours, for merging. */
 function bake(m, matrix) {
   const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
   g.applyMatrix4(matrix);
@@ -54,6 +56,7 @@ function bake(m, matrix) {
   else { const c = mats[0].color; for (let i = 0; i < n; i++) c.toArray(col, i * 3) }
   const out = { pos: g.attributes.position.array, nor: g.attributes.normal.array, col }; g.dispose(); return out;
 }
+/** Join baked geometry pieces into one BufferGeometry (positions, normals, vertex colours). */
 function joinBaked(list) {
   let n = 0; for (const b of list) n += b.pos.length;
   const pos = new Float32Array(n), nor = new Float32Array(n), col = new Float32Array(n); let o = 0;
@@ -65,12 +68,15 @@ function joinBaked(list) {
 const VC_LIT = keep(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
 const VC_LIT2 = keep(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide }));
 const VC_BASIC = keep(new THREE.MeshBasicMaterial({ vertexColors: true }));
+/** Do all of these materials use Lambert (lit) shading? */
 const isLit = m => (Array.isArray(m) ? m : [m]).every(x => x.isMeshLambertMaterial);
+/** Is this a single unlit (MeshBasic) material? */
 const isBasic = m => !Array.isArray(m) && m.isMeshBasicMaterial;
 // Merge the meshes in `meshes` (with their matrices relative to `parent`) into one lit and one unlit mesh.
 function mergeInto(parent, meshes, matrixOf, litMat = VC_LIT) {
   const lit = [], basic = [];
   for (const m of meshes) { if (isLit(m.material)) lit.push(m); else if (isBasic(m.material)) basic.push(m) }
+  // merge one material group into a single mesh under parent
   const add = (list, mat, shadow) => {
     if (!list.length) return null;
     const mm = new THREE.Mesh(joinBaked(list.map(m => bake(m, matrixOf(m)))), mat); mm.castShadow = shadow; mm.receiveShadow = true; parent.add(mm);
@@ -79,7 +85,9 @@ function mergeInto(parent, meshes, matrixOf, litMat = VC_LIT) {
   };
   return [add(lit, litMat, true), add(basic, VC_BASIC, false)];
 }
+/** Flat-shaded Lambert material in this colour (extra options merged in). */
 const lam = (color, o = {}) => new THREE.MeshLambertMaterial({ color, flatShading: true, ...o });
+/** Mesh that casts (unless shadow = false) and receives shadows. */
 const mesh = (geo, mat, shadow = true) => { const m = new THREE.Mesh(geo, mat); m.castShadow = shadow; m.receiveShadow = true; return m };
 const dummy = new THREE.Object3D();
 const tmpC = new THREE.Color();
@@ -101,6 +109,7 @@ sand.position.set(AW / 2, -.6, AH / 2); sand.receiveShadow = true; scene.add(san
     const x = pos.getX(i) + AW / 2, z = pos.getZ(i) + AH / 2;
     const out = Math.max(-x, x - AW, -z, z - AH);
     const n = Math.sin(x * .004) + Math.sin(z * .005 + 1.3) + Math.sin((x + z) * .003);
+    // a tyre lying flat
     const flat = (Math.abs(x - GATE.x) < 190 && z > AH && z < AH + GATE.drive + 260) || (x < 60 && z < 60 && x > -420 && z > -420); // driveway and crane pad
     pos.setY(i, out < 110 || flat ? -3 : Math.min(140, (out - 110) * .06 * (1.2 + n * .4)) + ((x * 13 + z * 7) % 9));
   }
@@ -143,6 +152,7 @@ const STATIC = new THREE.Group(); scene.add(STATIC);
 
 // grandstands with a bobbing crowd
 const crowd = [];
+/** The grandstands around the arena with an instanced crowd that jumps when something gets wrecked. */
 const crowdMesh = (() => {
   const stands = [[AW * .3, -95, 1], [AW * .7, -95, 1], [AW * .5, AH + 95, -1]];
   const concrete = lam(0xd9d4cb), roofM = lam(0xe8553a);
@@ -248,7 +258,9 @@ const TIP_Y = 250, upper = new THREE.Group(), boomG = new THREE.Group(), ballG =
 // pit entry: a concrete driveway from a garage shed, through two hazard-striped gate doors in the tyre wall.
 // Optional art: assets/pit/gate.png (one door leaf, front view) and assets/pit/driveway.jpg (tileable, top view).
 const pitG = new THREE.Group(); scene.add(pitG); const gateDoors = [];
+/** Canvas texture of w × h, drawn by the draw(ctx, w, h) callback. */
 function stripeTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t }
+/** Build the pit below the arena: the garage shed with its sign, the driveway and the gate in the tyre wall. */
 function buildPit() {
   const X = GATE.x, W = GATE.w, top = AH;
   const D = GATE.drive;
@@ -310,6 +322,7 @@ const tireM = keep(lam(0x2a2826)), tireWhite = keep(lam(0xf2ede2)), tireRed = ke
 // A wooden kicker: triangular profile extruded across its width, red-white side
 // boards, hazard-yellow edge rails and a white lip so you can read it from above.
 const woodM = keep(lam(0xb98a55)), rampSideM = keep(lam(0xe24a32)), railM = keep(lam(0xffc23d)), lipM = keep(lam(0xf4efe4)), plankM = keep(lam(0x8f6438));
+/** 3D wedge for ramp r, with hazard stripes on the lip. */
 function buildRamp(r) {
   const g = new THREE.Group(), sh = new THREE.Shape();
   sh.moveTo(0, 0); sh.lineTo(r.L, 0); sh.lineTo(r.L, r.H); sh.closePath();
@@ -325,11 +338,14 @@ function buildRamp(r) {
 // Painted hay bales (assets/obstacles/hay-side.jpg + hay-top.png): one instanced, textured mesh
 // kept outside the vertex-coloured batch. Without the art the bales are plain flat-shaded cylinders.
 let hayMats = null, hayInst = null;
+/** Is the painted hay bale art (side and top) loaded? */
 const hayArt = () => A.obs && A.obs.side && A.obs.top;
+/** Instanced hay bales textured with the painted art (only if that art is loaded). */
 function buildHay() {
   if (hayInst) { scene.remove(hayInst); hayInst.geometry.dispose(); hayInst.dispose(); hayInst = null }
   const bales = G.obs.filter(o => o.k === 'hay'); if (!hayArt() || !bales.length) return;
   if (!hayMats) {
+    // repeating sRGB texture from an image
     const tex = (img, rep) => { const t = new THREE.Texture(img); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(rep, 1); t.needsUpdate = true; return t };
     hayMats = [new THREE.MeshLambertMaterial({ map: tex(A.obs.side, 3) }), new THREE.MeshLambertMaterial({ map: tex(A.obs.top, 1) }), new THREE.MeshLambertMaterial({ map: tex(A.obs.top, 1) })];
   }
@@ -342,6 +358,7 @@ function buildHay() {
 // one or two leaning against them and a loose board on the ground
 const palletMs = [keep(lam(0xc07f3c)), keep(lam(0x9a7d55)), keep(lam(0x86582e)), keep(lam(0xb08a4c))];
 const palBoard = keep(new THREE.BoxGeometry(40, 1.6, 5.4)), palStr = keep(new THREE.BoxGeometry(5.4, 3.2, 32)), palBot = keep(new THREE.BoxGeometry(40, 1.4, 5));
+/** One wooden pallet (whole or broken) as a group of planks. */
 function pallet(m, broken) {
   const g = new THREE.Group();
   for (const z of [-13, 0, 13]) { const b = mesh(palBot, m); b.position.set(0, .7, z); g.add(b) }
@@ -349,8 +366,10 @@ function pallet(m, broken) {
   for (let i = 0; i < 5; i++) { if (broken && i === 2) continue; const b = mesh(palBoard, m); b.position.set(0, 5.4, -13.3 + i * 6.65); g.add(b) }
   return g;
 }
+/** A pile of pallets for scenery object o, randomised but stable per position. */
 function buildPallets(o) {
   const sc = o.r / 27, sd = o.x * 3.1 + o.y * 1.7, rr = k => (Math.sin(sd * 1.71 + k * 47.3) + 1) / 2, mat = k => palletMs[Math.floor(rr(k) * 3.99)];
+  // a stack of n pallets at (x, z), turned roughly by yaw0
   const stack = (x, z, n, yaw0) => {
     for (let i = 0; i < n; i++) { const p = pallet(mat(i + 5), rr(i + 9) < .25); p.scale.setScalar(sc); p.position.set(x + (rr(i) - .5) * 6, i * 6.6 * sc, z + (rr(i + 2) - .5) * 6); p.rotation.set((rr(i + 3) - .5) * .06, yaw0 + (rr(i + 4) - .5) * .5, (rr(i + 6) - .5) * .06); obsGroup.add(p) }
   };
@@ -369,14 +388,17 @@ function buildPallets(o) {
 const towerRed = keep(lam(0xd62a1f)), towerWhite = keep(lam(0xf2ede2)), towerGrey = keep(lam(0x9a968e)), towerDark = keep(lam(0x55585e));
 const beaconM = new THREE.MeshBasicMaterial({ color: 0xff2a1a }), beacon = new THREE.Mesh(new THREE.IcosahedronGeometry(7, 0), beaconM); beacon.visible = false; scene.add(beacon);
 const _up = new THREE.Vector3(0, 1, 0);
+/** Box beam between points a and b with thickness t (for the radio tower lattice). */
 function beam(a, b, t, m) {
   const d = new THREE.Vector3().subVectors(b, a), l = d.length(), bm = mesh(new THREE.BoxGeometry(t, l, t), m);
   bm.position.copy(a).addScaledVector(d, .5); bm.quaternion.setFromUnitVectors(_up, d.normalize()); obsGroup.add(bm);
 }
 export const TOWER_H = 430;
+/** The landmark radio tower: concrete pad, lattice legs and braces, antennas and a blinking beacon. */
 function buildTower(o) {
   const pad = mesh(new THREE.CylinderGeometry(o.r + 4, o.r + 8, 6, 12), towerGrey); pad.position.set(o.x, 3, o.y); obsGroup.add(pad);
   const N = 14, H = TOWER_H, R0 = 44, R1 = 8, legs = [0, 1, 2].map(i => i / 3 * TAU + .3);
+  // point on tower leg i at height step j (legs lean inward)
   const P = (j, i) => { const k = j / N, r = R0 + (R1 - R0) * k; return new THREE.Vector3(o.x + Math.cos(legs[i]) * r, 6 + H * k, o.y + Math.sin(legs[i]) * r) };
   for (const i of [0, 1, 2]) { const f = mesh(new THREE.BoxGeometry(12, 8, 12), towerGrey); f.position.copy(P(0, i)).setY(8); obsGroup.add(f) }
   for (let j = 0; j < N; j++) {
@@ -397,6 +419,7 @@ function buildTower(o) {
   }
   beacon.position.set(o.x, top.y + 74, o.y); beacon.visible = true;
 }
+/** Rebuild all scenery meshes for the current lap (tyre piles, bales, pallets, tower, ramps). */
 function buildObstacles() {
   dispose(obsGroup); obsGroup.clear(); beacon.visible = false;
   for (const o of G.obs) {
@@ -409,8 +432,10 @@ function buildObstacles() {
     }
     if (o.k === 'tire') { // tyre piles: a few tall stacks side by side (black, red or white), sometimes tyres stood on their tread leaning against them
       const sd = o.x * 13.7 + o.y, rr = k => (Math.sin(sd * 1.31 + k * 91.3) + 1) / 2, s = .68, TH = 11 * s, TR = 16.5 * s;
+      // tyre colour for tyre k: mostly black, some red and white
       const mat = k => { const v = rr(k); return v < .62 ? tireM : v < .82 ? tireRed : tireWhite };
       const flat = (x, y, z, m, yaw) => { const t = mesh(tireGeo, m); t.scale.setScalar(s); t.position.set(x, y, z); t.rotation.y = yaw; obsGroup.add(t) };
+      // a tyre standing up, leaning against the pile
       const upright = (x, z, yaw, lean, m) => { const t = mesh(tireGeo, m); t.scale.setScalar(s); t.rotation.set(Math.PI / 2 + lean, yaw, 0, 'YXZ'); t.position.set(x, TR * Math.cos(lean) + .5, z); obsGroup.add(t) };
       const nStacks = 2 + Math.floor(rr(1) * 3.99), spread = Math.min(o.r * .55, 8 + nStacks * 6), stacks = [];
       for (let i = 0; i < nStacks; i++) { const a = i / nStacks * TAU + rr(2) * 6, d = nStacks === 1 ? 0 : spread * (.75 + rr(i + 3) * .3); stacks.push([o.x + Math.cos(a) * d, o.y + Math.sin(a) * d]) }
@@ -439,6 +464,7 @@ function buildObstacles() {
 const oilG = new THREE.Group(); scene.add(oilG);
 const oilM = keep(new THREE.MeshPhongMaterial({ color: 0x0b0a0e, specular: 0x9aa0c0, shininess: 90 }));
 const sheenM = keep(new THREE.MeshBasicMaterial({ color: 0x5a4c8a, transparent: true, opacity: .55, depthWrite: false })), glintM = keep(new THREE.MeshBasicMaterial({ color: 0xd8e4ff, transparent: true, opacity: .5, depthWrite: false })); // purple-blue oily gloss and a white glint
+/** Irregular round blob shape with radius r (for oil slicks), varied by seed. */
 function blobGeo(r, seed, n = 20) {
   const sh = new THREE.Shape();
   for (let i = 0; i <= n; i++) { const a = i / n * TAU, k = .78 + .14 * Math.sin(a * 3 + seed) + .1 * Math.sin(a * 5 + seed * 2.3); i ? sh.lineTo(Math.cos(a) * r * k, Math.sin(a) * r * k) : sh.moveTo(Math.cos(a) * r * k, Math.sin(a) * r * k) }
@@ -447,6 +473,7 @@ function blobGeo(r, seed, n = 20) {
   return g.rotateX(-Math.PI / 2);
 }
 const oilRimM = keep(lam(0x3a3442));
+/** Rebuild the oil slick meshes for the current lap. */
 function buildOil() {
   oilG.traverse(m => { if (m.isMesh) m.geometry.dispose() }); oilG.clear();
   for (const o of G.oil || []) {
@@ -467,9 +494,11 @@ const wheelG = keep(new THREE.CylinderGeometry(1, 1, 1, 8));
 // Painted skins (assets/skins/<id>-top.png + <id>-side.png): the top image covers the car's roof, the side image
 // both flanks (body and cabin, transparent outside the car). Front of the car = right edge of both images.
 const skinTex = {};
+/** Textures for a car's painted skin (top, sides, front, back) if that art is loaded, else null. */
 function skinFor(key) {
   const sk = A.skins && A.skins[key]; if (!sk) return null;
   if (!skinTex[key]) {
+    // sRGB texture from a skin image
     const tx = img => { const t = new THREE.Texture(img); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; t.userData.keep = true; return t };
     // average paint colour of the roof image (opaque pixels only), darkened, for the end faces of the body block
     let avg = null; try { const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d'); g.drawImage(sk.top, 0, 0, 16, 16); const d = g.getImageData(0, 0, 16, 16).data; let r = 0, gg = 0, b = 0, n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; n++ } if (n) avg = new THREE.Color(r / n / 255, gg / n / 255, b / n / 255).convertSRGBToLinear().multiplyScalar(.8) } catch (e) { }
@@ -499,6 +528,10 @@ function skinFor(key) {
   }
   return skinTex[key];
 }
+/**
+ * Build a low-poly car (body, cabin, wheels, lights) of this size, colour and kind; uses the painted skin if any.
+ * @returns { root, tilt, wheels, … } — root is placed in the world, tilt leans with the suspension
+ */
 export function buildCar({ id, len: L, wid: W, color, kind, shape }) {
   shape = shape || { cabL: .42, cabX: -.1, cabH: .36 };
   const root = new THREE.Group(), tilt = new THREE.Group(); root.add(tilt);
@@ -518,6 +551,7 @@ export function buildCar({ id, len: L, wid: W, color, kind, shape }) {
     const sideM = new THREE.MeshLambertMaterial({ map: sk.side, alphaTest: .45 }); sideM.color = body.color; sideM.emissive = body.emissive;
     body.alphaTest = .45; body.needsUpdate = true;
     const endM = lam(sk.avg || 0x3a3835); // nose and tail faces in the car's own (darkened) paint, not a black block
+    // material for one painted side of the car (cut out along the image's alpha)
     const face = t => { const m = new THREE.MeshLambertMaterial({ map: t, alphaTest: .45 }); m.color = body.color; m.emissive = body.emissive; return m };
     // BoxGeometry faces: +x nose, -x tail, top, bottom, +z flank (nose right), -z flank (nose left)
     if (sk.full) { // lower body + cabin, both cut from the painted views (see skinFor)
@@ -620,11 +654,13 @@ export function buildCar({ id, len: L, wid: W, color, kind, shape }) {
 
 /* enemy car pooling */
 const pools = {}, active = new Map();
+/** Take a car mesh for enemy e from the pool (or build one). */
 function acquire(e) {
   const p = pools[e.type] || (pools[e.type] = []);
   const o = p.pop() || buildCar({ len: e.len, wid: e.wid, color: e.col, kind: e.type });
   if (!o.skinned) o.base.set(e.col); o.root.visible = true; scene.add(o.root); return o;
 }
+/** Hide an enemy's car mesh and put it back in the pool. */
 function release(o, type) { o.root.visible = false; scene.remove(o.root); (pools[type] || (pools[type] = [])).push(o) }
 
 let player = null, playerCarId = null;
@@ -640,6 +676,7 @@ const glows = pool(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshBasicMater
 const streaks = pool(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff }), 1600);
 const scrapPool = pool(new THREE.CylinderGeometry(7, 7, 3, 6), lam(0xffffff), 400); scrapPool.castShadow = true;
 const minePool = pool(new THREE.CylinderGeometry(9, 10, 4, 8), lam(0x2e2e30), 20); minePool.castShadow = true;
+// saw blade geometry: a 16-tooth star, extruded thin and laid flat
 const sawG = (() => { const sh = new THREE.Shape(); for (let k = 0; k <= 16; k++) { const r = k % 2 ? 9 : 13, b = k / 16 * TAU; k ? sh.lineTo(Math.cos(b) * r, Math.sin(b) * r) : sh.moveTo(r, 0) } return new THREE.ExtrudeGeometry(sh, { depth: 2, bevelEnabled: false }).rotateX(-Math.PI / 2) })();
 const sawM = keep(lam(0xd0d3d8)); keep(sawG);
 // ---------- visible garage parts ----------
@@ -651,8 +688,11 @@ const M = {
   glowRed: new THREE.MeshBasicMaterial({ color: 0xff3a2a }), glowOrange: new THREE.MeshBasicMaterial({ color: 0xff8a2a })
 };
 for (const m of Object.values(M)) keep(m);
+/** Add a box mesh of w × h × d at (x, y, z) to group g. */
 const box = (w, h, d, m, x, y, z, g) => { const o = mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); g.add(o); return o };
+/** Add a cylinder mesh at (x, y, z) to group g, optionally rotated. */
 const cyl = (r1, r2, h, n, m, x, y, z, g, rot) => { const o = mesh(new THREE.CylinderGeometry(r1, r2, h, n), m); o.position.set(x, y, z); if (rot) o.rotation.set(...rot); g.add(o); return o };
+/** 3D model of garage part id at level l, fitted to car o's body (guns, plough, cage, spoiler, saws, …). */
 function partMesh(o, id, l, P) {
   const g = new THREE.Group(), D = o.dims, { L, W, by, bh, top, cabL, cabX, roofY } = D, hx = L * .28, tx = -L * .33, Z = Math.PI / 2;
   switch (id) {
@@ -790,6 +830,7 @@ function partMesh(o, id, l, P) {
   }
   return g;
 }
+/** Rebuild the visible parts on the player's car when the build changes. */
 function syncParts(o, P) {
   const sig = ALL_SLOTS.map(s => G.build[s] ? G.build[s].id + G.build[s].lvl : '-').join('|') + P.car.id;
   if (o.partSig !== sig) {
@@ -810,6 +851,7 @@ function syncParts(o, P) {
 const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
   g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
   return new THREE.CanvasTexture(c) })();
+/** Additive, transparent material for glows. */
 const addMat = map => new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
 const soft = pool(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), addMat(glowTex), 500);
 const rings = pool(new THREE.RingGeometry(.88, 1, 48).rotateX(-Math.PI / 2), addMat(null), 120);
@@ -823,6 +865,9 @@ const coneMesh = (() => {
 })();
 const coneDummy = new THREE.Object3D(); coneDummy.rotation.order = 'YXZ';
 let scrapPts = null;
+/**
+ * Create the instanced meshes used every frame (particles, scrap, bullets, glows, cones) once the art is loaded.
+ */
 export function initFx() {
   if (!pitG.children.length) buildPit();
   if (A.ui.scrap && !scrapPts) {
@@ -872,18 +917,24 @@ const pumpG = new THREE.Group(); pumpG.visible = false; scene.add(pumpG);
 let padDecal = null;
 const canPool = pool(new THREE.BoxGeometry(9, 12, 6), lam(0xd23a2a), 30); canPool.castShadow = true;
 let canSprites = null; // painted jerrycan (assets/ui/jerrycan.png) as camera-facing sprites
+/** Set instance i of instanced mesh m: position, scale, rotation and optional colour. */
 function put(m, i, x, y, z, sx, sy, sz, ry = 0, rx = 0, hexc) {
   dummy.position.set(x, y, z); dummy.rotation.set(rx, ry, 0); dummy.scale.set(sx, sy, sz); dummy.updateMatrix();
   m.setMatrixAt(i, dummy.matrix); if (hexc !== undefined) m.setColorAt(i, tmpC.setHex(hexc));
 }
+/** Set instance i of the streak mesh as a thin bar from point 1 to point 2 (bullets, tracers, hoses). */
 function streak(i, x1, y1, z1, x2, y2, z2, th, c) {
   const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy) + .5;
   put(streaks, i, (x1 + x2) / 2, (z1 + z2) / 2, (y1 + y2) / 2, l, th, th, -Math.atan2(dy, dx), 0, c);
 }
+/** Set how many instances of m to draw and flag its buffers for upload. */
 function finish(m, n) { m.count = n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true }
 
 /* ---------- camera ---------- */
 let camH = 1000;
+/**
+ * Place the top-down camera over (cx, cz) with screen shake; the height fits the arena to the screen and zoom setting.
+ */
 function placeCamera(cx, cz, shake) {
   const asp = VW / VH, t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   camH = (asp > 1 ? 1180 : 820) / (2 * t * asp) / OPTS.zoom;
@@ -895,6 +946,7 @@ function placeCamera(cx, cz, shake) {
 }
 
 let texT = 0;
+/** Upload the ground canvas (skid marks) to its texture when it changed, at most ~4 times a second. */
 function syncGround(dt) {
   texT -= dt;
   if (G.groundDirty && texT <= 0) { composeGround(); groundTex.needsUpdate = true; G.groundDirty = false; texT = .25 } // ~4 uploads/s max
@@ -902,6 +954,7 @@ function syncGround(dt) {
   if (beacon.visible) beaconM.color.setHex(Math.sin(G.time * 4) > .2 ? 0xff2a1a : 0x4a0a06);
 }
 let cheer = 0;
+/** Make the crowd bounce, more when something was just wrecked. */
 function animateCrowd(dt) {
   cheer = Math.max(cheer, G.cheer); G.cheer = 0; cheer = Math.max(0, cheer - dt * .8);
   const t = G.time;
@@ -912,6 +965,9 @@ function animateCrowd(dt) {
   crowdMesh.instanceMatrix.needsUpdate = true;
 }
 
+/**
+ * Place a car mesh: position, heading, body roll and pitch from cornering and acceleration, wheel spin and steering.
+ */
 function poseCar(o, x, y, a, lat, accel, sp, steer, dt, z = 0, pitch = 0) {
   o.root.position.set(x, z, y); o.root.rotation.y = -a;
   o.tilt.rotation.x += (clamp(-lat / 900, -.1, .1) - o.tilt.rotation.x) * Math.min(1, dt * 8);
@@ -922,6 +978,7 @@ function poseCar(o, x, y, a, lat, accel, sp, steer, dt, z = 0, pitch = 0) {
 
 /* ---------- main render ---------- */
 let lastFwd = 0;
+/** Draw one frame of the game: sync every object in G to its mesh, effects, HUD markers in 3D and the camera. */
 export function render(dt) {
   syncGround(dt); animateCrowd(dt);
   const P = G.P;
@@ -1142,6 +1199,7 @@ export function render(dt) {
 /* ---------- menu backdrop: cars circling the arena ---------- */
 const demo = [];
 let demoT = 0;
+/** Animate the main menu background: a few cars driving around the arena on their own. */
 export function attract(dt) {
   demoT += dt; G.time += dt;
   syncGround(dt); animateCrowd(dt);
@@ -1162,10 +1220,12 @@ export function attract(dt) {
   finish(blobs, nb); finish(glows, 0); finish(streaks, 0); finish(scrapPool, 0); finish(scrapRings, 0); if (scrapPts) scrapPts.geometry.setDrawRange(0, 0); finish(minePool, 0); finish(canPool, 0); if (canSprites) for (const sp of canSprites) sp.visible = false; pumpG.visible = false; finish(soft, 0); finish(rings, 0); finish(eliteSaws, 0); if (fireDecal) finish(fireDecal, 0);
   renderer.render(scene, camera);
 }
+/** Hide the menu's demo cars (when a run starts). */
 export function hideDemo() { for (const o of demo) o.root.visible = false; G.parts = [] }
 
 /* ---------- utilities for the UI ---------- */
 const v3 = new THREE.Vector3();
+/** Screen position (pixels) of world point (x, y, height z); ok is false when it is behind the camera. */
 export function project(x, y, z) { v3.set(x, z, y).project(camera); return { x: (v3.x + 1) / 2 * VW, y: (1 - v3.y) / 2 * VH, ok: v3.z < 1 } }
 
 // Renders a 3/4 studio shot of each car for the garage cards.
@@ -1193,6 +1253,7 @@ export function portraits(cars) {
    part (and its level) shows. It sits on a slowly turning platform under a work lamp; drag to spin it. Hovering a
    part for sale previews it fitted (at the level you'd get), and the hovered slot gets a yellow outline. */
 let gp = null;
+/** Set up the garage's 3D turntable renderer on this canvas (once). */
 export function garageView(canvas) {
   if (gp && gp.canvas === canvas) return gp;
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -1226,6 +1287,7 @@ export function garageSet(build, hl) {
   }
   gp.hl = hl || null;
 }
+/** Draw one frame of the garage turntable: spin the car, light it, size to the canvas. */
 export function garageFrame(dt) {
   if (!gp) return;
   const { canvas, r, cam } = gp, w = canvas.clientWidth, h = canvas.clientHeight;

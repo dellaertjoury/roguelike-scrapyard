@@ -1,20 +1,29 @@
-// Game simulation: driving, drifting, jumping, enemies, weapons, laps, garage.
+// Game simulation: driving, drifting, jumping, enemies, weapons, laps, garage, saved runs.
+// All state lives in G. update(dt) advances it; scene.js and ui.js only read it.
 // (Internally a lap is still called a 'wave'.)
-// Runs on a flat 2D plane (x, y). The 3D scene maps sim y to world z.
+// Runs on a flat 2D plane (x, y) of AW × AH world units (10 u ≈ 1 m). The 3D scene maps sim y to world z.
+// Sections: ground & field layout · effects & messages · saves · run/lap flow · enemies · fuel & pump ·
+// garage (stats, offer, prices) · collisions · enemy driving · crane · pit intro · ramps · elites · update.
 import { CARS, BASE, PARTS, PART, ALL_SLOTS, WSTAT, ENEMY, ECOL, ELITES } from './data.js';
 import { t, L, num } from './i18n.js';
 
 export const AW = 2000, AH = 1360, EDGE = 34, GS = .6;
 // player settings (pause menu / main menu): camera zoom, screen shake, amount of particles
 export const OPTS = Object.assign({ zoom: 1, shake: true, fx: 1, note: 'hang' }, (() => { try { return JSON.parse(localStorage.getItem('ottokeirkhof-opts')) || {} } catch (e) { return {} } })());
+/** Write the settings (OPTS) to localStorage. Fails silently in private mode. */
 export function saveOpts() { try { localStorage.setItem('ottokeirkhof-opts', JSON.stringify(OPTS)) } catch (e) { } }
 // pit entry: a gate in the bottom tyre wall; every lap the car rolls in from the garage during the countdown
 export const GATE = { x: 520, w: 140, y0: AH + 690, y1: AH - 210, drive: 720 }; // drive: driveway length outside the wall
 export const TAU = Math.PI * 2;
+/** Random float in [a, b). */
 export const rnd = (a, b) => a + Math.random() * (b - a);
+/** Clamp v to the range [a, b]. */
 export const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+/** Signed smallest difference a − b between two angles, in (−π, π]. */
 export const angDiff = (a, b) => { let d = a - b; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; return d };
+/** Format a number for display in the current language (thousands separators). */
 export const fmt = n => num(n);
+/** Parse a '#rrggbb' colour string to a number (0xrrggbb) for three.js. */
 const hex = s => parseInt(s.slice(1), 16);
 
 export const G = {
@@ -35,15 +44,22 @@ const base = document.createElement('canvas'), marks = document.createElement('c
 base.width = marks.width = ground.width; base.height = marks.height = ground.height;
 const bg = base.getContext('2d'), g = marks.getContext('2d'), gc = ground.getContext('2d');
 let fadeT = 0;
+/** Redraw the ground canvas: the static base layer with the skid-mark layer on top. */
 export function composeGround() { gc.drawImage(base, 0, 0); gc.drawImage(marks, 0, 0) }
+/**
+ * Slowly fade the skid marks (twice a second) so old tracks disappear over time.
+ * @param {number} dt seconds since the last frame
+ */
 function fadeMarks(dt) {
   fadeT += dt; if (fadeT < .5) return; fadeT = 0;
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.035)'; g.fillRect(0, 0, marks.width, marks.height); g.restore();
   G.groundDirty = true;
 }
 let dirtImg = null;
+/** Set the optional dirt texture image used when painting the ground. */
 export const setDirt = img => { dirtImg = img };
 
+/** Paint a fresh ground for the lap: dirt base, puddles and worn patches; clears all skid marks. */
 export function makeGround() {
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, marks.width, marks.height); g.setTransform(GS, 0, 0, GS, 0, 0); g.lineCap = 'round';
   bg.setTransform(1, 0, 0, 1, 0, 0);
@@ -80,6 +96,7 @@ export function makeGround() {
 // The landing zone beyond the lip is kept clear of obstacles.
 const RT_R = 13;
 export const JUMP_MAX = 240, RUNWAY = JUMP_MAX + 140;
+/** Distance from (x, y) along direction (c, s) to the arena wall. */
 const wallDist = (x, y, c, s) => Math.min(c > 1e-6 ? (AW - EDGE - x) / c : c < -1e-6 ? (x - EDGE) / -c : 1e9, s > 1e-6 ? (AH - EDGE - y) / s : s < -1e-6 ? (y - EDGE) / -s : 1e9);
 /* Field layout (AW × AH = 2000 × 1360). Rebuilt every lap; the radio tower stays put for the whole run.
    What goes where, in order of priority:
@@ -96,18 +113,25 @@ const KEEP = () => [
   { x: GATE.x, y: AH - 150, r: 300 },          // pit driveway mouth
   { x: AW / 2, y: AH / 2, r: 230 }             // centre bowl
 ];
+/** Is (x, y) within m of the ring the wrecking ball sweeps? */
 const inCraneLane = (x, y, m = 0) => Math.abs(Math.hypot(x - CRANE.x, y - CRANE.y) - 900) < 85 + m;
 // where the pit intro hands the car over (pitIntro ends here, pointing east-north-east) and the line it then drives:
 // nothing may sit within 90 of the first 600 u of that line, so holding throttle at GO never hits scenery
 // At hand-over the car still slides north while its nose points ENE, so with throttle held it curves anywhere between
 // those two: keep the whole wedge between them clear (plus a margin around both edge lines).
 const HAND = { x: GATE.x + 70, y: AH - 213, a0: -1.62, a1: -.12, len: 680, r: 90 };
+/** Is a circle at (x, y) with radius r on the line the car drives right after the pit intro hands over? */
 const onHandLine = (x, y, r) => {
   const dx = x - HAND.x, dy = y - HAND.y, d = Math.hypot(dx, dy), ang = Math.atan2(dy, dx);
   if (d < HAND.len + r && ang > HAND.a0 && ang < HAND.a1) return true;
   return [HAND.a0, HAND.a1].some(a => { const c = Math.cos(a), s = Math.sin(a), u = clamp(dx * c + dy * s, 0, HAND.len); return Math.hypot(dx - c * u, dy - s * u) < HAND.r + r });
 };
+/** Is a circle at (x, y) with radius r inside any keep-out (pit mouth, centre, crane lane, hand-over line)? */
 const kept = (x, y, r) => KEEP().some(k => Math.hypot(k.x - x, k.y - y) < k.r + r) || inCraneLane(x, y, r) || onHandLine(x, y, r);
+/**
+ * Build the field for a new lap: radio tower, tyre piles, hay bales, pallet piles, ramps, cones, oil slicks and
+ * free pads for the gas pump. Stores them on G (obs, ramps, cones, oil, pads).
+ */
 export function makeObs() {
   const obs = [], pads = [], ramps = [];
   // landmark radio tower: right-hand corners are farthest from the pit (bottom-left) and the crane (top-left)
@@ -140,6 +164,7 @@ export function makeObs() {
     ramps.push({ x, y, d, c, s, L, W, H, cx, cy, lx, ly, run: wallDist(x + c * L, y + s * L, c, s) });
   }
   const nearRamp = (x, y, r) => ramps.some(rp => Math.hypot(rp.cx - x, rp.cy - y) < rp.L / 2 + rp.W / 2 + r + 90 || Math.hypot(rp.lx - x, rp.ly - y) < r + 200 || Math.hypot(rp.x - rp.c * 120 - x, rp.y - rp.s * 120 - y) < r + 100);
+  // place scenery o if it keeps its gap to everything and stays off ramp lanes
   const put = (o, gap) => { if (!clear(o.x, o.y, o.r, gap) || nearRamp(o.x, o.y, o.r)) return false; obs.push(o); return true };
   // edge junk: a point on the wall band (110–240 in from a wall), pallets more often than tyres
   const edgeSpot = () => {
@@ -207,6 +232,10 @@ export function puff(x, y, n, o) {
     });
   }
 }
+/**
+ * Show floating text in the world at (x, y). Real messages (size ≥ 18, not numbers) also go to the history list.
+ * @returns the text object so callers can update it
+ */
 export function txt(x, y, s, col, size = 16, life = .8, log = true) {
   if (G.texts.length > 40) G.texts.shift(); const o = { x, y, s, col, size, life, max: life }; G.texts.push(o);
   if (log && size >= 18 && s !== '!' && !/^[-+]?\d/.test(s)) logMsg(s, col); // real messages also go to the history list
@@ -227,6 +256,7 @@ function scrapGot(v) {
   if (q && G.time - q.at < 2.5 && G.log && G.log[G.log.length - 1] === q.row) { q.v += v; q.at = G.time; q.row.s = t('logScrap', { s: q.v }); q.row.at = G.time; G.logV++ }
   else { logMsg(t('logScrap', { s: v }), '#ffd25a'); G.scrapLog = { v, at: G.time, row: G.log[G.log.length - 1] } }
 }
+/** Explosion effect at (x, y): fireball, flash, smoke and debris particles; radius r, optional debris colour. */
 export function boom(x, y, r, col) {
   puff(x, y, Math.round(r * .5), { c: Math.random() < .5 ? 0xffa040 : 0xff6a20, glow: true, s0: 20, s1: r * 4, l0: .25, l1: .55, z0: r * .2, z1: r * .45, grow: 20, drag: 4, z: 10, vz0: 10, vz1: 80 });
   puff(x, y, Math.round(r * .3), { c: 0xffd070, glow: true, s0: 10, s1: r * 2, l0: .2, l1: .4, z0: r * .2, z1: r * .35, drag: 4, z: 14 });
@@ -246,6 +276,7 @@ export function saveMidLap() {
   if (!G.P || G.wave < 1 || !['play', 'pause'].includes(G.state)) return false;
   saveRun({ retry: true, scrap: Math.min(G.scrap, G.lapScrap0 ?? G.scrap) }); return true;
 }
+/** Save the run to localStorage. Normally only from the garage; mid = { scrap } saves a mid-lap retry instead. */
 export function saveRun(mid) {
   if ((G.state !== 'shop' && !mid) || !G.P) return;
   const sv = { v: SAVE_V, t: Date.now(), car: CARS.indexOf(G.car), wave: G.wave, retry: mid ? true : !!G.retry, scrap: mid ? mid.scrap : G.scrap, score: G.score, wrecks: G.wrecks,
@@ -254,6 +285,7 @@ export function saveRun(mid) {
 }
 // a save is only accepted when every value makes sense; anything else is dropped (never half-loaded)
 const okNum = (v, lo, hi) => typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi;
+/** Validate a saved run read from localStorage. Returns the save if it is complete and sane, else null. */
 function sanitize(sv) {
   if (!sv || typeof sv !== 'object' || sv.v !== SAVE_V) return null;
   if (!Number.isInteger(sv.car) || !CARS[sv.car] || !Number.isInteger(sv.wave) || !okNum(sv.wave, 1, 999)) return null;
@@ -266,11 +298,17 @@ function sanitize(sv) {
   if (sv.offer.length > 8 || sv.offer.some(it => !it || typeof it !== 'object' || !PART[it.id] || (it.tier != null && ![1, 2, 3].includes(it.tier)))) return null;
   return sv;
 }
+/** Read and validate the saved run, or null if there is none (or it is corrupt). */
 export function loadRun() {
   try { const sv = sanitize(JSON.parse(localStorage.getItem(SAVE_KEY))); if (sv) return sv } catch (e) { }
   return null;
 }
+/** Delete the saved run. */
 export function clearRun() { try { localStorage.removeItem(SAVE_KEY) } catch (e) { } }
+/**
+ * Restore a saved run and open its garage (or the retry of its lap).
+ * @returns {boolean} false if the save could not be restored
+ */
 export function resumeRun(sv = loadRun()) {
   if (!sv) { clearRun(); return false }
   try {
@@ -303,6 +341,9 @@ export function start(i, resuming) {
   G.towerPos = null; makeGround(); G.cam.x = G.P.x; G.cam.y = G.P.y;
   if (!resuming) nextWave();
 }
+/**
+ * Start the next lap (or retry the same lap after quitting): full tank, new field, pit intro, spawn timers, banner.
+ */
 export function nextWave() {
   if (!G.retry) G.wave++; G.retry = false; G.lapScrap0 = G.scrap; G.stolen = 0; G.lapClock = 0; G.hoseCd = 0; G.filling = false; G.stuntScrap = 0; G.fuel = G.tank; G.pump = null; G.pumpNext = null; G.pumpT = Math.random() < G.S.pumpChance ? PUMP_FIRST : Infinity; G.cans = []; G.spawnT = 1.2; G.state = 'play'; G.startT = START_T; G.enemies = []; G.pend = []; G.ebul = []; makeObs(); // new field layout every lap (ramps only on some laps); pumps only show up some laps (S.pumpChance)
   G.crane = { st: 'idle', t: rnd(16, 26), side: G.crane ? G.crane.side : 0, a: CRANE.rest[G.crane ? G.crane.side : 0], R: 900, hit: new Set() };
@@ -318,6 +359,7 @@ export function nextWave() {
   G.openers = Math.min(5, Math.floor((G.wave - 1) / 2)); // lap 2–3: 1, 4–5: 1–2, ... // the lap's first wreckers are queued at GO
   G.on.play && G.on.play();
 }
+/** Find a spawn point 360–640 u from the player, inside the arena and clear of scenery. null if none found. */
 function spawnSpot() {
   const P = G.P;
   for (let t = 0; t < 30; t++) {
@@ -330,10 +372,12 @@ function spawnSpot() {
   }
   return null;
 }
+/** Queue an enemy of this type: a warning marker shows at its spawn point for a moment before it appears. */
 function queue(type) {
   const p = spawnSpot(); if (!p) return;
   const tt = ELITES.includes(type) ? 1.8 : 1.1; G.pend.push({ x: p.x, y: p.y, t: tt, max: tt, type, elite: tt > 1.5 });
 }
+/** Create an enemy of this type at (x, y) with the stats for the current lap. */
 function spawn(type, x, y) {
   const D = ENEMY(G.wave)[type], P = G.P;
   G.enemies.push(Object.assign({
@@ -347,12 +391,17 @@ function spawn(type, x, y) {
   else if (SPEED_K[type]) e.spd = G.S.top * (SPEED_K[type] + Math.min(.05, G.wave * .004));
   puff(x, y, 12, { c: 0xc8a878, s0: 40, s1: 160, l0: .5, l1: 1, z0: 8, z1: 14, grow: 14, z: 6, vz0: 10, vz1: 40 });
 }
+/** Damage an enemy by d (shows the number unless silent) and kill it when its hp runs out. */
 function hurt(e, d, silent) {
   if (e.dead) return;
   e.hp -= d; e.flash = .09;
   if (!silent) txt(e.x + rnd(-8, 8), e.y - e.r, fmt(d), '#fff6e6', 13 + Math.min(10, d / 8), .55);
   if (e.hp <= 0) kill(e, true);
 }
+/**
+ * Wreck an enemy: explosion, scorch mark, scrap drops and score; thieves also drop the fuel they stole.
+ * @param scored false when the lap ends and remaining enemies are cleared
+ */
 function kill(e, scored) {
   e.dead = true; boom(e.x, e.y, e.r * 1.3, e.col);
   G.shake = Math.max(G.shake, e.elite ? 18 : e.r / 3); G.cheer = 1;
@@ -372,6 +421,9 @@ function kill(e, scored) {
 // pause menu → garage: the lap ends right here, like running dry (cars still alive pay nothing)
 // No heal and the lap doesn't count: 'Nog e toertje' replays the same lap number (elite laps included).
 export function quitLap() { if (G.state !== 'pause' && G.state !== 'play') return; G.state = 'play'; G.retry = true; endWave(true); G.banner = { s: ['lapQuit'], sub: ['garageOpen'], id: Math.random() } }
+/**
+ * End the lap: clear enemies, collect scrap within magnet reach, heal 20% (unless quit), log it, open the garage.
+ */
 function endWave(quit) {
   for (const e of G.enemies) kill(e, false);
   G.enemies = []; G.pend = []; G.ebul = [];
@@ -382,6 +434,7 @@ function endWave(quit) {
   logMsg(quit ? t('logQuit', { n: G.wave }) : t('logLap', { n: G.wave, s: fmt(Math.max(0, G.scrap - (G.lapScrap0 || 0))) }), quit ? '#ff9a8a' : '#7fdcaa'); G.state = 'clear'; G.clearT = 2.8; // let the 'out of fuel' sign hang a while before the garage
   G.banner = { s: ['outOfFuel'], sub: ['garageOpen'], id: Math.random() };
 }
+/** The player is wrecked: the run is over and its save is deleted. */
 function die() {
   clearRun(); // a wrecked run can't be continued
   G.state = 'dead'; G.clearT = 1.6; const P = G.P;
@@ -400,6 +453,7 @@ export const START_T = 3; // 3-2-1 countdown: no fuel burn, spawns, throttle or 
 // a pump holds 30 L (= 30 s of lap) and pours it straight in while you stand on the pad: 6 L/s, so ~5 s to drain
 // fuel thieves: hook a hose within HOSE_R, drain HOSE_RATE L/s up to THIEF_STEAL, the hose snaps past HOSE_BREAK
 export const HOSE_R = 130, HOSE_BREAK = 210, HOSE_RATE = 3, CAN_LIFE = 3;
+/** A thief lets go of its hose (snapped by the player, or done): it flees and the stolen litres are shown. */
 function dropHose(e, snapped) {
   const P = G.P; e.hose = false; e.flee = 3; e.done = true; G.hoseCd = 3.5; // one theft per thief, and a breather before the next one hooks on
   if (e.siph > .05) { e.stolen = (e.stolen || 0) + e.siph; txt(P.x, P.y - 40, t('fStolen', { l: fmtL(e.siph) }), '#ff6b5a', 18, 1) }
@@ -408,6 +462,7 @@ function dropHose(e, snapped) {
 }
 export const PUMP_WARN = 4, PUMP_POST = 18; // marker shows 4 s before the pump opens; solid post radius
 export const BURN = 1, PUMP_R = 140, PUMP_FLOW = 6, PUMP_RESERVE = 30, PUMP_FIRST = 8, THIEF_STEAL = 6, THEFT_CAP = 9; // at most 9 L stolen per lap
+/** Format litres with one decimal (Belgian notation). */
 export const fmtL = l => (Math.round(l * 10) / 10).toLocaleString('nl-BE');
 // Is (x, y) within m of a ramp's lane: 260 of run-up, the ramp, and the flight/landing strip?
 export function inLane(r, x, y, m) {
@@ -431,11 +486,13 @@ function pumpSpot() {
   }
   return null;
 }
+/** Open the gas pump on a free pad (or retry shortly if there is none). */
 function openPump() {
   const P = G.P, sp = G.pumpNext || pumpSpot(); G.pumpNext = null;
   if (!sp) { G.pumpT = 2; return } // no room right now, try again shortly
   G.pump = { x: sp.x, y: sp.y, res: PUMP_RESERVE, got: 0, empty: false, hp: PUMP_HP, id: Math.random() }; txt(P.x, P.y - 60, t('pumpOpen'), '#7fdcaa', 22, 1.6);
 }
+/** Per frame: pump timer, refuelling on the pad, burning fuel (double on nitro), thief hoses draining the tank. */
 function fuelStep(dt) {
   const P = G.P, pu = G.pump;
   if (!pu) { G.pumpT -= dt; if (G.pumpT < PUMP_WARN && !G.pumpNext) G.pumpNext = pumpSpot(); if (G.pumpT <= 0) openPump() }
@@ -468,6 +525,7 @@ export function recompute() {
   G.S = S; G.W = W; G.tank = S.tank;
   if (G.P && oldMax) G.P.hp = clamp(G.P.hp + Math.max(0, S.maxhp - oldMax), 1, S.maxhp);
 }
+/** Level of this offer's part on the car now (0 if another part, or none, is in that slot). */
 export const lvlOf = it => { const b = G.build[PART[it.id].slot]; return b && b.id === it.id ? b.lvl : 0 };
 // prices compound 15% per lap so late-lap income doesn't buy everything at once
 export const priceScale = () => Math.pow(1.15, G.wave - 1);
@@ -475,8 +533,11 @@ export const SCRAP_VAL = 3; // every scrap piece picked up is worth this much
 // Garage finds come in tiers: a tier-2/3 card fits the part straight at Lv 2/3 (or +1 if you already have that much).
 // The chance of higher tiers grows with the lap number.
 export const tierOdds = (w = G.wave) => { const t3 = Math.min(.3, Math.max(0, (w - 3) * .045)), t2 = Math.min(.45, Math.max(0, (w - 1) * .06)); return [t2, t3] };
+/** Roll a tier (1, 2 or 3) for a new garage card. */
 const rollTier = () => { const [t2, t3] = tierOdds(), r = Math.random(); return r < t3 ? 3 : r < t3 + t2 ? 2 : 1 };
+/** Level the part will have after buying this card. */
 export const targetLvl = it => Math.min(PART[it.id].max, Math.max(it.tier || 1, lvlOf(it) + 1));
+/** How many levels this card adds. */
 export const tierOf = it => Math.max(1, targetLvl(it) - lvlOf(it)); // levels this card adds
 // each level costs base × (1 + .5 × (level − 1)); multi-level finds get 15% off
 export const price = it => {
@@ -484,12 +545,16 @@ export const price = it => {
   for (let l = from + 1; l <= to; l++) c += d.cost * (1 + .5 * (l - 1));
   return Math.round(c * priceScale() * (to - from > 1 ? .85 : 1));
 };
+/** Display name of a garage card's part. */
 export const nameOf = it => { const d = PART[it.id]; return d.w ? L().w[d.w][0] : L().parts[it.id][0] };
+/** Description of a garage card's part at the level it would have after buying. */
 export const descOf = it => {
   const d = PART[it.id]; if (!d.w) return L().parts[it.id][1];
   const l = targetLvl(it); return L().w[d.w][1](l, ...WSTAT[d.w](l));
 };
+/** Scrap price of a 50% repair in the garage on this lap. */
 export const repairCost = () => Math.round(8 * priceScale()) + G.wave;
+/** Can this part still be offered (not at its max level yet)? */
 const canOffer = it => lvlOf(it) < PART[it.id].max;
 const OFFER = 5;
 // Locked cards survive rerolls and stay in the garage for the next lap.
@@ -505,6 +570,10 @@ function roll() {
 }
 // after a quit (G.retry) you get the same shop back: quitting is not a free reroll
 function openShop() { G.state = 'shop'; if (!G.retry || !G.offer.length) { G.rerollCost = Math.round(2 * priceScale()) + G.wave; G.offer = roll() } saveRun(); G.on.shop && G.on.shop() }
+/**
+ * Buy garage card i: pay, install or level up the part, recompute stats, save.
+ * @returns {boolean} false if it can't be bought
+ */
 export function buy(i) {
   const it = G.offer[i]; if (!it || it.sold || !canOffer(it)) return false;
   const p = price(it); if (p > G.scrap) return false;
@@ -514,19 +583,27 @@ export function buy(i) {
   recompute(); saveRun();
   return true;
 }
+/**
+ * Repair 50% of max hull for scrap.
+ * @returns {boolean} false if too poor or already at full hull
+ */
 export function repair() {
   const c = repairCost(); if (G.scrap < c || G.P.hp >= G.S.maxhp) return false;
   G.scrap -= c; G.P.hp = Math.min(G.S.maxhp, G.P.hp + G.S.maxhp * .5); saveRun(); return true;
 }
+/** Lock or unlock garage card i so it survives rerolls and the next lap. */
 export function toggleLock(i) { const it = G.offer[i]; if (it && !it.sold) it.locked = !it.locked; saveRun() }
+/** Pay to replace the unlocked garage cards; each reroll costs 1 more. */
 export function reroll() { if (G.scrap < G.rerollCost) return; G.scrap -= G.rerollCost; G.rerollCost++; G.offer = roll(); saveRun() }
 
 /* ---------- update ---------- */
 const K = (...c) => c.some(k => G.keys[k]);
+/** Nearest living enemy to (x, y) within max (edge distance), skipping those in the skip set. */
 function nearest(x, y, max, skip) { let b = null, bd = max; for (const e of G.enemies) { if (e.dead || (skip && skip.has(e))) continue; const d = Math.hypot(e.x - x, e.y - y) - e.r; if (d < bd) { bd = d; b = e } } return b }
 // Tyres are springy: they return most of the impact speed and always kick you
 // back out a little. Hay bales just absorb the hit.
 const TIRE_BOUNCE = .95, TIRE_KICK = 95;
+/** Reflect o's velocity off a surface with normal (nx, ny). Tyres are springy and kick you back out. */
 function bounceOff(o, nx, ny, bounce, tire, cx, cy) {
   const vn = o.vx * nx + o.vy * ny; if (vn >= 0) return;
   let out = -vn * (tire ? TIRE_BOUNCE : bounce);
@@ -540,11 +617,13 @@ function bounceOff(o, nx, ny, bounce, tire, cx, cy) {
   if (tire) puff(cx, cy, 4 + 6 * k | 0, { c: 0x2a2826, s0: 40, s1: 140, l0: .5, l1: .9, z0: 2, z1: 4, z: 10, vz0: 80, vz1: 200, grav: 600 });
   puff(cx, cy, 5, { c: 0xdccbad, s0: 10, s1: 50, l0: .5, l1: .9, z0: 3, z1: 6, grow: 10, z: 4, vz0: 10, vz1: 30 });
 }
+/** Push o out of scenery and the walls without any bounce or damage (used after car-to-car pushes). */
 function settle(o, r) { // position only, no bounce or damage
   if (o.intro || G.state !== "play") return; // still in the pit lane (outside the arena)
   for (const b of G.obs) { if (o.z >= (b.h || 26)) continue; const dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy), m = r + b.r; if (d < m && d > 0) { o.x = b.x + dx / d * m; o.y = b.y + dy / d * m } }
   o.x = clamp(o.x, EDGE + r, AW - EDGE - r); o.y = clamp(o.y, EDGE + r, AH - EDGE - r);
 }
+/** Collide o (radius r) with scenery and the arena walls: push out, bounce, and crash damage for the player. */
 function collideStatic(o, r, bounce) {
   for (const b of G.obs) {
     if (o.z >= (b.h || 26)) continue; // flying (or riding a ramp) above it
@@ -566,6 +645,7 @@ function collideStatic(o, r, bounce) {
 }
 /* ---------- traffic cones ---------- */
 export function resetCones() { for (const c of G.cones || []) Object.assign(c, { x: c.hx, y: c.hy, z: 0, vx: 0, vy: 0, vz: 0, tip: 0, tipV: 0, h: rnd(0, TAU), spin: 0 }) }
+/** Per frame: cars swat cones, which fly, tumble, bounce off scenery and settle. */
 function coneStep(dt) {
   const cars = G.P ? [G.P, ...G.enemies] : G.enemies;
   for (const c of G.cones) {
@@ -603,6 +683,11 @@ function coneStep(dt) {
    with smoke and rubber), turning needs speed, obstacles and walls bend their line, and a car that gets stuck
    backs out (reverse with the wheel flipped) before trying again. */
 export const onOil = (x, y) => (G.oil || []).some(o => Math.hypot(o.x - x, o.y - y) < o.r * .9);
+/**
+ * Steer an enemy car toward angle want at speed spd like a real car: grip, sliding through sharp turns,
+ * avoiding scenery and walls, and backing out when stuck.
+ * @param dPlayer distance to the player
+ */
 function drive(e, want, spd, dt, dPlayer) {
   // bend the line around tyre piles, bales, the pump post and the walls
   let ax = Math.cos(want), ay = Math.sin(want);
@@ -656,6 +741,10 @@ function drive(e, want, spd, dt, dPlayer) {
 // A tower crane stands outside the top-left corner. Now and then (from lap 2) its jib sweeps a wrecking ball in a
 // quarter circle across the arena: a 3 s warning (road sign + red arc on the ground), then a 2.4 s swing.
 export const CRANE = { x: -150, y: -150, ball: 38, warn: 3, swing: 2.4, rest: [-.42, Math.PI / 2 + .42], ends: [-.12, Math.PI / 2 + .12] };
+/**
+ * Per frame: the wrecking-ball crane (idle → warning → swing → back) and wrecking whatever the ball hits.
+ * @param live false during the countdown, when no new swing may start
+ */
 function craneStep(dt, live) {
   const C = G.crane, P = G.P;
   if (C.st === 'idle') {
@@ -676,6 +765,7 @@ function craneStep(dt, live) {
     const tx = -Math.sin(C.a) * w * C.R, ty = Math.cos(C.a) * w * C.R; // ball velocity
     G.shake = Math.max(G.shake, 3);
     if (Math.random() < .5) puff(bx, by, 1, { c: 0xdccbad, s0: 20, s1: 80, l0: .5, l1: .9, z0: 8, z1: 14, grow: 14, z: 4, vz0: 10, vz1: 40 });
+    // does the ball touch o (radius r) and has it not hit o yet this swing?
     const smack = (o, r) => { const d = Math.hypot(o.x - bx, o.y - by); return d < r + CRANE.ball && !C.hit.has(o) && (o.z || 0) < 60 };
     if (smack(P, P.r)) { C.hit.add(P); hitPlayer(CRANE_DMG); const sp = Math.hypot(tx, ty) || 1; P.vx += tx / sp * 520; P.vy += ty / sp * 520; P.slideT = .45; boom(P.x, P.y, 22); G.shake = 18 /* knockback (was 1050 and .9 s of loose grip: too far) */ }
     for (const e of G.enemies) if (!e.dead && smack(e, e.r)) { C.hit.add(e); const sp = Math.hypot(tx, ty) || 1; e.vx += tx / sp * 600; e.vy += ty / sp * 600; hurt(e, e.elite ? 120 : 400) }
@@ -690,6 +780,7 @@ const CRANE_DMG = 45;
 // Timed to the whole countdown: flat out for 1.6 s, then braking into a drift that is still sliding at
 // INTRO_V when the lights go out, so you take over mid-drift and keep going.
 const INTRO_V = 250, INTRO_FAST = 1.6;
+/** Drive the player's car out of the pit during the countdown (scripted), handing over mid-slide at GO. */
 function pitIntro(P, dt) {
   if (G.startT <= 0 && P.ix != null && P.iy != null && Math.hypot(P.x - P.ix, P.y - P.iy) > 0) { P.intro = false; P.slideT = 1; return } // physics already moved us: keep sliding
   const t = clamp(START_T - G.startT, 0, START_T), D = GATE.y0 - GATE.y1, tb = START_T - INTRO_FAST;
@@ -710,11 +801,14 @@ function pitIntro(P, dt) {
 }
 // the gate stays open until the car is through, then swings shut behind it
 export const gateOpen = () => G.gateV || 0;
+/** Per frame: open the pit gate while the car drives through it, then shut it. */
 function gateStep(dt) { const want = G.P && G.P.intro && G.P.y > AH - 90 ? 1 : 0; G.gateV = (G.gateV || 0) + (want - (G.gateV || 0)) * Math.min(1, dt * (want ? 8 : 4)) }
 
 /* ---------- ramps & air time ---------- */
 const GRAV = 560;
+/** Ground height under a cone (on a ramp it rides up the slope). */
 export const canZ = c => { const ra = rampAt(c.x, c.y); return ra ? ra.h : 0 };
+/** Ramp under (x, y) and the height there, or null. */
 function rampAt(x, y) {
   for (const r of G.ramps) {
     const dx = x - r.x, dy = y - r.y, u = dx * r.c + dy * r.s, v = -dx * r.s + dy * r.c;
@@ -745,6 +839,7 @@ function rampStep(o, px, py, dt) {
 // Fastest launch whose jump (flight = v * 2(LIFT·v + 30) / g) still stays within JUMP_MAX and lands before the tyre wall.
 // Nitro still makes jumps a bit longer, never longer than that.
 const LIFT = .6;
+/** Highest take-off speed on ramp r so the car lands before the end of its free runway. */
 function launchCap(r) {
   const D = Math.min(JUMP_MAX, r.run - 90);
   return Math.max(110, (-60 + Math.sqrt(3600 + 8 * LIFT * GRAV * D)) / (4 * LIFT));
@@ -760,6 +855,7 @@ function rampPushOut(o, r, bounce) {
   const vn = o.vx * nx + o.vy * ny; if (vn < 0) { o.vx -= vn * nx * (bounce ? 1.5 : 1); o.vy -= vn * ny * (bounce ? 1.5 : 1) }
   if (o === G.P && bounce) G.shake = Math.max(G.shake, 6);
 }
+/** Ramps are solid from the sides and the back: push out any car that drives into them that way. */
 function rampSolid(o) {
   if (o.air || o.dead) return;
   for (const r of G.ramps) {
@@ -767,6 +863,7 @@ function rampSolid(o) {
     if (u >= 0 && u <= r.L && Math.abs(v) <= r.W / 2 && r.H * u / r.L > o.z + 8) rampPushOut(o, r, false);
   }
 }
+/** A car lands from a jump: dust, crushing enemies under it, and (for the player) air-time scrap and score. */
 function land(o, h) {
   const impact = -o.vz; o.air = false; o.z = h; o.vz = 0; o.pitch = 0;
   puff(o.x, o.y, 10, { c: 0xdccbad, s0: 60, s1: 160, l0: .5, l1: 1, z0: 6, z1: 10, grow: 12, z: 4, vz0: 10, vz1: 40 });
@@ -865,6 +962,7 @@ export function harvesterBlades(e) {
 
 // Collision circles of a car: its main circle, plus a nose circle for the Harvester's long comb.
 const MAIN = [[0, 0, 0]];
+/** Collision circles of an enemy body: one circle, or two for the long Harvester. */
 function bodyCircles(e) {
   if (e.type !== 'harvester') { MAIN[0][2] = e.r; return MAIN }
   const k = e.len * .62; return [[0, 0, e.r], [Math.cos(e.a) * k, Math.sin(e.a) * k, 30]];
@@ -874,6 +972,7 @@ function bodyCircles(e) {
 //   slow (< 110) · normal · fast (nitro, or faster than your top speed)
 //   pallet piles 0 · 1 · 2 (springy, you bounce off)    radio tower 1 · 3 · 5
 const IMPACT = { pallet: [0, 1, 2], tower: [1, 3, 5] };
+/** Hull damage when the player hits pallet piles or the radio tower, by impact speed (slow · normal · fast). */
 function impactCrash(b, vIn, x, y) {
   const P = G.P; if (G.state !== 'play' || vIn < 35 || G.time < (P.palT || 0)) return;
   const fast = vIn > G.S.top * 1.04 || (P.boost && vIn > 160), cls = vIn < 110 ? 0 : fast ? 2 : 1, dmg = IMPACT[b.k][cls];
@@ -888,6 +987,7 @@ function impactCrash(b, vIn, x, y) {
    burns, at 0 it explodes: everything within PUMP_BLAST is thrown away and hurt (more the closer it is), the fuel is
    gone, and a wrecked pump with burning scrap stays on the pad for the rest of the lap. */
 export const PUMP_HP = 160, PUMP_BLAST = 300; // sturdy: three hard hits at top speed, spaced out
+/** The player hitting the gas pump hard (≥140 u/s) dents it; it explodes when its hp runs out. */
 function pumpHit(vIn, o) {
   // only YOUR hard hits dent it (enemies bumping it while you fill no longer blow it up), from 110 u/s
   const pu = G.pump; if (!pu || pu.broken || o !== G.P || vIn < 140 || G.state !== 'play') return;
@@ -896,10 +996,12 @@ function pumpHit(vIn, o) {
   puff(pu.x, pu.y, 6, { c: 0xffe08c, glow: true, k: 's', s0: 100, s1: 300, l0: .15, l1: .35, z: 20, vz0: 40, vz1: 180, grav: 500 });
   if (pu.hp <= 0) pumpBoom();
 }
+/** The gas pump explodes: fire, smoke, damage around it, and no more fuel from it this lap. */
 function pumpBoom() {
   const pu = G.pump, P = G.P; pu.hp = 0; pu.broken = true; pu.empty = true; pu.res = 0; G.filling = false;
   boom(pu.x, pu.y, 60); boom(pu.x + rnd(-30, 30), pu.y + rnd(-30, 30), 40); G.shake = Math.max(G.shake, 26);
   puff(pu.x, pu.y, 14, { c: 0x4a4440, s0: 40, s1: 220, l0: .8, l1: 1.4, z0: 5, z1: 10, grow: 8, drag: 2.5, z: 20, vz0: 40, vz1: 120 });
+  // fling o away from the exploding pump with force k
   const throwIt = (o, k) => { const dx = o.x - pu.x, dy = o.y - pu.y, d = Math.hypot(dx, dy) || 1; o.vx += dx / d * (220 + 480 * k); o.vy += dy / d * (220 + 480 * k) };
   for (const e of G.enemies) { if (e.dead) continue; const d = Math.hypot(e.x - pu.x, e.y - pu.y); if (d < PUMP_BLAST) { const k = 1 - d / PUMP_BLAST; throwIt(e, k); hurt(e, 30 + 60 * k) } }
   const d = Math.hypot(P.x - pu.x, P.y - pu.y);
@@ -908,6 +1010,7 @@ function pumpBoom() {
   pu.debris = Array.from({ length: 7 }, (_, i) => { const a = i / 7 * TAU + rnd(-.3, .3), r = rnd(40, PUMP_R * .8); return { x: pu.x + Math.cos(a) * r, y: pu.y + Math.sin(a) * r, a: rnd(0, TAU), s: rnd(.7, 1.3), k: i % 3 } });
   txt(pu.x, pu.y - 50, t('pumpBoom'), '#ff6b5a', 24, 1.6);
 }
+/** Per frame: the pump's smoke and sparks when it is damaged. */
 function pumpStep(dt) {
   const pu = G.pump; if (!pu) return;
   if (pu.hp == null) pu.hp = PUMP_HP;
@@ -921,6 +1024,7 @@ function pumpStep(dt) {
     if (hot) puff(pu.x + rnd(-10, 10), pu.y + rnd(-10, 10), 2, { c: Math.random() < .5 ? 0xff8a2a : 0xffc23d, glow: true, s0: 5, s1: 25, l0: .35, l1: .7, z0: 6, z1: 11, grow: -5, drag: 2, z: 26, vz0: 60, vz1: 130 });
   }
 }
+/** Damage the player by d (reduced by armour), with a short invulnerability window. */
 function hitPlayer(d) {
   const P = G.P;
   if (P.inv > 0 || G.state !== 'play') return;
@@ -929,6 +1033,10 @@ function hitPlayer(d) {
   if (P.hp <= 0) { P.hp = 0; die() }
 }
 
+/**
+ * Advance the whole game by dt seconds: particles, countdown and pit intro, player driving (grip, drifting, nitro,
+ * ramps), weapons, enemies and their AI, collisions and ramming, scrap, fuel, the crane, and the end of the lap.
+ */
 export function update(dt) {
   G.time += dt;
   for (const p of G.parts) {
@@ -1192,6 +1300,7 @@ export function update(dt) {
   }
   if (W.flame && live) {
     CD.flame -= dt; const R = 170 + W.flame * 20;
+    // is enemy e inside the flamethrower's cone?
     const inCone = e => { const dx = e.x - P.x, dy = e.y - P.y, d = Math.hypot(dx, dy); return !e.dead && d < R + e.r && (dx * fx + dy * fy) / (d || 1) > .8 };
     if (E.some(inCone)) {
       puff(P.x + fx * P.len * .55, P.y + fy * P.len * .55, 3, { c: Math.random() < .5 ? 0xff9a3a : 0xffd25a, glow: true, a: P.a, sp: .32, s0: R * 1.6, s1: R * 2.4, l0: .25, l1: .4, z0: 4, z1: 7, grow: 22, drag: 1.2, vx: P.vx * .6, vy: P.vy * .6, z: 12, vz0: 0, vz1: 30 });
@@ -1248,6 +1357,7 @@ export function sawLayout(l, len, wid) {
   const R = 11 + l * 1.5;
   return { R, reach: wid / 2 + 12 + R, fwd: l >= 4 ? [len * .28, -len * .22] : [len * .06] };
 }
+/** World positions of the player's side saws at level l. */
 export function sawPoints(P, l) {
   const { R, reach, fwd } = sawLayout(l, P.len, P.wid), fx = Math.cos(P.a), fy = Math.sin(P.a), out = [];
   for (const side of [-1, 1]) for (const f of fwd) out.push({ x: P.x + fx * f - fy * reach * side, y: P.y + fy * f + fx * reach * side, R });

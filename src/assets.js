@@ -12,11 +12,17 @@ export const UI_ICONS = ['hull', 'nitro', 'heat', 'scrap', 'lap', 'boss', 'fuel-
 // art with a slot in the game but no file yet; move an id into UI_ICONS when assets/ui/<id>.png arrives:
 // 'cluster-speedo', 'cluster-nitro', 'sign-crane'
 
+/** Load an image; resolves to null instead of failing when the file is missing (all art is optional). */
 const img = src => new Promise(res => {
   const i = new Image();
   i.onload = () => res(i); i.onerror = () => res(null); i.src = src;
 });
 
+/**
+ * Load all optional art (car portraits and skins, icons, UI images, backgrounds, effects) in parallel.
+ * @param onProgress called with the fraction done (0…1)
+ * @returns the art that loaded, keyed by kind
+ */
 export async function loadAssets(onProgress = () => { }) {
   let done = 0;
   const jobs = [

@@ -1,4 +1,6 @@
-// DOM side: loading screen, language picker, menus, garage, game over, HUD, floating numbers.
+// DOM side of the game: loading screen, main menu (with the saved-run panel), garage, pause and settings,
+// game over, the HUD (hull, heat, scrap, dashboard cluster, signs, message history) and floating texts.
+// It only reads the simulation state (G) and calls game.js actions (buy, reroll, nextWave, …); it never moves cars.
 import { loadRun, clearRun, logMsg } from './game.js';
 import { G, OPTS, saveOpts, quitLap, PUMP_RESERVE, price, lvlOf, targetLvl, tierOf, nameOf, descOf, buy, reroll, toggleLock, nextWave, fmt, fmtL, repair, repairCost } from './game.js';
 import { CARS, PART, ALL_SLOTS, TAGC, PACKS, WSTAT } from './data.js';
@@ -7,11 +9,15 @@ import { t, L } from './i18n.js';
 import { A } from './assets.js';
 
 const $ = id => document.getElementById(id);
+/** Set an element's text only when it changed (avoids needless DOM work every frame). */
 const set = (el, v) => { if (el._v !== v) { el._v = v; el.textContent = v } };
+/** Escape text for safe use inside HTML. */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const OVS = ['menu', 'shop', 'over', 'pause', 'settings'];
+/** Translate a banner part: a [key, vars] pair goes through t(), plain text is returned as is. */
 const tr = v => Array.isArray(v) ? t(v[0], v[1]) : v; // banner parts are [key, vars]
 
+/** Show one overlay (menu, shop, over, pause, settings) or none (null = playing), and the HUD when it belongs. */
 export function show(id) {
   for (const o of OVS) $(o).classList.toggle('hide', o !== id);
   $('hud').classList.toggle('hide', !(id === null || id === 'pause' || (id === 'settings' && G.state === 'pause')));
@@ -19,12 +25,15 @@ export function show(id) {
 
 /* ---------- loading screen ---------- */
 let tipI = 0, tipTimer = null;
+/** Set the loading bar to fraction p (0…1). */
 export function loading(p) { $('loadBar').style.width = Math.round(p * 100) + '%'; set($('loadPct'), Math.round(p * 100) + '%') }
+/** Show the loading message and the next tip. */
 export function loadingText() {
   set($('loadMsg'), t('loading'));
   set($('loadTip'), L().tips[tipI % L().tips.length]);
   clearInterval(tipTimer); tipTimer = setInterval(() => { tipI++; set($('loadTip'), L().tips[tipI % L().tips.length]) }, 3200);
 }
+/** Fade out and remove the loading screen. */
 export function hideLoading() { clearInterval(tipTimer); const el = $('loading'); el.classList.add('done'); setTimeout(() => el.remove(), 600) }
 
 /* ---------- static text, icons, language ---------- */
@@ -42,8 +51,11 @@ export function applyStatic() {
 }
 /* ---------- menu ---------- */
 let best = null, portraits = [];
+/** Read the best run (score, lap, car) from localStorage. */
 const loadBest = () => { try { best = JSON.parse(localStorage.getItem('scrapyard-best')) } catch (e) { best = null } };
+/** Display name of a part (weapons use their weapon name). */
 const partName = id => { const d = PART[id]; return d.w ? L().w[d.w][0] : L().parts[id][0] };
+/** Build the main menu: the car cards (with portraits p), the expansion packs and the controls line. */
 export function buildMenu(p) {
   if (p) portraits = p;
   loadBest();
@@ -82,22 +94,24 @@ const icon = (id, cls = 'ico') => {
   const d = PART[id], src = A.icons[id];
   return `<span class="${cls}" style="--c:${TAGC[d.tag]}">${src ? `<img src="${src}" alt="">` : `<span>${esc(partName(id)[0])}</span>`}</span>`;
 };
+/** Padlock icon, closed when on is true. */
 const lockSvg = on => `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 ${on ? '8 0v3' : '7.5-1.5'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 
-// Blueprint: top-down car outline (front up) with a numbered marker on each slot,
-// and a list underneath so part names are never cut off, in any language.
 // model year shown after the car name in the garage title
 const YEAR = { hatch: 1987, muscle: 1972, hearse: 1979 };
+/** Description of part id at level l. */
 const partDescAt = (id, l) => { const d = PART[id]; return d.w ? L().w[d.w][1](l, ...WSTAT[d.w](l)) : L().parts[id][1] };
 // The garage shows your car as a live 3D model on a turntable (scene.js garageView) instead of the old drawings:
 // every fitted part is on it, a slot grid underneath lists what's where (hover for details), and hovering a part
 // for sale previews it fitted on the car with its slot outlined.
 let gHover = null, gLoop = false;
+/** HTML for one slot of the garage slot grid: icon, slot name, the fitted part and its level, with a tooltip. */
 function slotChip(slot) {
   const b = G.build[slot], on = b ? ' on' : '';
   const tip = b ? `<span class="tip"><b>${esc(partName(b.id))} · Lv ${b.lvl}/${PART[b.id].max}</b><span>${esc(partDescAt(b.id, b.lvl))}</span><i style="color:${TAGC[PART[b.id].tag]}">${esc(L().tags[PART[b.id].tag])}</i></span>` : '';
   return `<div class="chip${on}" data-slot="${slot}" title="${esc(L().slots[slot] + (b ? ': ' + partName(b.id) + ' Lv ' + b.lvl : ''))}" tabindex="${b ? 0 : -1}">${b ? icon(b.id, 'ico xs') : '<span class="ico xs empty"></span>'}<span class="sl"><span class="sn">${esc(L().slots[slot])}</span><span class="pn${b ? '' : ' empty'}">${b ? esc(partName(b.id)) : esc(t('empty'))}</span></span>${b ? `<span class="lv">Lv ${b.lvl}</span>` : ''}${tip}</div>`;
 }
+/** The garage's car view: the 3D turntable (created once) and the slot grid with the car name and year. */
 function renderBlueprint() {
   const id = G.P.car.id;
   if (!$('bpCanvas')) {
@@ -116,6 +130,7 @@ function renderBlueprint() {
     garageSet(build, hl); garageFrame(Math.min(.05, (now - last) / 1000)); last = now; requestAnimationFrame(tick) };
     requestAnimationFrame(tick) }
 }
+/** Fill the garage screen: title, scrap, the cards for sale, the slot grid, stats and the reroll/repair buttons. */
 export function renderShop() {
   set($('shopTitle'), t(G.retry ? 'garageRetry' : 'garage', { n: G.wave }));
   set($('shopScrap'), t('scrapAmt', { n: fmt(G.scrap) }));
@@ -141,6 +156,7 @@ export function renderShop() {
   $('build').className = 'plate static panel';
   $('build').innerHTML = `<h3>${esc(L().cars[P.car.id][0])}</h3>${rows.map(([a, b]) => `<div class="stat"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}`;
 }
+/** Show the garage overlay with its background art and render it. */
 export function openShop() {
   // painted garage art if there is one, else the arena art, dimmed so the cards stay readable
   const bg = A.garageBg || A.menuBg;
@@ -149,6 +165,7 @@ export function openShop() {
   renderShop(); show('shop');
 }
 
+/** Show the game-over screen with this run's result and the best run; saves a new best. */
 export function showOver() {
   loadBest();
   const nb = !best || G.score > best.score;
@@ -158,6 +175,10 @@ export function showOver() {
   show('over');
 }
 
+/**
+ * Hook up every button, key and pointer handler of the menus, garage, pause and settings screens.
+ * onStart(i), onMenu(), onLang() and onResume() are callbacks into main.js.
+ */
 export function wire(onStart, onMenu, onLang, onResume) {
   applySigns();
   $('cars').addEventListener('click', ev => {
@@ -171,6 +192,7 @@ export function wire(onStart, onMenu, onLang, onResume) {
     if (!ab.classList.contains('sure')) { ab.classList.add('sure'); ab.textContent = t('contSure'); clearTimeout(ab._t); ab._t = setTimeout(() => { ab.classList.remove('sure'); ab.textContent = t('contAbort') }, 3000); return } // disarms after 3 s
     clearRun(); buildMenu();
   });
+  // handle a click on a garage card: buy it, or lock/unlock it
   const act = (ev, card) => {
     const lk = ev.target.closest('.lockbtn');
     if (lk) { toggleLock(+lk.dataset.lock); renderShop(); return }
@@ -205,12 +227,12 @@ export function wire(onStart, onMenu, onLang, onResume) {
 
 
 /* ---------- settings ---------- */
-// plate signs: three families of the same three plates (normal, caution, info); the wrecking-ball warning uses the dark one
-// the wrecking-ball warning always uses the dark lamp plate with red text; the other signs use the coloured plates
+/** Apply the 'Uitleg-bordje' setting to the danger sign and preload the sign plates so a sign never shows without its art. */
 export function applySigns() {
   $('dangerSign').dataset.note = OPTS.note || 'hang';
   for (const n of ['lamp_red', 'lamp_blue', 'lamp_green', 'lamp_grey']) for (const h of ['l', 'r']) { const i = new Image(); i.src = `assets/signs/${n}-${h}.png` } // preload so a sign never shows without its plate
 }
+/** Build the settings screen: one row of choice buttons per option. */
 function renderOpts() {
   const O = L().opts, row = (key, label, choices) => `<div class="opt"><b>${esc(label)}</b><div class="seg3">${choices.map(([v, txt]) => `<button data-opt="${key}" data-v='${JSON.stringify(v)}' class="${OPTS[key] === v ? 'on' : ''}" aria-pressed="${OPTS[key] === v}">${esc(txt)}</button>`).join('')}</div></div>`;
   $('optList').innerHTML = row('zoom', O.zoom, [[1.25, O.near], [1, O.normal], [.82, O.far]]) + row('shake', O.shake, [[true, O.on], [false, O.off]]) + row('fx', O.fx, [[1, O.many], [.5, O.few]]) + row('note', O.note, [['hang', O.nHang], ['tape', O.nTape], ['bolt', O.nBolt]]);
@@ -226,12 +248,18 @@ function renderOpts() {
    Optional full-face art: assets/ui/cluster-speedo.png and cluster-nitro.png (square, transparent). */
 const SPD_MAX = 240, SC = { x: 150, y: 140, r: 100 }, FU = { x: 290, y: 200, w: 140 }, NO = { x: 48, y: 50, r: 38 };
 const KMH = .6; // display factor: game units/s → km/h
+/** Needle angle (degrees) on the speedometer for speed v. */
 const ang = v => -135 + Math.max(0, Math.min(1, v / SPD_MAX)) * 270;
+/** Point at radius r and angle a (degrees, 0 = up) around (cx, cy). */
 const pol = (cx, cy, r, a) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+/** SVG path of an arc from angle a0 to a1. */
 const arc = (cx, cy, r, a0, a1) => { const [x0, y0] = pol(cx, cy, r, a0), [x1, y1] = pol(cx, cy, r, a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}` };
+/** SVG bolts evenly around a circle. */
 const bolts = (cx, cy, r, n, a0 = 45) => Array.from({ length: n }, (_, i) => { const [x, y] = pol(cx, cy, r, a0 + i * 360 / n); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#8d8a84" stroke="#2a2826" stroke-width="1.5"/>` }).join('');
+/** SVG rust spots around a gauge rim (stable for a seed). */
 const rust = (cx, cy, r, n, seed) => { let o = '', z = seed; const rn = () => (z = (z * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < n; i++) { const [x, y] = pol(cx, cy, r * (.93 + rn() * .06), rn() * 360); o += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.5 + rn() * 3).toFixed(1)}" fill="#a0522d" opacity=".55"/>` } return o };
 let CL = null;
+/** Draw the dashboard cluster (speedometer, nitro and fuel gauges) as SVG, once. */
 function buildCluster() {
   const el = $('cluster'); if (!el) return;
   const cx = SC.x, cy = SC.y, R = SC.r;
@@ -291,6 +319,7 @@ function buildCluster() {
   CL = { sn: $('clSN'), fn: $('clFN'), spd: $('clSpd'), lap: $('clLap'), ang: $('clAng'), fuel: $('clFuel'), nn: $('clNN'), ns: -120, el, lastLap: 0, s: -135 };
   set($('clLapLbl'), t('lapShort'));
 }
+/** Update the dashboard cluster every frame: speed needle and number, nitro and fuel needles, lap number. */
 function clusterHud(P) {
   if (!CL) return;
   const kmh = Math.round(P.sp * KMH);
@@ -316,6 +345,9 @@ function fitSign(el) {
   while (el.offsetWidth > maxW && fs > 18) { fs -= 2; el.style.fontSize = fs + 'px' } // the plate grows to fit; only shrink on very narrow screens
 }
 let bannerId = null, bannerAt = -1e9; const hudMem = { scrap: null, hp: null };
+/**
+ * Update the HUD every frame: hull and heat bars, scrap, boss bar, the signs (lap, out of fuel, danger) and the history list.
+ */
 export function hud() {
   const { P, S, drift } = G; if (!P) return;
   $('hpBar').style.width = (P.hp / S.maxhp * 100) + '%';
@@ -369,6 +401,10 @@ const pbadge = document.createElement('img'); pbadge.className = 'pbadge'; pbadg
 // health bars over damaged enemies
 const hbars = Array.from({ length: 60 }, () => { const d = document.createElement('div'); d.className = 'hbar'; d.innerHTML = '<i></i>'; fx.appendChild(d); return d });
 const ptag = document.createElement('div'); ptag.className = 'ptag'; ptag.innerHTML = '<b></b><i><u></u></i>'; fx.appendChild(ptag);
+/**
+ * Position the floating texts, damage numbers and markers over the 3D view every frame.
+ * @param project world → screen function from scene.js
+ */
 export function texts(project) {
   let i = 0, k = 0, h = 0; pbadge.style.display = 'none'; ptag.style.display = 'none';
   if (project) {
@@ -425,7 +461,9 @@ export function texts(project) {
 export function touch(pause) {
   const box = $('touch'); if (!box) return;
   for (const b of box.querySelectorAll('[data-key]')) {
+    // touch button pressed: hold its key
     const down = e => { e.preventDefault(); b.setPointerCapture?.(e.pointerId); G.keys[b.dataset.key] = true; b.classList.add('on') };
+    // touch button released: let go of its key
     const up = () => { G.keys[b.dataset.key] = false; b.classList.remove('on') };
     b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up);
   }

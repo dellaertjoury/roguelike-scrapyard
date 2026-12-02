@@ -1,4 +1,5 @@
-// Entry point: loading screen, optional art, language, input and the frame loop.
+// Entry point: shows the loading screen, loads the optional art, builds the menu, wires keyboard/touch input,
+// saves a run that is left mid-lap, and runs the frame loop (update → render → HUD).
 import { G, start, update, makeGround, makeObs, setDirt, resumeRun, saveMidLap } from './game.js';
 import { CARS } from './data.js';
 import { detectLang, setLang } from './i18n.js';
@@ -36,6 +37,7 @@ setTimeout(UI.hideLoading, Math.max(0, 1400 - (performance.now() - t0)));
 
 /* input */
 const GAMEKEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'];
+/** Pause the game and show the pause menu (only while playing). */
 const pause = () => { if (G.state === 'play') { G.state = 'pause'; UI.show('pause') } };
 addEventListener('keydown', e => {
   G.keys[e.code] = true;
@@ -52,6 +54,9 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 
 /* loop */
 let last = performance.now();
+/**
+ * Main loop (requestAnimationFrame): update the game in fixed steps of at most 1/30 s, then render and update the HUD.
+ */
 function frame(now) {
   // real elapsed time, run in steps of at most 1/30 s: slow devices stay at normal speed instead of slow motion
   const raw = Math.min(.25, (now - last) / 1000); last = now; // keeps real-time speed down to ~4 fps

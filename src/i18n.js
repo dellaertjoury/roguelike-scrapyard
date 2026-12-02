@@ -62,10 +62,15 @@ const T = {
 };
 
 let cur = 'vls';
+/** Language to use. The game is West-Vlaams only. */
 export function detectLang() { return 'vls' }
+/** Switch to West-Vlaams and set the page language for screen readers. */
 export function setLang() { cur = 'vls'; document.documentElement.lang = 'nl-BE' }
+/** Current language code. */
 export const lang = () => cur;
+/** The text table of the current language. */
 export const L = () => T[cur];
+/** Text for key in the current language, with {name} placeholders filled from vars (the key itself if missing). */
 export function t(key, vars) {
   let s = T[cur][key] ?? key;
   if (vars && typeof s === 'string') for (const k in vars) s = s.split(`{${k}}`).join(vars[k]);
