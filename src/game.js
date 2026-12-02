@@ -20,9 +20,9 @@ const hex = s => parseInt(s.slice(1), 16);
 export const G = {
   state: 'menu', S: null, P: null, W: null, CD: null,
   enemies: [], bullets: [], ebul: [], mines: [], fires: [], scraps: [], parts: [], texts: [], pend: [], zaps: [], obs: [], ramps: [],
-  wave: 0, fuel: 30, tank: 30, pump: null, pumpT: 0, cans: [], spawnT: 0, scrap: 0, score: 0, wrecks: 0, bestDrift: 0, shake: 0, time: 0,
+  wave: 0, fuel: 30, tank: 30, pump: null, pumpT: 0, cans: [], spawnT: 0, scrap: 0, score: 0, wrecks: 0, shake: 0, time: 0,
   banner: null, build: {}, car: null, offer: [], rerollCost: 0, clearT: 0,
-  cam: { x: AW / 2, y: AH / 2 }, drift: { on: false, pts: 0, mult: 1, off: 0, heat: 0 },
+  cam: { x: AW / 2, y: AH / 2 }, drift: { on: false, heat: 0 },
   keys: {}, groundDirty: true, obsVersion: 0, cheer: 0, on: {}
 };
 
@@ -71,8 +71,6 @@ export function makeGround() {
     bg.fillStyle = 'rgba(120,92,64,.28)'; bg.beginPath(); bg.ellipse(x, y, rnd(50, 90), rnd(24, 40), a, 0, TAU); bg.fill();
     bg.fillStyle = 'rgba(150,175,190,.22)'; bg.beginPath(); bg.ellipse(x - 6, y - 4, rnd(20, 36), rnd(8, 14), a, 0, TAU); bg.fill();
   }
-  bg.fillStyle = 'rgba(250,245,232,.16)'; bg.font = '800 120px Rubik, Impact, sans-serif'; bg.textAlign = 'center';
-  bg.fillText(t('title').toUpperCase(), AW / 2, 210);
   composeGround(); G.groundDirty = true;
 }
 
@@ -251,7 +249,7 @@ export function saveMidLap() {
 export function saveRun(mid) {
   if ((G.state !== 'shop' && !mid) || !G.P) return;
   const sv = { v: SAVE_V, t: Date.now(), car: CARS.indexOf(G.car), wave: G.wave, retry: mid ? true : !!G.retry, scrap: mid ? mid.scrap : G.scrap, score: G.score, wrecks: G.wrecks,
-    bestDrift: G.bestDrift, build: G.build, offer: G.offer, rerollCost: G.rerollCost, hp: G.P.hp, nitro: G.P.nitro, towerPos: G.towerPos, side: G.crane ? G.crane.side : 0 };
+    build: G.build, offer: G.offer, rerollCost: G.rerollCost, hp: G.P.hp, nitro: G.P.nitro, towerPos: G.towerPos, side: G.crane ? G.crane.side : 0 };
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(sv)) } catch (e) { }
 }
 // a save is only accepted when every value makes sense; anything else is dropped (never half-loaded)
@@ -259,7 +257,7 @@ const okNum = (v, lo, hi) => typeof v === 'number' && Number.isFinite(v) && v >=
 function sanitize(sv) {
   if (!sv || typeof sv !== 'object' || sv.v !== SAVE_V) return null;
   if (!Number.isInteger(sv.car) || !CARS[sv.car] || !Number.isInteger(sv.wave) || !okNum(sv.wave, 1, 999)) return null;
-  for (const k of ['scrap', 'score', 'wrecks', 'bestDrift']) if (!okNum(sv[k], 0, 1e9)) return null;
+  for (const k of ['scrap', 'score', 'wrecks']) if (!okNum(sv[k], 0, 1e9)) return null;
   if (!okNum(sv.hp, .01, 1e5) || !okNum(sv.nitro ?? 0, 0, 1) || !okNum(sv.rerollCost ?? 1, 1, 1e6) || !okNum(sv.t ?? 0, 0, 1e15)) return null;
   if (sv.side != null && sv.side !== 0 && sv.side !== 1) return null;
   if (sv.towerPos != null && !(sv.towerPos && okNum(sv.towerPos.x, AW - 400, AW - 280) && okNum(sv.towerPos.y, 240, AH - 260))) return null; // the tower only ever stands in a right-hand corner
@@ -279,7 +277,7 @@ export function resumeRun(sv = loadRun()) {
     start(sv.car, true);
     G.build = {}; for (const [k, b] of Object.entries(sv.build)) G.build[k] = { id: b.id, lvl: b.lvl };
     recompute();
-    Object.assign(G, { wave: sv.wave, retry: !!sv.retry, scrap: sv.scrap, score: sv.score, wrecks: sv.wrecks, bestDrift: sv.bestDrift, towerPos: sv.towerPos || null });
+    Object.assign(G, { wave: sv.wave, retry: !!sv.retry, scrap: sv.scrap, score: sv.score, wrecks: sv.wrecks, towerPos: sv.towerPos || null });
     G.lapScrap0 = sv.scrap;
     G.offer = sv.offer.map(it => ({ id: it.id, tier: it.tier || 1, locked: !!it.locked, sold: !!it.sold }));
     if (!G.offer.length) G.offer = roll(); // an empty shop in the save: give a fresh one
@@ -300,13 +298,13 @@ export function start(i, resuming) {
   G.P.hp = G.S.maxhp;
   G.CD = { mg: 0, mg2: 0, mines: 0, tesla: 0, flame: 0 };
   for (const k of ['enemies', 'bullets', 'ebul', 'mines', 'fires', 'scraps', 'parts', 'texts', 'pend', 'zaps', 'log']) G[k] = []; G.logV = 0;
-  Object.assign(G, { wave: 0, scrap: 0, score: 0, wrecks: 0, bestDrift: 0, offer: [], retry: false });
-  Object.assign(G.drift, { on: false, pts: 0, mult: 1, heat: 0, off: 0 });
+  Object.assign(G, { wave: 0, scrap: 0, score: 0, wrecks: 0, offer: [], retry: false });
+  Object.assign(G.drift, { on: false, heat: 0 });
   G.towerPos = null; makeGround(); G.cam.x = G.P.x; G.cam.y = G.P.y;
   if (!resuming) nextWave();
 }
 export function nextWave() {
-  if (!G.retry) G.wave++; G.retry = false; G.lapScrap0 = G.scrap; G.stolen = 0; G.lapClock = 0; G.hoseCd = 0; G.filling = false; G.driftScrap = 0; G.fuel = G.tank; G.pump = null; G.pumpNext = null; G.pumpT = Math.random() < G.S.pumpChance ? PUMP_FIRST : Infinity; G.cans = []; G.spawnT = 1.2; G.state = 'play'; G.startT = START_T; G.enemies = []; G.pend = []; G.ebul = []; makeObs(); // new field layout every lap (ramps only on some laps); pumps only show up some laps (S.pumpChance)
+  if (!G.retry) G.wave++; G.retry = false; G.lapScrap0 = G.scrap; G.stolen = 0; G.lapClock = 0; G.hoseCd = 0; G.filling = false; G.stuntScrap = 0; G.fuel = G.tank; G.pump = null; G.pumpNext = null; G.pumpT = Math.random() < G.S.pumpChance ? PUMP_FIRST : Infinity; G.cans = []; G.spawnT = 1.2; G.state = 'play'; G.startT = START_T; G.enemies = []; G.pend = []; G.ebul = []; makeObs(); // new field layout every lap (ramps only on some laps); pumps only show up some laps (S.pumpChance)
   G.crane = { st: 'idle', t: rnd(16, 26), side: G.crane ? G.crane.side : 0, a: CRANE.rest[G.crane ? G.crane.side : 0], R: 900, hit: new Set() };
   Object.assign(G.P, { x: GATE.x, y: GATE.y0, a: -Math.PI / 2, vx: 0, vy: 0, z: 0, vz: 0, air: false, intro: true, iy: GATE.y0, ix: GATE.x, iwl: null, stun: 0 }); G.gateV = 1; G.cam.x = GATE.x; G.cam.y = AH + 420;
   const elite = G.wave % 5 === 0 ? ELITES[(G.wave / 5 - 1) % ELITES.length] : null;
@@ -379,7 +377,7 @@ function endWave(quit) {
   G.enemies = []; G.pend = []; G.ebul = [];
   // scrap still on the ground only counts if it's within reach of your magnet (twice its range); the rest is lost
   const P0 = G.P; for (const s of G.scraps) if (Math.hypot(s.x - P0.x, s.y - P0.y) < G.S.magnet * 2) G.scrap += s.v * SCRAP_VAL; G.scraps = [];
-  if (!quit) { G.P.hp = Math.min(G.S.maxhp, G.P.hp + G.S.maxhp * .2); bankDrift() }
+  if (!quit) { G.P.hp = Math.min(G.S.maxhp, G.P.hp + G.S.maxhp * .2) }
   else G.scrap = Math.min(G.scrap, G.lapScrap0 ?? G.scrap); // a quit lap pays nothing: replaying it can't farm scrap
   logMsg(quit ? t('logQuit', { n: G.wave }) : t('logLap', { n: G.wave, s: fmt(Math.max(0, G.scrap - (G.lapScrap0 || 0))) }), quit ? '#ff9a8a' : '#7fdcaa'); G.state = 'clear'; G.clearT = 2.8; // let the 'out of fuel' sign hang a while before the garage
   G.banner = { s: ['outOfFuel'], sub: ['garageOpen'], id: Math.random() };
@@ -388,16 +386,6 @@ function die() {
   clearRun(); // a wrecked run can't be continued
   G.state = 'dead'; G.clearT = 1.6; const P = G.P;
   boom(P.x, P.y, 50, P.car.color); boom(P.x + 20, P.y - 10, 30); G.shake = 24;
-}
-function bankDrift() {
-  const d = G.drift;
-  if (d.pts > 40) {
-    // at most 3 scrap per combo and a per-lap cap, so circling alone can't out-earn wrecking cars
-    const p = Math.round(d.pts), cap = Math.max(0, 6 + 2 * G.wave - G.driftScrap), s = Math.min(3, Math.floor(p / 250), cap);
-    G.score += p; G.scrap += s; G.driftScrap += s; G.bestDrift = Math.max(G.bestDrift, p);
-    txt(G.P.x, G.P.y - 30, t('fDrift', { p: fmt(p) }) + (s ? ' · ' + t('fScrap', { s }) : ''), '#ffc23d', 18, 1.2, !!s); // only drifts that paid scrap go in the history
-  }
-  d.pts = 0; d.mult = 1; d.on = false; d.time = 0;
 }
 
 /* ---------- fuel: the tank is the lap clock ---------- */
@@ -796,8 +784,8 @@ function land(o, h) {
   G.shake = Math.max(G.shake, 4 + impact / 40); G.cheer = 1;
   if (P.airT > .35 && !P.crushJump) {
     const pts = Math.round(P.airT * 300), sc = Math.floor(P.airT * 4);
-    const cap = Math.max(0, 6 + 2 * G.wave - G.driftScrap), got = Math.min(sc, cap); // drift + air share one per-lap stunt cap
-    G.score += pts; G.scrap += got; G.driftScrap += got;
+    const cap = Math.max(0, 6 + 2 * G.wave - G.stuntScrap), got = Math.min(sc, cap); // air stunts have a per-lap scrap cap
+    G.score += pts; G.scrap += got; G.stuntScrap += got;
     txt(P.x, P.y - 34, t('fAir', { t: P.airT.toFixed(1) }) + (got ? ' · ' + t('fScrap', { s: got }) : ''), '#8fd0ea', 18, 1.2, !!got);
   }
   // landing on a car crushes it, and you bounce off its roof
@@ -885,7 +873,6 @@ function bodyCircles(e) {
 // Crashing into hard scenery costs hull by impact speed (the speed straight into it):
 //   slow (< 110) · normal · fast (nitro, or faster than your top speed)
 //   pallet piles 0 · 1 · 2 (springy, you bounce off)    radio tower 1 · 3 · 5
-// Any crash that costs hull also breaks your drift combo.
 const IMPACT = { pallet: [0, 1, 2], tower: [1, 3, 5] };
 function impactCrash(b, vIn, x, y) {
   const P = G.P; if (G.state !== 'play' || vIn < 35 || G.time < (P.palT || 0)) return;
@@ -895,8 +882,6 @@ function impactCrash(b, vIn, x, y) {
   else { puff(x, y, 6 + cls * 5, { c: 0xffe08c, glow: true, k: 's', s0: 120, s1: 380, l0: .15, l1: .4, z: 14, vz0: 40, vz1: 220, grav: 500 }); G.shake = Math.max(G.shake, 6 + cls * 5) }
   if (!dmg) return;
   P.hp -= dmg; txt(P.x, P.y - 20, '-' + dmg, '#ff6b5a', 16 + dmg * 2, .8);
-  if (G.drift.pts > 200) txt(P.x, P.y - 46, t('fCombo'), '#ff6b5a', 16, 1);
-  G.drift.pts = 0; G.drift.mult = 1;
   if (P.hp <= 0) { P.hp = 0; die() }
 }
 /* Gas pump health: every car that slams into it dents it (impact speed over 50). Under 60% it smokes, under 30% it
@@ -941,8 +926,6 @@ function hitPlayer(d) {
   if (P.inv > 0 || G.state !== 'play') return;
   d *= 1 - Math.min(.7, G.S.armor); P.hp -= d; P.inv = .55; G.shake = Math.max(G.shake, 8);
   txt(P.x, P.y - 20, '-' + fmt(d), '#ff6b5a', 18, .7);
-  if (G.drift.pts > 200) txt(P.x, P.y - 46, t('fCombo'), '#ff6b5a', 16, 1);
-  G.drift.pts = 0; G.drift.mult = 1; G.drift.time = 0;
   if (P.hp <= 0) { P.hp = 0; die() }
 }
 
@@ -1024,21 +1007,14 @@ export function update(dt) {
   }
   P.wl = wl;
   if (isDrift) {
-    drift.on = true; drift.off = 0; drift.time = (drift.time || 0) + dt;
-    // drifting close to other cars is worth much more than drifting in an empty corner
-    const near = G.enemies.some(e => !e.dead && Math.abs(e.x - P.x) < 200 && Math.abs(e.y - P.y) < 200 && Math.hypot(e.x - P.x, e.y - P.y) < 200);
-    drift.near = near;
-    drift.pts += slip * dt * drift.mult * (near ? 1.4 : .4);
-    drift.mult = Math.min(5, drift.mult + dt * (near ? .7 : .3) * S.driftGain);
-    if (drift.time > 8) bankDrift(); // one combo lasts at most 8 s
+    drift.on = true;
     drift.heat = Math.min(1, drift.heat + dt * .6 * S.driftGain);
     // nitro never refills on its own: only a real drift (past 25° of slip) trickles a little back in
     if (P.slipDeg > 25) P.nitro = Math.min(1, P.nitro + dt * .07 * S.driftGain * S.nitroFill);
     const lf = G.fires[G.fires.length - 1];
     if (S.exhaust && (!lf || Math.hypot(lf.x - P.x, lf.y - P.y) > 16)) G.fires.push({ x: P.x - fx * P.len * .55, y: P.y - fy * P.len * .55, life: 1 + S.exhaust * .25, max: 1 + S.exhaust * .25, r: 11 + S.exhaust * 3, rot: rnd(0, TAU) });
   } else {
-    drift.off += dt; drift.heat = Math.max(0, drift.heat - dt * .22);
-    if (drift.on && drift.off > .45) bankDrift();
+    drift.on = false; drift.heat = Math.max(0, drift.heat - dt * .22);
   }
   const rateMul = S.rate * (1 + drift.heat * .8);
 

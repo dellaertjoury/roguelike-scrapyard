@@ -222,7 +222,7 @@ export function showOver() {
   const nb = !best || G.score > best.score;
   if (nb) try { localStorage.setItem('scrapyard-best', JSON.stringify({ wave: G.wave, score: G.score })) } catch (e) { }
   set($('wreckedTxt'), t('wrecked'));
-  $('overStats').innerHTML = `${esc(t('reached', { lap: G.wave, car: L().cars[G.P.car.id][0] }))}<br>${esc(t('overLine', { w: fmt(G.wrecks), d: fmt(G.bestDrift), s: fmt(G.score) }))}${nb ? `<br><b class="pb">${esc(t('newBest'))}</b>` : ''}`;
+  $('overStats').innerHTML = `${esc(t('reached', { lap: G.wave, car: L().cars[G.P.car.id][0] }))}<br>${esc(t('overLine', { w: fmt(G.wrecks), s: fmt(G.score) }))}${nb ? `<br><b class="pb">${esc(t('newBest'))}</b>` : ''}`;
   show('over');
 }
 
@@ -401,31 +401,22 @@ export function hud() {
   if (hudMem.scrap != null && G.scrap > hudMem.scrap) { const b = $('scrapBump'), n = $('scrapTxt'); b.textContent = '+' + fmt(G.scrap - hudMem.scrap); b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); n.classList.add('pop'); clearTimeout(hudMem.pt); hudMem.pt = setTimeout(() => n.classList.remove('pop'), 150) }
   if (hudMem.hp != null && P.hp < hudMem.hp - 1) { const h = $('hullPlate'); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit') }
   hudMem.scrap = G.scrap; hudMem.hp = P.hp;
-  // drift meter: tube = multiplier ×1 → ×5, thin white clock = time left in this combo (8 s max), green pulse when it banks
-  const dm = $('driftMtr'), live = drift.on && drift.pts > 5;
-  set($('driftNum'), fmt(drift.pts)); set($('driftMul'), `×${drift.mult.toFixed(1)}`);
-  $('driftFill').style.height = (live ? (drift.mult - 1) / 4 * 100 : 0).toFixed(1) + '%';
-  $('driftClock').style.height = (live ? Math.max(0, 1 - (drift.time || 0) / 8) * 100 : 0).toFixed(1) + '%';
-  dm.classList.toggle('on', live);
-  if (dm._was && !live && drift.pts === 0) { dm.classList.remove('bank'); void dm.offsetWidth; dm.classList.add('bank') }
-  dm._was = live;
   const elite = G.enemies.find(e => e.elite);
   $('bossPnl').classList.toggle('hide', !elite);
   if (elite) { $('bossBar').style.width = (elite.hp / elite.max * 100) + '%'; set($('eliteName'), L().elites[elite.type][0]) }
   if (G.banner && G.banner.id !== bannerId) {
     bannerId = G.banner.id; bannerAt = performance.now(); const b = $('banner');
-    b.querySelector('b').textContent = tr(G.banner.s); b.querySelector('.note').textContent = tr(G.banner.sub);
+    const key = Array.isArray(G.banner.s) ? G.banner.s[0] : '', sub = tr(G.banner.sub);
+    // lap signs are just the blue plate; the lap's extra info (tank, new enemy, elite) only goes in the history.
+    // Lap over is green, a stopped lap grey, and those keep their white board.
+    const col = key === 'lapQuit' ? 'grey' : key === 'outOfFuel' ? 'green' : 'blue';
+    b.querySelector('b').textContent = tr(G.banner.s); b.querySelector('.note').textContent = key === 'lap' ? '' : sub;
     fitSign(b.querySelector('b'));
-    const key = Array.isArray(G.banner.s) ? G.banner.s[0] : '';
-    const subKey = Array.isArray(G.banner.sub) ? G.banner.sub[0] : ''; // sign style: yellow caution for elites and new enemies, green when the garage opens
-    const caution = ['eliteSub', 'thiefIntro', 'spitIntro', 'bruteIntro'].includes(subKey), info = key === 'outOfFuel' || key === 'lapQuit';
-    // colour of the title plate tells what kind of message it is; the explanation goes on the white board below
-    // laps are always the blue plate (what's new that lap goes on the white board); lap over is green, stopped grey
-    const col = key === 'lapQuit' ? 'grey' : info ? 'green' : 'blue';
-    b.className = 'tsign'; b.classList.toggle('caution', caution); b.classList.toggle('info', info); b.dataset.note = OPTS.note || 'hang';
+    b.className = 'tsign'; b.dataset.note = OPTS.note || 'hang';
     b.querySelector('.ttl').className = 'ttl sg pl-lamp_' + col;
     b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
-    const sub = tr(G.banner.sub); logMsg(tr(G.banner.s) + (sub ? ' · ' + sub : ''), key === 'outOfFuel' || key === 'lapQuit' ? '#7fdcaa' : b.classList.contains('caution') ? '#ffc23d' : '#ffffff');
+    const caution = ['eliteSub', 'thiefIntro', 'spitIntro', 'bruteIntro'].includes(Array.isArray(G.banner.sub) ? G.banner.sub[0] : '');
+    logMsg(tr(G.banner.s) + (sub ? ' · ' + sub : ''), col !== 'blue' ? '#7fdcaa' : caution ? '#ffc23d' : '#ffffff');
   }
   // message history: the last lines, newest at the bottom, older ones fading; on phones it hides while a sign is up
   const signUp = performance.now() - bannerAt < 2700 || (G.crane && G.crane.st === 'warn');

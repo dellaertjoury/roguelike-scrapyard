@@ -8,7 +8,7 @@ export const A = { fx: {}, elites: {}, dirt: null, menuBg: null, garageBg: null,
 export const SKINS = ['hatch', 'muscle', 'hearse'];
 // Pit entry art that exists in assets/pit/ (add 'gate' / 'driveway' when gate.png / driveway.jpg arrive).
 export const PIT_ART = [];
-export const UI_ICONS = ['hull', 'nitro', 'heat', 'scrap', 'lap', 'drift', 'boss', 'fuel-gauge', 'fuel-needle', 'pump', 'jerrycan'];
+export const UI_ICONS = ['hull', 'nitro', 'heat', 'scrap', 'lap', 'boss', 'fuel-gauge', 'fuel-needle', 'pump', 'jerrycan'];
 // art with a slot in the game but no file yet; move an id into UI_ICONS when assets/ui/<id>.png arrives:
 // 'cluster-speedo', 'cluster-nitro', 'sign-crane'
 

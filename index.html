@@ -51,7 +51,7 @@ html,body{margin:0;height:100%;background:#9fcf7e;color:var(--ink);font:16px/1.4
 .tl{left:16px;top:16px;width:min(300px,40vw)}
 /* riveted steel plates for the top HUD: gunmetal gradient, a bolt in each corner, a hazard stripe along one edge */
 .plate{position:absolute;padding:12px 14px 12px 18px;border-radius:12px;background:linear-gradient(160deg,#4a4844,#2b2a27 55%,#232220);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.4),0 0 0 2px #1a1917,0 10px 24px rgba(0,0,0,.35);display:grid;gap:10px}
-.plate::before{content:"";position:absolute;inset:6px;pointer-events:none;background:radial-gradient(circle,#9a968e 0 2.2px,#3a3835 2.6px,transparent 3.4px) 0 0/100% 100% no-repeat,radial-gradient(circle at 3px 3px,#9a968e 0 2.2px,#3a3835 2.6px,transparent 3.4px) left top/7px 7px no-repeat,radial-gradient(circle at 3px 3px,#9a968e 0 2.2px,#3a3835 2.6px,transparent 3.4px) right top/7px 7px no-repeat,radial-gradient(circle at 3px 3px,#9a968e 0 2.2px,#3a3835 2.6px,transparent 3.4px) left bottom/7px 7px no-repeat,radial-gradient(circle at 3px 3px,#9a968e 0 2.2px,#3a3835 2.6px,transparent 3.4px) right bottom/7px 7px no-repeat}
+.plate::before{content:"";position:absolute;inset:6px;pointer-events:none;background:radial-gradient(circle at 3px 3px,#9a968e 0 2.2px,#3a3835 2.6px,transparent 3.4px) left top/7px 7px no-repeat,radial-gradient(circle at 3px 3px,#9a968e 0 2.2px,#3a3835 2.6px,transparent 3.4px) right top/7px 7px no-repeat,radial-gradient(circle at 3px 3px,#9a968e 0 2.2px,#3a3835 2.6px,transparent 3.4px) left bottom/7px 7px no-repeat,radial-gradient(circle at 3px 3px,#9a968e 0 2.2px,#3a3835 2.6px,transparent 3.4px) right bottom/7px 7px no-repeat}
 .plate::after{content:"";position:absolute;left:0;top:10px;bottom:10px;width:6px;border-radius:0 3px 3px 0;background:repeating-linear-gradient(-45deg,#ffc23d 0 6px,#1a1917 6px 12px)}
 .plate .row{display:flex;align-items:center;gap:10px}.plate .col{flex:1;display:grid;gap:4px;min-width:0}
 .badge{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#5a5752,#1f1e1c);box-shadow:0 0 0 2px #e8553a,inset 0 2px 4px rgba(0,0,0,.6)}
@@ -109,19 +109,6 @@ html,body{margin:0;height:100%;background:#9fcf7e;color:var(--ink);font:16px/1.4
 .ang{color:var(--rust);font:600 18px Inter,sans-serif}
 .big{font:600 clamp(44px,6vw,64px)/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
 .big small,.num small{font:700 12px Inter,sans-serif;letter-spacing:.14em;margin-left:6px;color:var(--mute)}
-/* drift meter, right centre: multiplier on top, a tall bar filling ×1 → ×5 with a combo clock beside it, points underneath */
-#driftMtr{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:76px;padding:10px 8px;display:grid;justify-items:center;gap:6px;background:var(--glass);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:.55;transition:opacity .2s,box-shadow .2s}
-#driftMtr.on{opacity:1;box-shadow:0 0 0 2px rgba(255,194,61,.8),0 0 26px rgba(255,140,40,.55)}
-#driftMtr .lbl{font-size:9.5px;letter-spacing:.12em}#driftMtr .lbl .uico{display:none}
-#driftMtr .mul{font:800 22px/1 Rubik,sans-serif;color:var(--haz);font-variant-numeric:tabular-nums}
-#driftMtr .bars{display:flex;gap:5px;height:clamp(120px,30vh,230px)}
-#driftMtr .tube{position:relative;width:20px;height:100%;border-radius:10px;background:rgba(0,0,0,.45);overflow:hidden;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
-#driftMtr .tube i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#ffc23d,#ff8a2a 55%,#ff3b2a);transition:height .12s}
-#driftMtr .tube b{position:absolute;left:0;right:0;height:2px;background:rgba(255,255,255,.35)}
-#driftMtr .clock{position:relative;width:5px;height:100%;border-radius:3px;background:rgba(0,0,0,.45);overflow:hidden}
-#driftMtr .clock i{position:absolute;left:0;right:0;bottom:0;height:0;background:#fff}
-#driftMtr .pts{font:700 15px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
-#driftMtr.bank{animation:bank .5s ease-out}
 @keyframes bank{0%{transform:translateY(-50%) scale(1.12);box-shadow:0 0 0 3px #7fdcaa,0 0 30px rgba(127,220,170,.8)}100%{transform:translateY(-50%) scale(1)}}
 /* red pulse on the screen edges while a thief's hose drains your tank */
   background:#1d1b1a;box-shadow:0 0 0 5px #ffc23d,0 0 0 8px #1d1b1a,0 16px 32px rgba(0,0,0,.5);transition:opacity .2s,transform .25s}
@@ -322,10 +309,10 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
 #touch .b{width:74px;height:74px;font-size:26px}#touch .gas{width:92px;height:92px;background:rgba(232,85,58,.6)}
 #touch .s{width:60px;height:60px;font-size:12px}#touch .nitro{background:rgba(95,200,240,.5)}
 #tPause{position:absolute;left:16px;bottom:116px;width:48px;height:48px;font-size:14px}
-@media(pointer:coarse){#touch{display:block}#driftMtr{top:42%}#cluster{bottom:184px;left:8px;width:clamp(190px,34vw,260px)}#tPause{bottom:116px}}
+@media(pointer:coarse){#touch{display:block}#cluster{bottom:184px;left:8px;width:clamp(190px,34vw,260px)}#tPause{bottom:116px}}
 @media(max-width:900px){.tl{width:min(240px,30vw)}#bossPnl{width:min(360px,36vw)}}
 @media(max-width:700px){.plate .hd{font-size:9.5px;letter-spacing:.05em}.tl{width:52vw;padding:8px 10px 8px 14px;gap:6px}.badge{width:30px;height:30px}.badge.sm{width:24px;height:24px}.plate .hd .val{font-size:13px}.plate .hd .chip{display:none}.tr{padding:8px 12px 8px 16px;gap:8px}.sico{width:44px;height:44px}.snum{font-size:26px}.num{font-size:22px}
-  #bossPnl{top:84px;width:min(300px,76vw)}#cluster{width:205px}#banner{top:26%}#count{top:60%}.meter span{font-size:9.5px;padding:0 6px}#driftMtr{width:60px;padding:8px 6px}#driftMtr .bars{height:clamp(100px,19vh,160px)}#driftMtr .mul{font-size:18px}#driftMtr .pts{font-size:13px}.big{font-size:36px}}
+  #bossPnl{top:84px;width:min(300px,76vw)}#cluster{width:205px}#banner{top:26%}#count{top:60%}.meter span{font-size:9.5px;padding:0 6px}.big{font-size:36px}}
 @media(max-width:1200px){.garage{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(170px,.55fr);gap:14px}}
 @media(max-width:1200px){.lockbtn span{display:none}.card .tierb{margin-left:6px}.card .price{font-size:15px}}
 @media(max-width:1200px) and (max-height:860px){.card .d{-webkit-line-clamp:2!important}}
@@ -333,7 +320,7 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
 @media(max-width:600px){.chip{padding:4px 6px 4px 4px;gap:5px}.chip .pn{font-size:11px}.chip .sn{font-size:8px}.chip .lv{display:none}.ico.xs.empty,.chip .ico.xs{width:20px;height:20px}}
 @media(max-width:820px){.grid3{grid-template-columns:minmax(0,1fr)}.car{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:12px}.car img{grid-row:span 7}.garage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){#banner{padding:16px 14px 18px}#banner b{font-size:34px;padding:10px 34px 11px}#banner span{font-size:16px;margin-top:22px}.gfoot .btn{padding:10px 14px;font-size:14px;min-height:44px}.gfoot{gap:8px}.grid2{grid-template-columns:minmax(0,1fr)}.car{grid-template-columns:minmax(0,1fr)}.car img{grid-row:auto}.tl{width:44vw;padding:10px}.lockbtn span{display:none}}
-@media(prefers-reduced-motion:reduce){#vign.on{animation:none;opacity:.7}.car,.card,#driftMtr{transition:none}#driftMtr.bank{animation:none}#banner.go{animation-duration:.01s;opacity:1}.ld .tyre{animation:none}}
+@media(prefers-reduced-motion:reduce){#vign.on{animation:none;opacity:.7}.car,.card,#banner.go{animation-duration:.01s;opacity:1}.ld .tyre{animation:none}}
 /* very short screens (≤ 740px tall): one-line card descriptions, smaller header and stats rows */
 @media(max-height:740px) and (min-width:1001px){.card .d{-webkit-line-clamp:2!important;font-size:12.5px;line-height:1.25}.card .tag{font-size:11px}#build .stat{padding:3px 0;font-size:13px}#build h3{margin:0 0 4px}.bpview+.bpview{margin-top:8px;padding-top:6px}.gfoot .btn{min-height:42px;padding:8px 16px}}
 #menu .pack .d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -413,13 +400,13 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
 @media(max-width:700px){.contp{flex-direction:column;align-items:stretch}.contp .cbtns>*{flex:1}}
 #menu.hasSave .pack>.d{display:none}
 /* message history, bottom-right */
-#log{position:absolute;right:14px;bottom:14px;width:min(380px,32vw);padding:8px 12px 10px;border-radius:12px;background:rgba(18,19,22,.62);backdrop-filter:blur(3px);box-shadow:0 6px 18px rgba(0,0,0,.3)}
-#log h4{margin:0 0 4px;font:800 11px Rubik,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+#log{right:16px;bottom:16px;width:min(520px,42vw);padding:10px 16px 12px 22px;gap:6px} /* same riveted plate as the scrap and hull boxes */
+#log h4{margin:0;font:800 11px Rubik,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d9d3c4}
 #log ol{margin:0;padding:0;list-style:none;display:grid;gap:3px}
 #log li{font:700 14px/1.3 Inter,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #log time{display:inline-block;min-width:44px;margin-right:6px;color:rgba(255,255,255,.4);font:600 11px Inter,sans-serif}
 #log:has(ol:empty){display:none}
-@media(pointer:coarse),(max-width:700px){#log{bottom:auto;top:clamp(130px,20vh,180px);width:min(260px,58vw);padding:6px 9px}#log li{font-size:12px}#log li:nth-last-child(n+4){display:none}}
+@media(pointer:coarse),(max-width:700px){#log{bottom:auto;top:clamp(130px,20vh,180px);width:min(320px,70vw);padding:7px 10px 8px 16px}#log li{font-size:12px}#log li:nth-last-child(n+4){display:none}}
 /* v6: slot chip names wrap to two lines instead of cutting off */
 .slotgrid .chip .pn,.slotgrid .chip .sn{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}
 .slotgrid .chip .pn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px}
@@ -431,8 +418,8 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
   #build{position:relative}.card .d{-webkit-line-clamp:3!important}
   #shop .gfoot{position:fixed;left:0;right:0;bottom:0;padding:10px 12px;background:rgba(18,19,22,.94);z-index:3}
 }
-/* phone HUD: full hull number, drift meter clear of the lap sign */
-@media(max-width:700px){.tl{width:auto;max-width:70vw}.plate .hd .val{overflow:visible;text-overflow:clip;white-space:nowrap}#driftMtr{top:66%}}
+/* phone HUD: full hull number */
+@media(max-width:700px){.tl{width:auto;max-width:70vw}.plate .hd .val{overflow:visible;text-overflow:clip;white-space:nowrap}}
 #banner,#craneSign{z-index:2} /* signs above the floating texts */
 #log li{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 /* v7: signs get more breathing room; the wrecking-ball warning is more solid and readable */
@@ -475,11 +462,13 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
 #craneSign.sg .cs-body b{color:#ffe0d8}
 #craneSign.sg.on{animation:csFlash 1.2s ease-in-out infinite alternate}
 /* v7 fixes: phone garage leaves room for the 2-row footer; chip names wrap at word boundaries; the history panel
-   stays clear of the drift meter on short screens and steps aside while a sign is up on phones */
+   gets shorter on short screens and steps aside while a sign is up on phones */
 @media(max-width:700px){#shop{padding-bottom:150px}#build{width:100%}}
 .slotgrid .chip .pn,.chip .pn{overflow-wrap:normal;word-break:normal;hyphens:auto}
-@media(max-height:860px){#log li:nth-last-child(n+5){display:none}#log{width:min(320px,28vw)}#driftMtr{top:42%}}
+@media(max-height:860px){#log li:nth-last-child(n+5){display:none}}@media(max-height:860px) and (min-width:701px){#log{width:min(460px,38vw)}}
 #log{transition:opacity .25s}#log.hush{opacity:0}
+#banner .note:empty,#dangerSign .note:empty{display:none!important} /* lap signs have no white board */
+.plate .hd .chip:empty{display:none} /* the fire-rate chip next to ETTE showed an empty bubble */
 .slotgrid .chip{position:relative}.slotgrid .chip .lv{position:absolute;right:6px;bottom:5px;top:auto;font-size:10px}.slotgrid .chip.on .pn{padding-right:22px}.slotgrid .chip .pn{font-size:12px}.slotgrid .chip .sl{padding-right:0;min-width:0;flex:1}
 .pl-lamp_blue{--L:url(assets/signs/lamp_blue-l.png);--R:url(assets/signs/lamp_blue-r.png);--T:98;--B:62;--cL:61;--cR:61;--ht:106;--tc:#f6efd9;--sc:#f6efd9}
 .pl-lamp_amber{--L:url(assets/signs/lamp_amber-l.png);--R:url(assets/signs/lamp_amber-r.png);--T:98;--B:62;--cL:61;--cR:61;--ht:106;--tc:#1d1b1a;--sc:#1d1b1a}
@@ -589,9 +578,9 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
       <div class="col"><b class="lbl2" data-i18n="scrap">Scrap</b><div class="snum" id="scrapTxt">0</div><div class="wrk" id="wreckTxt">0 wrecks</div></div><b class="bump" id="scrapBump"></b></div>
     <!-- gauge cluster: speedo with the lap shown as a gear, fuel dial top-left, nitro LEDs bottom-right (built in ui.js) -->
     <div id="cluster" role="img" aria-label="Speed, lap, fuel and nitro"></div>
-    <div id="driftMtr" aria-label="Drift"><div class="lbl" data-ui="drift"><span data-i18n="drift">Drift</span></div><div class="mul" id="driftMul">×1.0</div><div class="bars"><div class="clock"><i id="driftClock"></i></div><div class="tube"><i id="driftFill"></i><b style="bottom:25%"></b><b style="bottom:50%"></b><b style="bottom:75%"></b></div></div><div class="pts" id="driftNum">0</div></div>
+    
     <div id="vign"></div>
-    <section id="log" aria-live="polite"><h4 data-i18n="logTitle">Log</h4><ol id="logList"></ol></section>
+    <section id="log" class="plate" aria-live="polite"><h4 data-i18n="logTitle">Log</h4><ol id="logList"></ol></section>
     <!-- wrecking-ball warning: a battered DANGER road sign that drops in during the crane warning -->
     <div id="dangerSign" class="tsign" data-note="hang" aria-live="assertive"><div class="ttl sg pl-lamp_red"><i class="lamp"></i><b id="dsTop">GEVAAR</b></div><span class="note" id="dsNote"></span></div>
     <div id="count" aria-live="polite"></div>
