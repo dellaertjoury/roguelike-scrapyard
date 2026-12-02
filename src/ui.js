@@ -373,7 +373,7 @@ function clusterHud(P) {
 /* ---------- HUD ---------- */
 // shrink a sign title until it fits its plate, so it always sits centred instead of spilling out one side
 function fitSign(el) {
-  el.style.fontSize = ''; let fs = parseFloat(getComputedStyle(el).fontSize); const maxW = innerWidth * .96 - 70;
+  el.style.fontSize = ''; let fs = parseFloat(getComputedStyle(el).fontSize); const maxW = innerWidth * .96 - Math.min(150, innerWidth * .11); // room for the plate padding
   while (el.offsetWidth > maxW && fs > 18) { fs -= 2; el.style.fontSize = fs + 'px' } // the plate grows to fit; only shrink on very narrow screens
 }
 let bannerId = null; const hudMem = { scrap: null, hp: null };
