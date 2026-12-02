@@ -6,7 +6,7 @@ import { t, L, num, lang } from './i18n.js';
 
 export const AW = 2000, AH = 1360, EDGE = 34, GS = .6;
 // player settings (pause menu / main menu): camera zoom, screen shake, amount of particles
-export const OPTS = Object.assign({ zoom: 1, shake: true, fx: 1, signs: 'lamp' }, (() => { try { return JSON.parse(localStorage.getItem('ottokeirkhof-opts')) || {} } catch (e) { return {} } })());
+export const OPTS = Object.assign({ zoom: 1, shake: true, fx: 1, note: 'hang' }, (() => { try { return JSON.parse(localStorage.getItem('ottokeirkhof-opts')) || {} } catch (e) { return {} } })());
 export function saveOpts() { try { localStorage.setItem('ottokeirkhof-opts', JSON.stringify(OPTS)) } catch (e) { } }
 // pit entry: a gate in the bottom tyre wall; every lap the car rolls in from the garage during the countdown
 export const GATE = { x: 520, w: 140, y0: AH + 690, y1: AH - 210, drive: 720 }; // drive: driveway length outside the wall

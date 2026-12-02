@@ -274,16 +274,15 @@ export function wire(onStart, onMenu, onLang, onResume) {
 
 /* ---------- settings ---------- */
 // plate signs: three families of the same three plates (normal, caution, info); the wrecking-ball warning uses the dark one
-const SIGN_FAM = { lamp: ['lamp_dark', 'lamp_yellow', 'lamp_green'], steel: ['steel_dark', 'steel_yellow', 'steel_green'], wood: ['wood_dark', 'wood_cream', 'wood_teal'] };
-export function signClass(kind) { const f = SIGN_FAM[OPTS.signs] || SIGN_FAM.lamp; return 'sg pl-' + f[kind === 'caution' ? 1 : kind === 'info' ? 2 : 0] }
+// the wrecking-ball warning always uses the dark lamp plate with red text; the other signs use the coloured plates
 export function applySigns() {
-  const f = SIGN_FAM[OPTS.signs] || SIGN_FAM.lamp, cs = $('craneSign'), on = cs.classList.contains('on');
-  cs.className = signClass('normal') + (on ? ' on' : '');
-  for (const n of f) for (const h of ['l', 'r']) { const i = new Image(); i.src = `assets/signs/${n}-${h}.png` } // preload so a sign never shows without its plate
+  const cs = $('craneSign'), on = cs.classList.contains('on');
+  cs.className = 'sg pl-lamp_dark' + (on ? ' on' : '');
+  for (const n of ['lamp_dark', 'lamp_blue', 'lamp_amber', 'lamp_orange', 'lamp_green', 'lamp_grey']) for (const h of ['l', 'r']) { const i = new Image(); i.src = `assets/signs/${n}-${h}.png` } // preload so a sign never shows without its plate
 }
 function renderOpts() {
   const O = L().opts, row = (key, label, choices) => `<div class="opt"><b>${esc(label)}</b><div class="seg3">${choices.map(([v, txt]) => `<button data-opt="${key}" data-v='${JSON.stringify(v)}' class="${OPTS[key] === v ? 'on' : ''}" aria-pressed="${OPTS[key] === v}">${esc(txt)}</button>`).join('')}</div></div>`;
-  $('optList').innerHTML = row('zoom', O.zoom, [[1.25, O.near], [1, O.normal], [.82, O.far]]) + row('shake', O.shake, [[true, O.on], [false, O.off]]) + row('fx', O.fx, [[1, O.many], [.5, O.few]]) + row('signs', O.signs, [['lamp', O.sLamp], ['steel', O.sSteel], ['wood', O.sWood]]);
+  $('optList').innerHTML = row('zoom', O.zoom, [[1.25, O.near], [1, O.normal], [.82, O.far]]) + row('shake', O.shake, [[true, O.on], [false, O.off]]) + row('fx', O.fx, [[1, O.many], [.5, O.few]]) + row('note', O.note, [['hang', O.nHang], ['tape', O.nTape], ['bolt', O.nBolt]]);
 }
 
 /* ---------- gauge cluster (bottom-left) ----------
@@ -416,12 +415,15 @@ export function hud() {
   if (elite) { $('bossBar').style.width = (elite.hp / elite.max * 100) + '%'; set($('eliteName'), L().elites[elite.type][0]) }
   if (G.banner && G.banner.id !== bannerId) {
     bannerId = G.banner.id; bannerAt = performance.now(); const b = $('banner');
-    b.querySelector('b').textContent = tr(G.banner.s); b.querySelector('span').textContent = tr(G.banner.sub);
+    b.querySelector('b').textContent = tr(G.banner.s); b.querySelector('.note').textContent = tr(G.banner.sub);
     fitSign(b.querySelector('b'));
     const key = Array.isArray(G.banner.s) ? G.banner.s[0] : '';
     const subKey = Array.isArray(G.banner.sub) ? G.banner.sub[0] : ''; // sign style: yellow caution for elites and new enemies, green when the garage opens
     const caution = ['eliteSub', 'thiefIntro', 'spitIntro', 'bruteIntro'].includes(subKey), info = key === 'outOfFuel' || key === 'lapQuit';
-    b.className = signClass(caution ? 'caution' : info ? 'info' : 'normal'); b.classList.toggle('caution', caution); b.classList.toggle('info', info);
+    // colour of the title plate tells what kind of message it is; the explanation goes on the white board below
+    const col = subKey === 'eliteSub' ? 'orange' : caution ? 'amber' : key === 'lapQuit' ? 'grey' : info ? 'green' : 'blue';
+    b.className = ''; b.classList.toggle('caution', caution); b.classList.toggle('info', info); b.dataset.note = OPTS.note || 'hang';
+    b.querySelector('.ttl').className = 'ttl sg pl-lamp_' + col;
     b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
     const sub = tr(G.banner.sub); logMsg(tr(G.banner.s) + (sub ? ' · ' + sub : ''), key === 'outOfFuel' || key === 'lapQuit' ? '#7fdcaa' : b.classList.contains('caution') ? '#ffc23d' : '#ffffff');
   }
