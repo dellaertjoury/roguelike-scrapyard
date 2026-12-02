@@ -448,7 +448,7 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
    corners and the tab half keep their size, the plain strips in between and the face stretch. So a sign can be any
    width (≥ its corners + tab) and still show crisp bolts, stripes and lamps. --s scales the whole plate. */
 .sg{--s:.82;position:relative;isolation:isolate;box-sizing:border-box;background:none!important;box-shadow:none!important;clip-path:none!important;border-radius:0!important;
-  padding:calc(var(--T)*var(--s)*1px + 6px) calc(var(--cL)*var(--s)*1px + 8px) calc(var(--B)*var(--s)*1px + 4px)!important;
+  padding:calc(var(--T)*var(--s)*1px + 6px) calc(var(--cL)*var(--s)*1px + 24px) calc(var(--B)*var(--s)*1px + 4px)!important;
   min-width:calc((var(--cL) + var(--ht)) * 2 * var(--s) * 1px + 24px)!important}
 .sg::before,.sg::after{content:"";position:absolute!important;top:0!important;bottom:0!important;height:auto!important;width:calc(50% + .5px)!important;border-radius:0!important;margin:0!important;transform:none!important;box-sizing:border-box;border-style:solid;z-index:-1;background:none!important;animation:none}
 .sg::before{left:0!important;right:auto!important;border-width:calc(var(--T)*var(--s)*1px) calc(var(--ht)*var(--s)*1px) calc(var(--B)*var(--s)*1px) calc(var(--cL)*var(--s)*1px);border-image:var(--L) var(--T) var(--ht) var(--B) var(--cL) fill stretch}
