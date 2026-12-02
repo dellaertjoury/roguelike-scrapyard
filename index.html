@@ -530,6 +530,9 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
 @keyframes signIn{0%{opacity:1;transform:translateY(-130%)}70%{transform:translateY(5%)}85%{transform:translateY(-2%)}100%{opacity:1;transform:translateY(0)}}
 @keyframes noteSwing{0%{transform:rotate(calc(var(--rot) - 11deg))}18%{transform:rotate(calc(var(--rot) + 8deg))}36%{transform:rotate(calc(var(--rot) - 5deg))}54%{transform:rotate(calc(var(--rot) + 3deg))}72%{transform:rotate(calc(var(--rot) - 1.2deg))}100%{transform:rotate(var(--rot))}}
 @keyframes redPulse{from{filter:brightness(.92) drop-shadow(0 0 0 rgba(255,40,20,0))}to{filter:brightness(1.25) drop-shadow(0 0 14px rgba(255,40,20,.8))}}
+#banner.tsign .ttl b,#banner.tsign.caution .ttl b,#banner.tsign.info .ttl b{padding:0;border-radius:0;background:none;box-shadow:none;-webkit-text-stroke:0;color:var(--tc);letter-spacing:.03em;text-shadow:0 2px 0 rgba(0,0,0,.4)} /* drop the old oval banner styling */
+#banner.tsign .ttl.pl-lamp_amber b{text-shadow:0 1px 0 rgba(255,255,255,.35)}
+#banner.tsign .note{color:#1d1b1a;-webkit-text-stroke:0;text-shadow:none}
 @media(max-width:700px){.tsign{top:86px!important}.tsign .ttl{--s:.42}}
 @media(prefers-reduced-motion:reduce){#banner.tsign.go{animation:ban 2.6s both}.tsign .note{animation:none!important}#dangerSign.on{animation:none;opacity:1}#dangerSign.on .ttl{animation:none}}
 </style>

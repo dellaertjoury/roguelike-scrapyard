@@ -32,7 +32,7 @@ export function applyStatic() {
   document.title = t('title');
   buildCluster();
   if (A.ui.pump) pbadge.src = A.ui.pump;
-  { const [a, b, c] = L().craneSign; set($('dsTop'), '◀◀ ' + a + ' ▶▶'); set($('dsNote'), b + '\n' + c) }
+  { const [a, b, c] = L().craneSign; set($('dsTop'), a); set($('dsNote'), b + '\n' + c) }
   for (const el of document.querySelectorAll('[data-i18n]')) set(el, t(el.dataset.i18n));
   for (const el of document.querySelectorAll('[data-ico]')) { const src = A.ui[el.dataset.ico]; if (src && !el.firstChild) el.innerHTML = `<img src="${src}" alt="">` }
   for (const el of document.querySelectorAll('[data-ui]')) {
