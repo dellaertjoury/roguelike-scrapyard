@@ -1,5 +1,5 @@
 // Entry point: loading screen, optional art, language, input and the frame loop.
-import { G, start, update, makeGround, makeObs, setDirt, resumeRun } from './game.js';
+import { G, start, update, makeGround, makeObs, setDirt, resumeRun, saveMidLap } from './game.js';
 import { CARS } from './data.js';
 import { detectLang, setLang } from './i18n.js';
 import * as UI from './ui.js';
@@ -21,11 +21,13 @@ UI.buildMenu(portraits);
 UI.loading(1);
 UI.wire(
   i => { SC.hideDemo(); start(i) },
-  () => { G.state = 'menu'; G.enemies = []; G.texts = []; G.P = null; makeGround(); makeObs(); UI.buildMenu(); UI.show('menu') },
+  () => { saveMidLap(); G.state = 'menu'; G.enemies = []; G.texts = []; G.P = null; makeGround(); makeObs(); UI.buildMenu(); UI.show('menu') },
   () => { makeGround() }, // repaint the arena title in the new language
-  () => { SC.hideDemo(); resumeRun() } // continue the saved run (back in its garage)
+  () => { SC.hideDemo(); if (!resumeRun()) { G.state = 'menu'; UI.buildMenu(); UI.show('menu') } } // continue the saved run (back in its garage); if it can't load, back to a clean menu
 );
 G.on.play = () => UI.show(null);
+addEventListener('pagehide', () => saveMidLap()); // closing the tab mid-lap = quitting that lap
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveMidLap() }); // phones often never fire pagehide
 G.on.shop = UI.openShop;
 G.on.over = UI.showOver;
 UI.show('menu');

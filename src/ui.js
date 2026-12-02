@@ -227,6 +227,7 @@ export function showOver() {
 }
 
 export function wire(onStart, onMenu, onLang, onResume) {
+  applySigns();
   $('cars').addEventListener('click', ev => {
     const b = ev.target.closest('.car'); if (!b) return;
     if (loadRun()) { const cp = $('contPanel'); cp.classList.remove('nudge'); void cp.offsetWidth; cp.classList.add('nudge'); return } // decide on the saved run first
@@ -267,14 +268,22 @@ export function wire(onStart, onMenu, onLang, onResume) {
   $('optBack').onclick = () => show(optFrom);
   $('pGarage').onclick = () => { quitLap(); show(null) };
   $('pMenu').onclick = onMenu;
-  $('optList').addEventListener('click', ev => { const b = ev.target.closest('[data-opt]'); if (!b) return; const v = JSON.parse(b.dataset.v); OPTS[b.dataset.opt] = v; saveOpts(); renderOpts() });
+  $('optList').addEventListener('click', ev => { const b = ev.target.closest('[data-opt]'); if (!b) return; const v = JSON.parse(b.dataset.v); OPTS[b.dataset.opt] = v; saveOpts(); renderOpts(); applySigns() });
 }
 
 
 /* ---------- settings ---------- */
+// plate signs: three families of the same three plates (normal, caution, info); the wrecking-ball warning uses the dark one
+const SIGN_FAM = { lamp: ['lamp_dark', 'lamp_yellow', 'lamp_green'], steel: ['steel_dark', 'steel_yellow', 'steel_green'], wood: ['wood_dark', 'wood_cream', 'wood_teal'] };
+export function signClass(kind) { const f = SIGN_FAM[OPTS.signs] || SIGN_FAM.lamp; return 'sg pl-' + f[kind === 'caution' ? 1 : kind === 'info' ? 2 : 0] }
+export function applySigns() {
+  const f = SIGN_FAM[OPTS.signs] || SIGN_FAM.lamp, cs = $('craneSign'), on = cs.classList.contains('on');
+  cs.className = signClass('normal') + (on ? ' on' : '');
+  for (const n of f) for (const h of ['l', 'r']) { const i = new Image(); i.src = `assets/signs/${n}-${h}.png` } // preload so a sign never shows without its plate
+}
 function renderOpts() {
   const O = L().opts, row = (key, label, choices) => `<div class="opt"><b>${esc(label)}</b><div class="seg3">${choices.map(([v, txt]) => `<button data-opt="${key}" data-v='${JSON.stringify(v)}' class="${OPTS[key] === v ? 'on' : ''}" aria-pressed="${OPTS[key] === v}">${esc(txt)}</button>`).join('')}</div></div>`;
-  $('optList').innerHTML = row('zoom', O.zoom, [[1.25, O.near], [1, O.normal], [.82, O.far]]) + row('shake', O.shake, [[true, O.on], [false, O.off]]) + row('fx', O.fx, [[1, O.many], [.5, O.few]]);
+  $('optList').innerHTML = row('zoom', O.zoom, [[1.25, O.near], [1, O.normal], [.82, O.far]]) + row('shake', O.shake, [[true, O.on], [false, O.off]]) + row('fx', O.fx, [[1, O.many], [.5, O.few]]) + row('signs', O.signs, [['lamp', O.sLamp], ['steel', O.sSteel], ['wood', O.sWood]]);
 }
 
 /* ---------- gauge cluster (bottom-left) ----------
@@ -376,7 +385,7 @@ function fitSign(el) {
   el.style.fontSize = ''; let fs = parseFloat(getComputedStyle(el).fontSize); const maxW = innerWidth * .96 - Math.min(150, innerWidth * .11); // room for the plate padding
   while (el.offsetWidth > maxW && fs > 18) { fs -= 2; el.style.fontSize = fs + 'px' } // the plate grows to fit; only shrink on very narrow screens
 }
-let bannerId = null; const hudMem = { scrap: null, hp: null };
+let bannerId = null, bannerAt = -1e9; const hudMem = { scrap: null, hp: null };
 export function hud() {
   const { P, S, drift } = G; if (!P) return;
   $('hpBar').style.width = (P.hp / S.maxhp * 100) + '%';
@@ -406,16 +415,19 @@ export function hud() {
   $('bossPnl').classList.toggle('hide', !elite);
   if (elite) { $('bossBar').style.width = (elite.hp / elite.max * 100) + '%'; set($('eliteName'), L().elites[elite.type][0]) }
   if (G.banner && G.banner.id !== bannerId) {
-    bannerId = G.banner.id; const b = $('banner');
+    bannerId = G.banner.id; bannerAt = performance.now(); const b = $('banner');
     b.querySelector('b').textContent = tr(G.banner.s); b.querySelector('span').textContent = tr(G.banner.sub);
     fitSign(b.querySelector('b'));
     const key = Array.isArray(G.banner.s) ? G.banner.s[0] : '';
     const subKey = Array.isArray(G.banner.sub) ? G.banner.sub[0] : ''; // sign style: yellow caution for elites and new enemies, green when the garage opens
-    b.classList.toggle('caution', ['eliteSub', 'thiefIntro', 'spitIntro', 'bruteIntro'].includes(subKey)); b.classList.toggle('info', key === 'outOfFuel' || key === 'lapQuit');
+    const caution = ['eliteSub', 'thiefIntro', 'spitIntro', 'bruteIntro'].includes(subKey), info = key === 'outOfFuel' || key === 'lapQuit';
+    b.className = signClass(caution ? 'caution' : info ? 'info' : 'normal'); b.classList.toggle('caution', caution); b.classList.toggle('info', info);
     b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
     const sub = tr(G.banner.sub); logMsg(tr(G.banner.s) + (sub ? ' · ' + sub : ''), key === 'outOfFuel' || key === 'lapQuit' ? '#7fdcaa' : b.classList.contains('caution') ? '#ffc23d' : '#ffffff');
   }
-  // message history: the last lines, newest at the bottom, older ones fading
+  // message history: the last lines, newest at the bottom, older ones fading; on phones it hides while a sign is up
+  const signUp = performance.now() - bannerAt < 2700 || (G.crane && G.crane.st === 'warn');
+  $('log').classList.toggle('hush', signUp && innerWidth <= 700);
   if (G.logV !== logV) {
     logV = G.logV; const rows = (G.log || []).slice(-7), n = rows.length;
     $('logList').innerHTML = rows.map((r, i) => `<li style="color:${r.col};opacity:${(.45 + .55 * (i + 1) / n).toFixed(2)}"><time>${r.lap}·${Math.floor(r.t / 60)}:${String(Math.floor(r.t % 60)).padStart(2, '0')}</time>${esc(r.s)}</li>`).join('');

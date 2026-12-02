@@ -443,6 +443,44 @@ kbd{font:700 12px Inter,sans-serif;background:rgba(255,255,255,.12);border-radiu
 #craneSign .cs-head{color:#ff5a46;text-shadow:0 0 10px rgba(255,50,30,.8),0 2px 0 rgba(0,0,0,.6)}
 #craneSign .cs-body b{color:#ffd6cf;text-shadow:0 1px 0 rgba(0,0,0,.7),0 0 8px rgba(255,50,30,.5)}
 @keyframes csFlash{from{opacity:.8}to{opacity:1}}
+/* ---------- plate signs (v7) ----------
+   Each plate is split down the middle of its top tab into two images, and each half is a 9-slice (border-image):
+   corners and the tab half keep their size, the plain strips in between and the face stretch. So a sign can be any
+   width (≥ its corners + tab) and still show crisp bolts, stripes and lamps. --s scales the whole plate. */
+.sg{--s:.82;position:relative;isolation:isolate;box-sizing:border-box;background:none!important;box-shadow:none!important;clip-path:none!important;border-radius:0!important;
+  padding:calc(var(--T)*var(--s)*1px + 6px) calc(var(--cL)*var(--s)*1px + 8px) calc(var(--B)*var(--s)*1px + 4px)!important;
+  min-width:calc((var(--cL) + var(--ht)) * 2 * var(--s) * 1px + 24px)!important}
+.sg::before,.sg::after{content:"";position:absolute!important;top:0!important;bottom:0!important;height:auto!important;width:calc(50% + .5px)!important;border-radius:0!important;margin:0!important;transform:none!important;box-sizing:border-box;border-style:solid;z-index:-1;background:none!important;animation:none}
+.sg::before{left:0!important;right:auto!important;border-width:calc(var(--T)*var(--s)*1px) calc(var(--ht)*var(--s)*1px) calc(var(--B)*var(--s)*1px) calc(var(--cL)*var(--s)*1px);border-image:var(--L) var(--T) var(--ht) var(--B) var(--cL) fill stretch}
+.sg::after{right:0!important;left:auto!important;border-width:calc(var(--T)*var(--s)*1px) calc(var(--cR)*var(--s)*1px) calc(var(--B)*var(--s)*1px) calc(var(--ht)*var(--s)*1px);border-image:var(--R) var(--T) var(--cR) var(--B) var(--ht) fill stretch}
+@media(max-width:700px){.sg{--s:.5}}
+.pl-steel_dark{--L:url(assets/signs/steel_dark-l.png);--R:url(assets/signs/steel_dark-r.png);--T:65;--B:60;--cL:63;--cR:63;--ht:10;--tc:#ffc23d;--sc:#efe3c8}
+.pl-steel_yellow{--L:url(assets/signs/steel_yellow-l.png);--R:url(assets/signs/steel_yellow-r.png);--T:78;--B:58;--cL:60;--cR:60;--ht:101;--tc:#1d1b1a;--sc:#2a2622}
+.pl-steel_green{--L:url(assets/signs/steel_green-l.png);--R:url(assets/signs/steel_green-r.png);--T:59;--B:57;--cL:60;--cR:60;--ht:10;--tc:#f6efd9;--sc:#e6f3e0}
+.pl-lamp_dark{--L:url(assets/signs/lamp_dark-l.png);--R:url(assets/signs/lamp_dark-r.png);--T:132;--B:63;--cL:64;--cR:64;--ht:162;--tc:#ffc23d;--sc:#efe3c8}
+.pl-lamp_yellow{--L:url(assets/signs/lamp_yellow-l.png);--R:url(assets/signs/lamp_yellow-r.png);--T:97;--B:66;--cL:59;--cR:59;--ht:86;--tc:#1d1b1a;--sc:#2a2622}
+.pl-lamp_green{--L:url(assets/signs/lamp_green-l.png);--R:url(assets/signs/lamp_green-r.png);--T:98;--B:62;--cL:61;--cR:61;--ht:106;--tc:#f6efd9;--sc:#e6f3e0}
+.pl-wood_dark{--L:url(assets/signs/wood_dark-l.png);--R:url(assets/signs/wood_dark-r.png);--T:81;--B:65;--cL:64;--cR:64;--ht:172;--tc:#ffc23d;--sc:#efe3c8}
+.pl-wood_cream{--L:url(assets/signs/wood_cream-l.png);--R:url(assets/signs/wood_cream-r.png);--T:85;--B:67;--cL:61;--cR:61;--ht:146;--tc:#3a2414;--sc:#3a2c20}
+.pl-wood_teal{--L:url(assets/signs/wood_teal-l.png);--R:url(assets/signs/wood_teal-r.png);--T:68;--B:63;--cL:60;--cR:60;--ht:10;--tc:#f6efd9;--sc:#e3f1f0}
+/* the big lap / warning sign on a plate */
+#banner.sg{min-width:0;width:max-content;max-width:96vw}
+#banner.sg b{display:block;padding:0 6px;border-radius:0;background:none;box-shadow:none;-webkit-text-stroke:0;color:var(--tc);font:900 clamp(34px,4.8vw,58px)/1.05 Rubik,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+#banner.sg span{margin-top:12px;color:var(--sc);font-size:clamp(16px,2vw,22px);-webkit-text-stroke:0;text-shadow:none}
+#banner.sg.pl-lamp_dark b,#banner.sg.pl-steel_dark b,#banner.sg.pl-wood_dark b{text-shadow:0 0 14px rgba(255,194,61,.45),0 2px 0 rgba(0,0,0,.6)}
+#banner.sg span:empty{display:none}
+/* wrecking-ball warning on the dark plate, red text, pulsing */
+#craneSign.sg{width:auto;min-width:0;color:#ff5a46}
+#craneSign.sg .cs-head{color:#ff5a46;text-shadow:0 0 12px rgba(255,50,30,.85),0 2px 0 rgba(0,0,0,.7)}
+#craneSign.sg .cs-body b{color:#ffe0d8}
+#craneSign.sg.on{animation:csFlash 1.2s ease-in-out infinite alternate}
+/* v7 fixes: phone garage leaves room for the 2-row footer; chip names wrap at word boundaries; the history panel
+   stays clear of the drift meter on short screens and steps aside while a sign is up on phones */
+@media(max-width:700px){#shop{padding-bottom:150px}#build{width:100%}}
+.slotgrid .chip .pn,.chip .pn{overflow-wrap:normal;word-break:normal;hyphens:auto}
+@media(max-height:860px){#log li:nth-last-child(n+5){display:none}#log{width:min(320px,28vw)}#driftMtr{top:42%}}
+#log{transition:opacity .25s}#log.hush{opacity:0}
+.slotgrid .chip{position:relative}.slotgrid .chip .lv{position:absolute;right:6px;bottom:5px;top:auto;font-size:10px}.slotgrid .chip.on .pn{padding-right:22px}.slotgrid .chip .pn{font-size:12px}.slotgrid .chip .sl{padding-right:0;min-width:0;flex:1}
 </style>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
