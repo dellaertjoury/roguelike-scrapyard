@@ -1,0 +1,3963 @@
+{
+ "laps": [
+  {
+   "lap": 1,
+   "car": 0,
+   "mode": "kite",
+   "openersQueued": 0,
+   "groups": [
+    [
+     1.17,
+     1,
+     "r"
+    ],
+    [
+     4.6,
+     1,
+     "r"
+    ],
+    [
+     7.37,
+     1,
+     "r"
+    ],
+    [
+     11.1,
+     1,
+     "r"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 8
+   },
+   "peak": 3,
+   "elite": null,
+   "shots": 0,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 0,
+   "hits": 0,
+   "dmg": {},
+   "dmgTotal": 0,
+   "lapSec": 30,
+   "firstSpawn": 2.27,
+   "firstQueue": 1.17,
+   "pendPeak": 1,
+   "cap": 6,
+   "pump": false,
+   "liveSec": 30,
+   "aliveAvg": 1.6,
+   "stolenL": 0,
+   "spawned": 8,
+   "wrecks": 5,
+   "shotsPerGunnerMin": 0,
+   "hitRate": 0,
+   "dmgPerMin": 0,
+   "meanGap": 3.36,
+   "meanGroup": 1,
+   "groupHist": {
+    "1": 8
+   },
+   "spdExpect": {
+    "rust": 132.2,
+    "spit": 118,
+    "thief": 140.8
+   },
+   "spdSeen": {
+    "rust": 132.2
+   },
+   "top": 285,
+   "groupExpect": 1,
+   "stolenG": 0,
+   "hoseMax": 0
+  },
+  {
+   "lap": 1,
+   "car": 1,
+   "mode": "kite",
+   "openersQueued": 0,
+   "groups": [
+    [
+     1.17,
+     1,
+     "r"
+    ],
+    [
+     4.97,
+     1,
+     "r"
+    ],
+    [
+     8.8,
+     1,
+     "r"
+    ],
+    [
+     11.83,
+     1,
+     "r"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 9
+   },
+   "peak": 3,
+   "elite": null,
+   "shots": 0,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 0,
+   "hits": 0,
+   "dmg": {},
+   "dmgTotal": 0,
+   "lapSec": 30,
+   "firstSpawn": 2.27,
+   "firstQueue": 1.17,
+   "pendPeak": 1,
+   "cap": 6,
+   "pump": false,
+   "liveSec": 30,
+   "aliveAvg": 1.7,
+   "stolenL": 0,
+   "spawned": 9,
+   "wrecks": 6,
+   "shotsPerGunnerMin": 0,
+   "hitRate": 0,
+   "dmgPerMin": 0,
+   "meanGap": 3.27,
+   "meanGroup": 1,
+   "groupHist": {
+    "1": 9
+   },
+   "spdExpect": {
+    "rust": 118.3,
+    "spit": 105.6,
+    "thief": 126
+   },
+   "spdSeen": {
+    "rust": 118.3
+   },
+   "top": 255,
+   "groupExpect": 1,
+   "stolenG": 0,
+   "hoseMax": 0
+  },
+  {
+   "lap": 1,
+   "car": 2,
+   "mode": "kite",
+   "openersQueued": 0,
+   "groups": [
+    [
+     1.17,
+     1,
+     "r"
+    ],
+    [
+     5,
+     1,
+     "r"
+    ],
+    [
+     8.73,
+     1,
+     "r"
+    ],
+    [
+     12.13,
+     1,
+     "r"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 16
+   },
+   "peak": 4,
+   "elite": null,
+   "shots": 0,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 0,
+   "hits": 0,
+   "dmg": {
+    "other": 24
+   },
+   "dmgTotal": 24.299999999999997,
+   "lapSec": 55.8,
+   "firstSpawn": 2.27,
+   "firstQueue": 1.17,
+   "pendPeak": 1,
+   "cap": 6,
+   "pump": true,
+   "liveSec": 55.8,
+   "aliveAvg": 1.4,
+   "stolenL": 0,
+   "spawned": 16,
+   "wrecks": 14,
+   "shotsPerGunnerMin": 0,
+   "hitRate": 0,
+   "dmgPerMin": 26.1,
+   "meanGap": 3.44,
+   "meanGroup": 1,
+   "groupHist": {
+    "1": 16
+   },
+   "spdExpect": {
+    "rust": 99.8,
+    "spit": 89,
+    "thief": 106.2
+   },
+   "spdSeen": {
+    "rust": 99.8
+   },
+   "top": 215,
+   "groupExpect": 1,
+   "stolenG": 0,
+   "hoseMax": 0
+  },
+  {
+   "lap": 2,
+   "car": 0,
+   "mode": "kite",
+   "openersQueued": 1,
+   "groups": [
+    [
+     0,
+     1,
+     "r"
+    ],
+    [
+     1.17,
+     1,
+     "t"
+    ],
+    [
+     3.97,
+     1,
+     "r"
+    ],
+    [
+     6.83,
+     1,
+     "r"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 16,
+    "thief": 1
+   },
+   "peak": 5,
+   "elite": null,
+   "shots": 0,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 0,
+   "hits": 0,
+   "dmg": {
+    "ram:thief": 5,
+    "other": 46
+   },
+   "dmgTotal": 51.63932247253417,
+   "lapSec": 48.2,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 1,
+   "cap": 10,
+   "pump": true,
+   "liveSec": 48.2,
+   "aliveAvg": 2,
+   "stolenL": 3.5,
+   "spawned": 17,
+   "wrecks": 13,
+   "shotsPerGunnerMin": 0,
+   "hitRate": 0,
+   "dmgPerMin": 64.3,
+   "meanGap": 2.8,
+   "meanGroup": 1,
+   "groupHist": {
+    "1": 17
+   },
+   "spdExpect": {
+    "rust": 133.4,
+    "spit": 119.1,
+    "thief": 141.9
+   },
+   "spdSeen": {
+    "rust": 133.4,
+    "thief": 141.9
+   },
+   "top": 285,
+   "groupExpect": 1,
+   "stolenG": 3.5,
+   "hoseMax": 1
+  },
+  {
+   "lap": 2,
+   "car": 1,
+   "mode": "kite",
+   "openersQueued": 1,
+   "groups": [
+    [
+     0,
+     1,
+     "r"
+    ],
+    [
+     1.17,
+     1,
+     "r"
+    ],
+    [
+     3.97,
+     1,
+     "r"
+    ],
+    [
+     6.4,
+     1,
+     "r"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 16,
+    "thief": 1
+   },
+   "peak": 4,
+   "elite": null,
+   "shots": 0,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 0,
+   "hits": 0,
+   "dmg": {
+    "other": 5,
+    "crane": 45
+   },
+   "dmgTotal": 49.777511222431045,
+   "lapSec": 47.6,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 1,
+   "cap": 10,
+   "pump": true,
+   "liveSec": 47.6,
+   "aliveAvg": 1.8,
+   "stolenL": 0,
+   "spawned": 17,
+   "wrecks": 13,
+   "shotsPerGunnerMin": 0,
+   "hitRate": 0,
+   "dmgPerMin": 62.7,
+   "meanGap": 2.82,
+   "meanGroup": 1,
+   "groupHist": {
+    "1": 17
+   },
+   "spdExpect": {
+    "rust": 119.3,
+    "spit": 106.6,
+    "thief": 127
+   },
+   "spdSeen": {
+    "rust": 119.3,
+    "thief": 127
+   },
+   "top": 255,
+   "groupExpect": 1,
+   "stolenG": 0,
+   "hoseMax": 0
+  },
+  {
+   "lap": 2,
+   "car": 2,
+   "mode": "kite",
+   "openersQueued": 1,
+   "groups": [
+    [
+     0,
+     1,
+     "r"
+    ],
+    [
+     1.17,
+     1,
+     "r"
+    ],
+    [
+     4.43,
+     1,
+     "r"
+    ],
+    [
+     7.1,
+     1,
+     "r"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 18,
+    "thief": 3
+   },
+   "peak": 4,
+   "elite": null,
+   "shots": 0,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 0,
+   "hits": 0,
+   "dmg": {
+    "other": 11
+   },
+   "dmgTotal": 10.786209727103653,
+   "lapSec": 59.4,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 1,
+   "cap": 10,
+   "pump": true,
+   "liveSec": 59.4,
+   "aliveAvg": 1.4,
+   "stolenL": 1.7,
+   "spawned": 21,
+   "wrecks": 20,
+   "shotsPerGunnerMin": 0,
+   "hitRate": 0,
+   "dmgPerMin": 10.9,
+   "meanGap": 2.71,
+   "meanGroup": 1,
+   "groupHist": {
+    "1": 22
+   },
+   "spdExpect": {
+    "rust": 100.6,
+    "spit": 89.9,
+    "thief": 107.1
+   },
+   "spdSeen": {
+    "rust": 100.6,
+    "thief": 107.1
+   },
+   "top": 215,
+   "groupExpect": 1,
+   "stolenG": 1.9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 3,
+   "car": 0,
+   "mode": "kite",
+   "openersQueued": 1,
+   "groups": [
+    [
+     0,
+     1,
+     "r"
+    ],
+    [
+     1.17,
+     1,
+     "r"
+    ],
+    [
+     3.57,
+     1,
+     "r"
+    ],
+    [
+     5.7,
+     1,
+     "r"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 10,
+    "spit": 2,
+    "thief": 4
+   },
+   "peak": 3,
+   "elite": null,
+   "shots": 2,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 7.699999999999992,
+   "hits": 2,
+   "dmg": {
+    "bullet": 9,
+    "other": 27,
+    "ram:rust": 16
+   },
+   "dmgTotal": 51.47385606109894,
+   "lapSec": 42.1,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 1,
+   "cap": 14,
+   "pump": true,
+   "liveSec": 42.1,
+   "aliveAvg": 1.5,
+   "stolenL": 5.8,
+   "spawned": 16,
+   "wrecks": 15,
+   "shotsPerGunnerMin": 15.6,
+   "hitRate": 1,
+   "dmgPerMin": 73.4,
+   "meanGap": 2.52,
+   "meanGroup": 1,
+   "groupHist": {
+    "1": 16
+   },
+   "spdExpect": {
+    "rust": 134.5,
+    "spit": 120.3,
+    "thief": 143.1
+   },
+   "spdSeen": {
+    "rust": 134.5,
+    "spit": 120.3,
+    "thief": 143.1
+   },
+   "top": 285,
+   "groupExpect": 1,
+   "stolenG": 6,
+   "hoseMax": 1
+  },
+  {
+   "lap": 3,
+   "car": 1,
+   "mode": "kite",
+   "openersQueued": 1,
+   "groups": [
+    [
+     0,
+     1,
+     "r"
+    ],
+    [
+     1.17,
+     1,
+     "r"
+    ],
+    [
+     3.53,
+     1,
+     "r"
+    ],
+    [
+     6.33,
+     1,
+     "r"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 12,
+    "thief": 3,
+    "spit": 4
+   },
+   "peak": 8,
+   "elite": null,
+   "shots": 5,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 18.66666666666676,
+   "hits": 3,
+   "dmg": {
+    "other": 50,
+    "bullet": 13,
+    "ram:rust": 12
+   },
+   "dmgTotal": 75.52385913455561,
+   "lapSec": 45.2,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 1,
+   "cap": 14,
+   "pump": true,
+   "liveSec": 45.2,
+   "aliveAvg": 3.6,
+   "stolenL": 4.7,
+   "spawned": 19,
+   "wrecks": 11,
+   "shotsPerGunnerMin": 16.1,
+   "hitRate": 0.6,
+   "dmgPerMin": 100.3,
+   "meanGap": 2.39,
+   "meanGroup": 1,
+   "groupHist": {
+    "1": 19
+   },
+   "spdExpect": {
+    "rust": 120.4,
+    "spit": 107.6,
+    "thief": 128
+   },
+   "spdSeen": {
+    "rust": 120.4,
+    "thief": 128,
+    "spit": 107.6
+   },
+   "top": 255,
+   "groupExpect": 1,
+   "stolenG": 4.8,
+   "hoseMax": 1
+  },
+  {
+   "lap": 3,
+   "car": 2,
+   "mode": "kite",
+   "openersQueued": 1,
+   "groups": [
+    [
+     0,
+     1,
+     "r"
+    ],
+    [
+     1.17,
+     1,
+     "r"
+    ],
+    [
+     4.1,
+     1,
+     "s"
+    ],
+    [
+     6.43,
+     1,
+     "r"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 7,
+    "spit": 3,
+    "thief": 1
+   },
+   "peak": 4,
+   "elite": null,
+   "shots": 8,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 25.966666666667116,
+   "hits": 1,
+   "dmg": {
+    "ram:rust": 6,
+    "bullet": 4
+   },
+   "dmgTotal": 9.477000000000004,
+   "lapSec": 29.6,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 1,
+   "cap": 14,
+   "pump": false,
+   "liveSec": 29.6,
+   "aliveAvg": 2.8,
+   "stolenL": 0,
+   "spawned": 11,
+   "wrecks": 7,
+   "shotsPerGunnerMin": 18.5,
+   "hitRate": 0.125,
+   "dmgPerMin": 19.2,
+   "meanGap": 2.51,
+   "meanGroup": 1,
+   "groupHist": {
+    "1": 11
+   },
+   "spdExpect": {
+    "rust": 101.5,
+    "spit": 90.7,
+    "thief": 107.9
+   },
+   "spdSeen": {
+    "rust": 101.5,
+    "spit": 90.7,
+    "thief": 107.9
+   },
+   "top": 215,
+   "groupExpect": 1,
+   "stolenG": 0,
+   "hoseMax": 0
+  },
+  {
+   "lap": 4,
+   "car": 0,
+   "mode": "kite",
+   "openersQueued": 2,
+   "groups": [
+    [
+     0,
+     2,
+     "rr"
+    ],
+    [
+     1.17,
+     3,
+     "rrt"
+    ],
+    [
+     3,
+     2,
+     "sr"
+    ],
+    [
+     5.3,
+     2,
+     "rr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 20,
+    "thief": 2,
+    "spit": 4
+   },
+   "peak": 18,
+   "elite": null,
+   "shots": 19,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 47.666666666666764,
+   "hits": 1,
+   "dmg": {
+    "ram:rust": 185,
+    "other": 11,
+    "ram:thief": 19,
+    "bullet": 5
+   },
+   "dmgTotal": 219.71825729507293,
+   "lapSec": 23.2,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 3,
+   "cap": 18,
+   "pump": false,
+   "liveSec": 23.2,
+   "aliveAvg": 9.3,
+   "stolenL": 6.8,
+   "spawned": 26,
+   "wrecks": 10,
+   "shotsPerGunnerMin": 23.9,
+   "hitRate": 0.053,
+   "dmgPerMin": 568.2,
+   "meanGap": 2.08,
+   "meanGroup": 2.36,
+   "groupHist": {
+    "2": 7,
+    "3": 4
+   },
+   "spdExpect": {
+    "rust": 135.7,
+    "spit": 121.4,
+    "thief": 144.2
+   },
+   "spdSeen": {
+    "rust": 135.7,
+    "thief": 144.2,
+    "spit": 121.4
+   },
+   "top": 285,
+   "groupExpect": 2.35,
+   "stolenG": 6.77,
+   "hoseMax": 1
+  },
+  {
+   "lap": 4,
+   "car": 1,
+   "mode": "kite",
+   "openersQueued": 2,
+   "groups": [
+    [
+     0,
+     2,
+     "rr"
+    ],
+    [
+     1.17,
+     3,
+     "rss"
+    ],
+    [
+     3.77,
+     2,
+     "rs"
+    ],
+    [
+     5.67,
+     2,
+     "rr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 10,
+    "spit": 13,
+    "thief": 2
+   },
+   "peak": 18,
+   "elite": null,
+   "shots": 69,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 186.00000000000094,
+   "hits": 13,
+   "dmg": {
+    "other": 10,
+    "bullet": 60
+   },
+   "dmgTotal": 70.0042875730315,
+   "lapSec": 30,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 3,
+   "cap": 18,
+   "pump": false,
+   "liveSec": 30,
+   "aliveAvg": 11,
+   "stolenL": 0,
+   "spawned": 25,
+   "wrecks": 11,
+   "shotsPerGunnerMin": 22.3,
+   "hitRate": 0.188,
+   "dmgPerMin": 140,
+   "meanGap": 2.29,
+   "meanGroup": 1.92,
+   "groupHist": {
+    "1": 4,
+    "2": 6,
+    "3": 3
+   },
+   "spdExpect": {
+    "rust": 121.4,
+    "spit": 108.6,
+    "thief": 129
+   },
+   "spdSeen": {
+    "rust": 121.4,
+    "spit": 108.6,
+    "thief": 129
+   },
+   "top": 255,
+   "groupExpect": 2.35,
+   "stolenG": 0,
+   "hoseMax": 0
+  },
+  {
+   "lap": 4,
+   "car": 2,
+   "mode": "kite",
+   "openersQueued": 2,
+   "groups": [
+    [
+     0,
+     2,
+     "rr"
+    ],
+    [
+     1.17,
+     3,
+     "ssr"
+    ],
+    [
+     3.33,
+     2,
+     "ss"
+    ],
+    [
+     5.6,
+     2,
+     "tr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 23,
+    "spit": 19,
+    "thief": 9
+   },
+   "peak": 16,
+   "elite": null,
+   "shots": 86,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 184.5999999999984,
+   "hits": 31,
+   "dmg": {
+    "bullet": 127,
+    "other": 11,
+    "ram:thief": 7
+   },
+   "dmgTotal": 145.70740047183193,
+   "lapSec": 55,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 3,
+   "cap": 18,
+   "pump": true,
+   "liveSec": 55,
+   "aliveAvg": 7.9,
+   "stolenL": 8.9,
+   "spawned": 51,
+   "wrecks": 42,
+   "shotsPerGunnerMin": 28,
+   "hitRate": 0.36,
+   "dmgPerMin": 159,
+   "meanGap": 2.28,
+   "meanGroup": 2.13,
+   "groupHist": {
+    "2": 21,
+    "3": 3
+   },
+   "spdExpect": {
+    "rust": 102.3,
+    "spit": 91.6,
+    "thief": 108.8
+   },
+   "spdSeen": {
+    "rust": 102.3,
+    "spit": 91.6,
+    "thief": 108.8
+   },
+   "top": 215,
+   "groupExpect": 2.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 5,
+   "car": 0,
+   "mode": "kite",
+   "openersQueued": 3,
+   "groups": [
+    [
+     0,
+     3,
+     "rrh"
+    ],
+    [
+     1.17,
+     2,
+     "st"
+    ],
+    [
+     3.17,
+     3,
+     "rss"
+    ],
+    [
+     4.97,
+     3,
+     "rsr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 12,
+    "harvester": 1,
+    "spit": 7,
+    "thief": 3
+   },
+   "peak": 22,
+   "elite": "harvester",
+   "shots": 55,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 128.3333333333338,
+   "hits": 3,
+   "dmg": {
+    "bullet": 15,
+    "ram:rust": 8,
+    "other": 28
+   },
+   "dmgTotal": 50.78114476438595,
+   "lapSec": 25.8,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 3,
+   "cap": 22,
+   "pump": false,
+   "liveSec": 25.8,
+   "aliveAvg": 13.6,
+   "stolenL": 3.9,
+   "spawned": 23,
+   "wrecks": 6,
+   "shotsPerGunnerMin": 25.7,
+   "hitRate": 0.055,
+   "dmgPerMin": 118.1,
+   "meanGap": 2.11,
+   "meanGroup": 2.3,
+   "groupHist": {
+    "1": 1,
+    "2": 5,
+    "3": 4
+   },
+   "spdExpect": {
+    "rust": 136.8,
+    "spit": 122.5,
+    "thief": 145.3
+   },
+   "spdSeen": {
+    "rust": 136.8,
+    "spit": 122.5,
+    "thief": 145.3
+   },
+   "top": 285,
+   "groupExpect": 2.35,
+   "stolenG": 3.9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 5,
+   "car": 1,
+   "mode": "kite",
+   "openersQueued": 3,
+   "groups": [
+    [
+     0,
+     3,
+     "rrh"
+    ],
+    [
+     1.17,
+     2,
+     "ts"
+    ],
+    [
+     3.23,
+     2,
+     "sr"
+    ],
+    [
+     5.5,
+     2,
+     "sr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 11,
+    "harvester": 1,
+    "thief": 3,
+    "spit": 9
+   },
+   "peak": 22,
+   "elite": "harvester",
+   "shots": 34,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 94.10000000000015,
+   "hits": 4,
+   "dmg": {
+    "bullet": 20,
+    "other": 56
+   },
+   "dmgTotal": 75.80000000000001,
+   "lapSec": 23.9,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 3,
+   "cap": 22,
+   "pump": false,
+   "liveSec": 23.9,
+   "aliveAvg": 11.3,
+   "stolenL": 5.8,
+   "spawned": 24,
+   "wrecks": 3,
+   "shotsPerGunnerMin": 21.7,
+   "hitRate": 0.118,
+   "dmgPerMin": 190.3,
+   "meanGap": 1.94,
+   "meanGroup": 2.18,
+   "groupHist": {
+    "1": 1,
+    "2": 7,
+    "3": 3
+   },
+   "spdExpect": {
+    "rust": 122.4,
+    "spit": 109.6,
+    "thief": 130.1
+   },
+   "spdSeen": {
+    "rust": 122.4,
+    "thief": 130.1,
+    "spit": 109.6
+   },
+   "top": 255,
+   "groupExpect": 2.35,
+   "stolenG": 5.8,
+   "hoseMax": 1
+  },
+  {
+   "lap": 5,
+   "car": 2,
+   "mode": "kite",
+   "openersQueued": 3,
+   "groups": [
+    [
+     0,
+     3,
+     "rrh"
+    ],
+    [
+     1.17,
+     2,
+     "ts"
+    ],
+    [
+     2.73,
+     2,
+     "rs"
+    ],
+    [
+     4.77,
+     3,
+     "rsr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 10,
+    "harvester": 1,
+    "thief": 5,
+    "spit": 15
+   },
+   "peak": 22,
+   "elite": "harvester",
+   "shots": 60,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 180.26666666666694,
+   "hits": 13,
+   "dmg": {
+    "ram:spit": 9,
+    "bullet": 60,
+    "other": 33,
+    "ram:rust": 12
+   },
+   "dmgTotal": 113.40854304862499,
+   "lapSec": 29,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 3,
+   "cap": 22,
+   "pump": false,
+   "liveSec": 29,
+   "aliveAvg": 12.6,
+   "stolenL": 0.4,
+   "spawned": 31,
+   "wrecks": 19,
+   "shotsPerGunnerMin": 20,
+   "hitRate": 0.217,
+   "dmgPerMin": 234.6,
+   "meanGap": 1.98,
+   "meanGroup": 2.21,
+   "groupHist": {
+    "1": 2,
+    "2": 7,
+    "3": 5
+   },
+   "spdExpect": {
+    "rust": 103.2,
+    "spit": 92.5,
+    "thief": 109.7
+   },
+   "spdSeen": {
+    "rust": 103.2,
+    "thief": 109.7,
+    "spit": 92.5
+   },
+   "top": 215,
+   "groupExpect": 2.35,
+   "stolenG": 0.5,
+   "hoseMax": 1
+  },
+  {
+   "lap": 6,
+   "car": 0,
+   "mode": "kite",
+   "openersQueued": 3,
+   "groups": [
+    [
+     0,
+     3,
+     "rrr"
+    ],
+    [
+     1.17,
+     2,
+     "sr"
+    ],
+    [
+     2.9,
+     3,
+     "srr"
+    ],
+    [
+     4.2,
+     2,
+     "rt"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 14,
+    "spit": 9,
+    "thief": 3
+   },
+   "peak": 26,
+   "elite": null,
+   "shots": 52,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 139.56666666666644,
+   "hits": 6,
+   "dmg": {
+    "bullet": 32,
+    "ram:rust": 8
+   },
+   "dmgTotal": 39.501573205541845,
+   "lapSec": 24.9,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 3,
+   "cap": 26,
+   "pump": false,
+   "liveSec": 24.9,
+   "aliveAvg": 15.7,
+   "stolenL": 4.8,
+   "spawned": 26,
+   "wrecks": 4,
+   "shotsPerGunnerMin": 22.4,
+   "hitRate": 0.115,
+   "dmgPerMin": 95.2,
+   "meanGap": 1.49,
+   "meanGroup": 2.6,
+   "groupHist": {
+    "2": 4,
+    "3": 6
+   },
+   "spdExpect": {
+    "rust": 137.9,
+    "spit": 123.7,
+    "thief": 146.5
+   },
+   "spdSeen": {
+    "rust": 137.9,
+    "spit": 123.7,
+    "thief": 146.5
+   },
+   "top": 285,
+   "groupExpect": 2.35,
+   "stolenG": 4.8,
+   "hoseMax": 1
+  },
+  {
+   "lap": 6,
+   "car": 1,
+   "mode": "kite",
+   "openersQueued": 3,
+   "groups": [
+    [
+     0,
+     3,
+     "rrr"
+    ],
+    [
+     1.17,
+     3,
+     "sts"
+    ],
+    [
+     2.63,
+     2,
+     "ss"
+    ],
+    [
+     4.13,
+     2,
+     "tr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 15,
+    "spit": 10,
+    "thief": 6
+   },
+   "peak": 26,
+   "elite": null,
+   "shots": 90,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 214.00000000000216,
+   "hits": 6,
+   "dmg": {
+    "bullet": 32,
+    "other": 6,
+    "ram:rust": 8
+   },
+   "dmgTotal": 45.5327617961817,
+   "lapSec": 29.8,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 3,
+   "cap": 26,
+   "pump": false,
+   "liveSec": 29.8,
+   "aliveAvg": 16.5,
+   "stolenL": 0,
+   "spawned": 31,
+   "wrecks": 5,
+   "shotsPerGunnerMin": 25.2,
+   "hitRate": 0.067,
+   "dmgPerMin": 91.7,
+   "meanGap": 2.06,
+   "meanGroup": 2.21,
+   "groupHist": {
+    "1": 1,
+    "2": 9,
+    "3": 4
+   },
+   "spdExpect": {
+    "rust": 123.4,
+    "spit": 110.7,
+    "thief": 131.1
+   },
+   "spdSeen": {
+    "rust": 123.4,
+    "spit": 110.7,
+    "thief": 131.1
+   },
+   "top": 255,
+   "groupExpect": 2.35,
+   "stolenG": 0,
+   "hoseMax": 0
+  },
+  {
+   "lap": 6,
+   "car": 2,
+   "mode": "kite",
+   "openersQueued": 3,
+   "groups": [
+    [
+     0,
+     3,
+     "rrr"
+    ],
+    [
+     1.17,
+     2,
+     "rt"
+    ],
+    [
+     2.9,
+     3,
+     "ssr"
+    ],
+    [
+     4.6,
+     3,
+     "rts"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 41,
+    "thief": 9,
+    "spit": 27
+   },
+   "peak": 26,
+   "elite": null,
+   "shots": 152,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 365.6666666666648,
+   "hits": 24,
+   "dmg": {
+    "bullet": 114,
+    "other": 49,
+    "ram:rust": 136,
+    "ram:spit": 5,
+    "ram:thief": 7
+   },
+   "dmgTotal": 311.8895405923995,
+   "lapSec": 54.6,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 3,
+   "cap": 26,
+   "pump": true,
+   "liveSec": 54.6,
+   "aliveAvg": 14.6,
+   "stolenL": 8.9,
+   "spawned": 77,
+   "wrecks": 53,
+   "shotsPerGunnerMin": 24.9,
+   "hitRate": 0.158,
+   "dmgPerMin": 342.7,
+   "meanGap": 1.62,
+   "meanGroup": 2.33,
+   "groupHist": {
+    "1": 2,
+    "2": 18,
+    "3": 13
+   },
+   "spdExpect": {
+    "rust": 104.1,
+    "spit": 93.3,
+    "thief": 110.5
+   },
+   "spdSeen": {
+    "rust": 104.1,
+    "thief": 110.5,
+    "spit": 93.3
+   },
+   "top": 215,
+   "groupExpect": 2.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 7,
+   "car": 0,
+   "mode": "kite",
+   "openersQueued": 3,
+   "groups": [
+    [
+     0,
+     3,
+     "rrr"
+    ],
+    [
+     1.17,
+     4,
+     "rsrr"
+    ],
+    [
+     2.23,
+     3,
+     "srs"
+    ],
+    [
+     3.7,
+     4,
+     "rrts"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 20,
+    "spit": 11,
+    "thief": 4
+   },
+   "peak": 30,
+   "elite": null,
+   "shots": 48,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 133.4666666666663,
+   "hits": 6,
+   "dmg": {
+    "ram:rust": 117,
+    "bullet": 58,
+    "ram:spit": 20
+   },
+   "dmgTotal": 194.26294850153266,
+   "lapSec": 21,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 8,
+   "cap": 30,
+   "pump": false,
+   "liveSec": 21,
+   "aliveAvg": 18.7,
+   "stolenL": 9,
+   "spawned": 35,
+   "wrecks": 5,
+   "shotsPerGunnerMin": 21.6,
+   "hitRate": 0.125,
+   "dmgPerMin": 555,
+   "meanGap": 1.35,
+   "meanGroup": 3.18,
+   "groupHist": {
+    "1": 1,
+    "2": 1,
+    "3": 4,
+    "4": 5
+   },
+   "spdExpect": {
+    "rust": 139.1,
+    "spit": 124.8,
+    "thief": 147.6
+   },
+   "spdSeen": {
+    "rust": 139.1,
+    "spit": 124.8,
+    "thief": 147.6
+   },
+   "top": 285,
+   "groupExpect": 3.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 7,
+   "car": 1,
+   "mode": "kite",
+   "openersQueued": 3,
+   "groups": [
+    [
+     0,
+     3,
+     "rrr"
+    ],
+    [
+     1.17,
+     4,
+     "strr"
+    ],
+    [
+     2.53,
+     4,
+     "stsr"
+    ],
+    [
+     3.8,
+     4,
+     "stss"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 15,
+    "spit": 14,
+    "thief": 5
+   },
+   "peak": 30,
+   "elite": null,
+   "shots": 88,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 247.33333333333397,
+   "hits": 5,
+   "dmg": {
+    "ram:rust": 45,
+    "ram:thief": 10,
+    "bullet": 28,
+    "other": 5
+   },
+   "dmgTotal": 88.48900726976213,
+   "lapSec": 24.4,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 4,
+   "cap": 30,
+   "pump": false,
+   "liveSec": 24.4,
+   "aliveAvg": 19.9,
+   "stolenL": 5.6,
+   "spawned": 34,
+   "wrecks": 5,
+   "shotsPerGunnerMin": 21.3,
+   "hitRate": 0.057,
+   "dmgPerMin": 217.6,
+   "meanGap": 1.26,
+   "meanGroup": 3.09,
+   "groupHist": {
+    "1": 2,
+    "3": 4,
+    "4": 5
+   },
+   "spdExpect": {
+    "rust": 124.4,
+    "spit": 111.7,
+    "thief": 132.1
+   },
+   "spdSeen": {
+    "rust": 124.4,
+    "spit": 111.7,
+    "thief": 132.1
+   },
+   "top": 255,
+   "groupExpect": 3.35,
+   "stolenG": 5.63,
+   "hoseMax": 1
+  },
+  {
+   "lap": 7,
+   "car": 2,
+   "mode": "kite",
+   "openersQueued": 3,
+   "groups": [
+    [
+     0,
+     3,
+     "rrr"
+    ],
+    [
+     1.17,
+     3,
+     "rsr"
+    ],
+    [
+     2.43,
+     4,
+     "rrsr"
+    ],
+    [
+     3.7,
+     4,
+     "rssr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 55,
+    "spit": 35,
+    "thief": 6
+   },
+   "peak": 30,
+   "elite": null,
+   "shots": 282,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 648.2666666666644,
+   "hits": 30,
+   "dmg": {
+    "other": 30,
+    "ram:rust": 146,
+    "bullet": 169,
+    "ram:spit": 16,
+    "ram:thief": 9
+   },
+   "dmgTotal": 371.22036207920496,
+   "lapSec": 59.9,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 5,
+   "cap": 30,
+   "pump": true,
+   "liveSec": 59.9,
+   "aliveAvg": 23,
+   "stolenL": 9,
+   "spawned": 96,
+   "wrecks": 81,
+   "shotsPerGunnerMin": 26.1,
+   "hitRate": 0.106,
+   "dmgPerMin": 371.8,
+   "meanGap": 1.62,
+   "meanGroup": 2.67,
+   "groupHist": {
+    "1": 9,
+    "2": 4,
+    "3": 13,
+    "4": 10
+   },
+   "spdExpect": {
+    "rust": 104.9,
+    "spit": 94.2,
+    "thief": 111.4
+   },
+   "spdSeen": {
+    "rust": 104.9,
+    "spit": 94.2,
+    "thief": 111.4
+   },
+   "top": 215,
+   "groupExpect": 3.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 8,
+   "car": 0,
+   "mode": "kite",
+   "openersQueued": 4,
+   "groups": [
+    [
+     0,
+     4,
+     "rrrr"
+    ],
+    [
+     1.17,
+     4,
+     "srrs"
+    ],
+    [
+     2.2,
+     3,
+     "trr"
+    ],
+    [
+     3.1,
+     4,
+     "srsr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 24,
+    "spit": 9,
+    "thief": 2
+   },
+   "peak": 34,
+   "elite": null,
+   "shots": 74,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 207.63333333333483,
+   "hits": 5,
+   "dmg": {
+    "ram:rust": 79,
+    "bullet": 30
+   },
+   "dmgTotal": 108.76408182339077,
+   "lapSec": 29,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 7,
+   "cap": 34,
+   "pump": false,
+   "liveSec": 29,
+   "aliveAvg": 24.9,
+   "stolenL": 0.6,
+   "spawned": 35,
+   "wrecks": 7,
+   "shotsPerGunnerMin": 21.4,
+   "hitRate": 0.068,
+   "dmgPerMin": 225,
+   "meanGap": 2.07,
+   "meanGroup": 2.92,
+   "groupHist": {
+    "1": 2,
+    "3": 7,
+    "4": 3
+   },
+   "spdExpect": {
+    "rust": 140.2,
+    "spit": 126,
+    "thief": 148.8
+   },
+   "spdSeen": {
+    "rust": 140.2,
+    "spit": 126,
+    "thief": 148.8
+   },
+   "top": 285,
+   "groupExpect": 3.35,
+   "stolenG": 0.57,
+   "hoseMax": 1
+  },
+  {
+   "lap": 8,
+   "car": 1,
+   "mode": "kite",
+   "openersQueued": 4,
+   "groups": [
+    [
+     0,
+     4,
+     "rrrr"
+    ],
+    [
+     1.17,
+     4,
+     "rtrs"
+    ],
+    [
+     2.2,
+     3,
+     "rss"
+    ],
+    [
+     3,
+     3,
+     "rtt"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 35,
+    "thief": 12,
+    "spit": 30
+   },
+   "peak": 34,
+   "elite": null,
+   "shots": 295,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 676.3999999999943,
+   "hits": 26,
+   "dmg": {
+    "ram:rust": 367,
+    "bullet": 193,
+    "ram:thief": 135,
+    "ram:spit": 29
+   },
+   "dmgTotal": 723.9751886992078,
+   "lapSec": 57.9,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 7,
+   "cap": 34,
+   "pump": true,
+   "liveSec": 57.9,
+   "aliveAvg": 28.1,
+   "stolenL": 9,
+   "spawned": 77,
+   "wrecks": 44,
+   "shotsPerGunnerMin": 26.2,
+   "hitRate": 0.088,
+   "dmgPerMin": 750.2,
+   "meanGap": 1.51,
+   "meanGroup": 2.08,
+   "groupHist": {
+    "1": 17,
+    "2": 4,
+    "3": 12,
+    "4": 4
+   },
+   "spdExpect": {
+    "rust": 125.5,
+    "spit": 112.7,
+    "thief": 133.1
+   },
+   "spdSeen": {
+    "rust": 125.5,
+    "thief": 133.1,
+    "spit": 112.7
+   },
+   "top": 255,
+   "groupExpect": 3.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 8,
+   "car": 2,
+   "mode": "kite",
+   "openersQueued": 4,
+   "groups": [
+    [
+     0,
+     4,
+     "rrrr"
+    ],
+    [
+     1.17,
+     4,
+     "rrtr"
+    ],
+    [
+     1.97,
+     3,
+     "srs"
+    ],
+    [
+     2.87,
+     3,
+     "rst"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 32,
+    "thief": 7,
+    "spit": 23
+   },
+   "peak": 33,
+   "elite": null,
+   "shots": 87,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 214.10000000000184,
+   "hits": 16,
+   "dmg": {
+    "bullet": 82,
+    "ram:spit": 10,
+    "ram:rust": 13,
+    "other": 7
+   },
+   "dmgTotal": 112.2766279506281,
+   "lapSec": 23.2,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 8,
+   "cap": 34,
+   "pump": false,
+   "liveSec": 23.2,
+   "aliveAvg": 21.6,
+   "stolenL": 9,
+   "spawned": 62,
+   "wrecks": 30,
+   "shotsPerGunnerMin": 24.4,
+   "hitRate": 0.184,
+   "dmgPerMin": 290.4,
+   "meanGap": 0.95,
+   "meanGroup": 2.7,
+   "groupHist": {
+    "1": 4,
+    "2": 5,
+    "3": 8,
+    "4": 6
+   },
+   "spdExpect": {
+    "rust": 105.8,
+    "spit": 95,
+    "thief": 112.2
+   },
+   "spdSeen": {
+    "rust": 105.8,
+    "thief": 112.2,
+    "spit": 95
+   },
+   "top": 215,
+   "groupExpect": 3.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 9,
+   "car": 0,
+   "mode": "kite",
+   "openersQueued": 4,
+   "groups": [
+    [
+     0,
+     4,
+     "rrrr"
+    ],
+    [
+     1.17,
+     4,
+     "rtrr"
+    ],
+    [
+     1.67,
+     4,
+     "strt"
+    ],
+    [
+     2.2,
+     3,
+     "sss"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 65,
+    "thief": 20,
+    "spit": 41
+   },
+   "peak": 38,
+   "elite": null,
+   "shots": 358,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 762.7666666666748,
+   "hits": 19,
+   "dmg": {
+    "ram:rust": 463,
+    "ram:thief": 117,
+    "bullet": 168,
+    "ram:spit": 64
+   },
+   "dmgTotal": 812.1478589799915,
+   "lapSec": 56.5,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 11,
+   "cap": 38,
+   "pump": true,
+   "liveSec": 56.5,
+   "aliveAvg": 31.2,
+   "stolenL": 9,
+   "spawned": 126,
+   "wrecks": 94,
+   "shotsPerGunnerMin": 28.2,
+   "hitRate": 0.053,
+   "dmgPerMin": 862.5,
+   "meanGap": 0.98,
+   "meanGroup": 2.25,
+   "groupHist": {
+    "1": 19,
+    "2": 14,
+    "3": 13,
+    "4": 10
+   },
+   "spdExpect": {
+    "rust": 141.4,
+    "spit": 127.1,
+    "thief": 149.9
+   },
+   "spdSeen": {
+    "rust": 141.4,
+    "thief": 149.9,
+    "spit": 127.1
+   },
+   "top": 285,
+   "groupExpect": 3.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 9,
+   "car": 1,
+   "mode": "kite",
+   "openersQueued": 4,
+   "groups": [
+    [
+     0,
+     4,
+     "rrrr"
+    ],
+    [
+     1.17,
+     3,
+     "sss"
+    ],
+    [
+     1.8,
+     3,
+     "ssr"
+    ],
+    [
+     2.3,
+     3,
+     "trr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 27,
+    "spit": 14,
+    "thief": 10
+   },
+   "peak": 38,
+   "elite": null,
+   "shots": 86,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 204.7666666666675,
+   "hits": 10,
+   "dmg": {
+    "ram:rust": 123,
+    "ram:thief": 46,
+    "bullet": 55,
+    "ram:spit": 16
+   },
+   "dmgTotal": 239.4929534669103,
+   "lapSec": 22.4,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 10,
+   "cap": 38,
+   "pump": true,
+   "liveSec": 22.4,
+   "aliveAvg": 25.7,
+   "stolenL": 8.9,
+   "spawned": 51,
+   "wrecks": 13,
+   "shotsPerGunnerMin": 25.2,
+   "hitRate": 0.116,
+   "dmgPerMin": 641.5,
+   "meanGap": 1.09,
+   "meanGroup": 2.68,
+   "groupHist": {
+    "1": 2,
+    "2": 5,
+    "3": 9,
+    "4": 3
+   },
+   "spdExpect": {
+    "rust": 126.5,
+    "spit": 113.7,
+    "thief": 134.1
+   },
+   "spdSeen": {
+    "rust": 126.5,
+    "spit": 113.7,
+    "thief": 134.1
+   },
+   "top": 255,
+   "groupExpect": 3.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 9,
+   "car": 2,
+   "mode": "kite",
+   "openersQueued": 4,
+   "groups": [
+    [
+     0,
+     4,
+     "rrrr"
+    ],
+    [
+     1.17,
+     4,
+     "strr"
+    ],
+    [
+     1.8,
+     3,
+     "rst"
+    ],
+    [
+     2.4,
+     4,
+     "rsrr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 60,
+    "spit": 40,
+    "thief": 16
+   },
+   "peak": 38,
+   "elite": null,
+   "shots": 294,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 738.4333333333446,
+   "hits": 30,
+   "dmg": {
+    "bullet": 229,
+    "ram:rust": 118,
+    "ram:thief": 23,
+    "ram:spit": 44
+   },
+   "dmgTotal": 413.9446630035486,
+   "lapSec": 51.2,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 10,
+   "cap": 38,
+   "pump": true,
+   "liveSec": 51.2,
+   "aliveAvg": 30.7,
+   "stolenL": 8.9,
+   "spawned": 116,
+   "wrecks": 79,
+   "shotsPerGunnerMin": 23.9,
+   "hitRate": 0.102,
+   "dmgPerMin": 485.1,
+   "meanGap": 0.95,
+   "meanGroup": 2.32,
+   "groupHist": {
+    "1": 20,
+    "2": 4,
+    "3": 16,
+    "4": 10
+   },
+   "spdExpect": {
+    "rust": 106.6,
+    "spit": 95.9,
+    "thief": 113.1
+   },
+   "spdSeen": {
+    "rust": 106.6,
+    "spit": 95.9,
+    "thief": 113.1
+   },
+   "top": 215,
+   "groupExpect": 3.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 10,
+   "car": 0,
+   "mode": "kite",
+   "openersQueued": 6,
+   "groups": [
+    [
+     0,
+     6,
+     "rrrrrm"
+    ],
+    [
+     1.17,
+     4,
+     "rtrr"
+    ],
+    [
+     1.63,
+     4,
+     "rrrr"
+    ],
+    [
+     2,
+     5,
+     "trrrt"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 23,
+    "monster": 1,
+    "thief": 7,
+    "spit": 11
+   },
+   "peak": 42,
+   "elite": "monster",
+   "shots": 94,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 237.86666666666784,
+   "hits": 9,
+   "dmg": {
+    "ram:rust": 18,
+    "ram:thief": 14,
+    "bullet": 59,
+    "other": 36
+   },
+   "dmgTotal": 127.11146797235511,
+   "lapSec": 25.8,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 14,
+   "cap": 42,
+   "pump": false,
+   "liveSec": 25.8,
+   "aliveAvg": 32.7,
+   "stolenL": 4.2,
+   "spawned": 42,
+   "wrecks": 1,
+   "shotsPerGunnerMin": 23.7,
+   "hitRate": 0.096,
+   "dmgPerMin": 295.6,
+   "meanGap": 0.5,
+   "meanGroup": 4.67,
+   "groupHist": {
+    "4": 4,
+    "5": 4,
+    "6": 1
+   },
+   "spdExpect": {
+    "rust": 142.5,
+    "spit": 128.3,
+    "thief": 151.1
+   },
+   "spdSeen": {
+    "rust": 142.5,
+    "thief": 151.1,
+    "spit": 128.3
+   },
+   "top": 285,
+   "groupExpect": 4.35,
+   "stolenG": 4.2,
+   "hoseMax": 1
+  },
+  {
+   "lap": 10,
+   "car": 1,
+   "mode": "kite",
+   "openersQueued": 6,
+   "groups": [
+    [
+     0,
+     6,
+     "rrrrrm"
+    ],
+    [
+     1.17,
+     4,
+     "rrrs"
+    ],
+    [
+     1.53,
+     4,
+     "stss"
+    ],
+    [
+     2.03,
+     5,
+     "srssr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 30,
+    "monster": 1,
+    "spit": 15,
+    "thief": 4
+   },
+   "peak": 42,
+   "elite": "monster",
+   "shots": 90,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 234.26666666666677,
+   "hits": 6,
+   "dmg": {
+    "bullet": 40,
+    "ram:rust": 25,
+    "other": 36,
+    "ram:monster": 101
+   },
+   "dmgTotal": 201.22092024713393,
+   "lapSec": 22,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 14,
+   "cap": 42,
+   "pump": false,
+   "liveSec": 22,
+   "aliveAvg": 29.9,
+   "stolenL": 8,
+   "spawned": 50,
+   "wrecks": 20,
+   "shotsPerGunnerMin": 23.1,
+   "hitRate": 0.067,
+   "dmgPerMin": 548.8,
+   "meanGap": 1.52,
+   "meanGroup": 3.67,
+   "groupHist": {
+    "1": 2,
+    "2": 2,
+    "4": 7,
+    "5": 3,
+    "6": 1
+   },
+   "spdExpect": {
+    "rust": 127.5,
+    "spit": 114.7,
+    "thief": 135.2
+   },
+   "spdSeen": {
+    "rust": 127.5,
+    "spit": 114.7,
+    "thief": 135.2
+   },
+   "top": 255,
+   "groupExpect": 4.35,
+   "stolenG": 8,
+   "hoseMax": 1
+  },
+  {
+   "lap": 10,
+   "car": 2,
+   "mode": "kite",
+   "openersQueued": 6,
+   "groups": [
+    [
+     0,
+     6,
+     "rrrrrm"
+    ],
+    [
+     1.17,
+     5,
+     "rsrrr"
+    ],
+    [
+     1.63,
+     5,
+     "rrrrs"
+    ],
+    [
+     2.13,
+     4,
+     "ssrs"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 32,
+    "monster": 1,
+    "spit": 14,
+    "thief": 6
+   },
+   "peak": 42,
+   "elite": "monster",
+   "shots": 123,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 290.5000000000013,
+   "hits": 13,
+   "dmg": {
+    "ram:rust": 57,
+    "bullet": 77,
+    "ram:monster": 52
+   },
+   "dmgTotal": 185.8009830209484,
+   "lapSec": 29.6,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 14,
+   "cap": 42,
+   "pump": false,
+   "liveSec": 29.6,
+   "aliveAvg": 32.2,
+   "stolenL": 0.6,
+   "spawned": 53,
+   "wrecks": 29,
+   "shotsPerGunnerMin": 25.4,
+   "hitRate": 0.106,
+   "dmgPerMin": 376.6,
+   "meanGap": 1.98,
+   "meanGroup": 3.53,
+   "groupHist": {
+    "1": 3,
+    "2": 2,
+    "4": 5,
+    "5": 4,
+    "6": 1
+   },
+   "spdExpect": {
+    "rust": 107.5,
+    "spit": 96.7,
+    "thief": 114
+   },
+   "spdSeen": {
+    "rust": 107.5,
+    "spit": 96.7,
+    "thief": 114
+   },
+   "top": 215,
+   "groupExpect": 4.35,
+   "stolenG": 0.7,
+   "hoseMax": 1
+  },
+  {
+   "lap": 11,
+   "car": 0,
+   "mode": "kite",
+   "openersQueued": 5,
+   "groups": [
+    [
+     0,
+     5,
+     "rrrrr"
+    ],
+    [
+     1.17,
+     4,
+     "trss"
+    ],
+    [
+     1.6,
+     4,
+     "srsr"
+    ],
+    [
+     2.07,
+     4,
+     "stss"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 21,
+    "thief": 4,
+    "spit": 21
+   },
+   "peak": 46,
+   "elite": null,
+   "shots": 167,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 388.36666666666275,
+   "hits": 9,
+   "dmg": {
+    "ram:rust": 129,
+    "bullet": 72
+   },
+   "dmgTotal": 201.28935534865906,
+   "lapSec": 22.6,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 14,
+   "cap": 46,
+   "pump": false,
+   "liveSec": 22.6,
+   "aliveAvg": 33.5,
+   "stolenL": 7.4,
+   "spawned": 46,
+   "wrecks": 1,
+   "shotsPerGunnerMin": 25.8,
+   "hitRate": 0.054,
+   "dmgPerMin": 534.4,
+   "meanGap": 0.53,
+   "meanGroup": 4.18,
+   "groupHist": {
+    "3": 1,
+    "4": 7,
+    "5": 3
+   },
+   "spdExpect": {
+    "rust": 143.6,
+    "spit": 129.4,
+    "thief": 152.2
+   },
+   "spdSeen": {
+    "rust": 143.6,
+    "thief": 152.2,
+    "spit": 129.4
+   },
+   "top": 285,
+   "groupExpect": 4.35,
+   "stolenG": 7.4,
+   "hoseMax": 1
+  },
+  {
+   "lap": 11,
+   "car": 1,
+   "mode": "kite",
+   "openersQueued": 5,
+   "groups": [
+    [
+     0,
+     5,
+     "rrrrr"
+    ],
+    [
+     1.17,
+     4,
+     "strs"
+    ],
+    [
+     1.63,
+     4,
+     "rsss"
+    ],
+    [
+     2.13,
+     5,
+     "srsst"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 19,
+    "spit": 24,
+    "thief": 6
+   },
+   "peak": 46,
+   "elite": null,
+   "shots": 163,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 468.2666666666712,
+   "hits": 10,
+   "dmg": {
+    "ram:rust": 36,
+    "bullet": 72,
+    "other": 6,
+    "ram:thief": 6
+   },
+   "dmgTotal": 120.06528298394946,
+   "lapSec": 23.6,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 14,
+   "cap": 46,
+   "pump": false,
+   "liveSec": 23.6,
+   "aliveAvg": 34.1,
+   "stolenL": 6,
+   "spawned": 49,
+   "wrecks": 3,
+   "shotsPerGunnerMin": 20.9,
+   "hitRate": 0.061,
+   "dmgPerMin": 305.3,
+   "meanGap": 0.85,
+   "meanGroup": 3.5,
+   "groupHist": {
+    "1": 3,
+    "2": 1,
+    "4": 6,
+    "5": 4
+   },
+   "spdExpect": {
+    "rust": 128.5,
+    "spit": 115.8,
+    "thief": 136.2
+   },
+   "spdSeen": {
+    "rust": 128.5,
+    "spit": 115.8,
+    "thief": 136.2
+   },
+   "top": 255,
+   "groupExpect": 4.35,
+   "stolenG": 6,
+   "hoseMax": 1
+  },
+  {
+   "lap": 11,
+   "car": 2,
+   "mode": "kite",
+   "openersQueued": 5,
+   "groups": [
+    [
+     0,
+     5,
+     "rrrrr"
+    ],
+    [
+     1.17,
+     5,
+     "rrttt"
+    ],
+    [
+     1.57,
+     4,
+     "ssst"
+    ],
+    [
+     1.93,
+     4,
+     "ssrt"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 30,
+    "thief": 10,
+    "spit": 19
+   },
+   "peak": 46,
+   "elite": null,
+   "shots": 92,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 253.46666666666601,
+   "hits": 15,
+   "dmg": {
+    "bullet": 99,
+    "ram:spit": 5,
+    "other": 7,
+    "ram:rust": 11
+   },
+   "dmgTotal": 122.16397217379586,
+   "lapSec": 20.3,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 14,
+   "cap": 46,
+   "pump": false,
+   "liveSec": 20.3,
+   "aliveAvg": 32.2,
+   "stolenL": 9,
+   "spawned": 59,
+   "wrecks": 15,
+   "shotsPerGunnerMin": 21.8,
+   "hitRate": 0.163,
+   "dmgPerMin": 361.1,
+   "meanGap": 1.03,
+   "meanGroup": 3.11,
+   "groupHist": {
+    "1": 6,
+    "2": 1,
+    "3": 1,
+    "4": 7,
+    "5": 4
+   },
+   "spdExpect": {
+    "rust": 108.4,
+    "spit": 97.6,
+    "thief": 114.8
+   },
+   "spdSeen": {
+    "rust": 108.4,
+    "thief": 114.8,
+    "spit": 97.6
+   },
+   "top": 215,
+   "groupExpect": 4.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 12,
+   "car": 0,
+   "mode": "kite",
+   "openersQueued": 5,
+   "groups": [
+    [
+     0,
+     5,
+     "rrrrr"
+    ],
+    [
+     1.17,
+     5,
+     "ssssr"
+    ],
+    [
+     1.53,
+     4,
+     "srst"
+    ],
+    [
+     1.97,
+     4,
+     "srrt"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 26,
+    "spit": 18,
+    "thief": 6
+   },
+   "peak": 50,
+   "elite": null,
+   "shots": 149,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 394.7000000000036,
+   "hits": 5,
+   "dmg": {
+    "ram:rust": 9,
+    "bullet": 36
+   },
+   "dmgTotal": 45.077875664798846,
+   "lapSec": 26.3,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 14,
+   "cap": 50,
+   "pump": false,
+   "liveSec": 26.3,
+   "aliveAvg": 37.9,
+   "stolenL": 3.7,
+   "spawned": 50,
+   "wrecks": 5,
+   "shotsPerGunnerMin": 22.7,
+   "hitRate": 0.034,
+   "dmgPerMin": 102.8,
+   "meanGap": 0.52,
+   "meanGroup": 4.17,
+   "groupHist": {
+    "2": 1,
+    "4": 7,
+    "5": 4
+   },
+   "spdExpect": {
+    "rust": 144.8,
+    "spit": 130.5,
+    "thief": 153.3
+   },
+   "spdSeen": {
+    "rust": 144.8,
+    "spit": 130.5,
+    "thief": 153.3
+   },
+   "top": 285,
+   "groupExpect": 4.35,
+   "stolenG": 3.7,
+   "hoseMax": 1
+  },
+  {
+   "lap": 12,
+   "car": 1,
+   "mode": "kite",
+   "openersQueued": 5,
+   "groups": [
+    [
+     0,
+     5,
+     "rrrrr"
+    ],
+    [
+     1.17,
+     5,
+     "srsrr"
+    ],
+    [
+     1.63,
+     4,
+     "rrrr"
+    ],
+    [
+     2.07,
+     4,
+     "rrrr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 44,
+    "spit": 19,
+    "thief": 6
+   },
+   "peak": 50,
+   "elite": null,
+   "shots": 101,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 248.2666666666667,
+   "hits": 8,
+   "dmg": {
+    "ram:rust": 140,
+    "ram:thief": 19,
+    "bullet": 58
+   },
+   "dmgTotal": 217.3793130644892,
+   "lapSec": 26.6,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 15,
+   "cap": 50,
+   "pump": false,
+   "liveSec": 26.6,
+   "aliveAvg": 37.1,
+   "stolenL": 2.9,
+   "spawned": 69,
+   "wrecks": 20,
+   "shotsPerGunnerMin": 24.4,
+   "hitRate": 0.079,
+   "dmgPerMin": 490.3,
+   "meanGap": 1.64,
+   "meanGroup": 4.6,
+   "groupHist": {
+    "4": 6,
+    "5": 9
+   },
+   "spdExpect": {
+    "rust": 129.5,
+    "spit": 116.8,
+    "thief": 137.2
+   },
+   "spdSeen": {
+    "rust": 129.5,
+    "spit": 116.8,
+    "thief": 137.2
+   },
+   "top": 255,
+   "groupExpect": 4.35,
+   "stolenG": 2.9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 12,
+   "car": 2,
+   "mode": "kite",
+   "openersQueued": 5,
+   "groups": [
+    [
+     0,
+     5,
+     "rrrrr"
+    ],
+    [
+     1.17,
+     4,
+     "srsr"
+    ],
+    [
+     1.53,
+     4,
+     "rsrr"
+    ],
+    [
+     1.9,
+     5,
+     "srssr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 71,
+    "spit": 46,
+    "thief": 22
+   },
+   "peak": 50,
+   "elite": null,
+   "shots": 388,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 892.4999999999966,
+   "hits": 34,
+   "dmg": {
+    "ram:rust": 246,
+    "other": 8,
+    "bullet": 227,
+    "ram:spit": 25,
+    "ram:thief": 16,
+    "crane": 4
+   },
+   "dmgTotal": 526.1369472943705,
+   "lapSec": 54.1,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 14,
+   "cap": 50,
+   "pump": true,
+   "liveSec": 54.1,
+   "aliveAvg": 41.1,
+   "stolenL": 9,
+   "spawned": 139,
+   "wrecks": 97,
+   "shotsPerGunnerMin": 26.1,
+   "hitRate": 0.088,
+   "dmgPerMin": 583.5,
+   "meanGap": 1.08,
+   "meanGroup": 2.84,
+   "groupHist": {
+    "1": 15,
+    "2": 8,
+    "3": 5,
+    "4": 12,
+    "5": 9
+   },
+   "spdExpect": {
+    "rust": 109.2,
+    "spit": 98.5,
+    "thief": 115.7
+   },
+   "spdSeen": {
+    "rust": 109.2,
+    "spit": 98.5,
+    "thief": 115.7
+   },
+   "top": 215,
+   "groupExpect": 4.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 13,
+   "car": 0,
+   "mode": "kite",
+   "openersQueued": 5,
+   "groups": [
+    [
+     0,
+     5,
+     "rrrrr"
+    ],
+    [
+     1.17,
+     5,
+     "rrssr"
+    ],
+    [
+     1.6,
+     5,
+     "ssssr"
+    ],
+    [
+     2.07,
+     5,
+     "trtst"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 32,
+    "spit": 21,
+    "thief": 9
+   },
+   "peak": 54,
+   "elite": null,
+   "shots": 125,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 308.23333333333306,
+   "hits": 6,
+   "dmg": {
+    "ram:rust": 182,
+    "bullet": 51,
+    "ram:spit": 9,
+    "ram:thief": 8
+   },
+   "dmgTotal": 251.15478266410696,
+   "lapSec": 21,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 16,
+   "cap": 54,
+   "pump": false,
+   "liveSec": 21,
+   "aliveAvg": 37.7,
+   "stolenL": 9,
+   "spawned": 62,
+   "wrecks": 13,
+   "shotsPerGunnerMin": 24.3,
+   "hitRate": 0.048,
+   "dmgPerMin": 717.6,
+   "meanGap": 1.07,
+   "meanGroup": 3.44,
+   "groupHist": {
+    "1": 6,
+    "2": 2,
+    "5": 8,
+    "6": 2
+   },
+   "spdExpect": {
+    "rust": 145.3,
+    "spit": 131.1,
+    "thief": 153.9
+   },
+   "spdSeen": {
+    "rust": 145.3,
+    "spit": 131.1,
+    "thief": 153.9
+   },
+   "top": 285,
+   "groupExpect": 5.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 13,
+   "car": 1,
+   "mode": "kite",
+   "openersQueued": 5,
+   "groups": [
+    [
+     0,
+     5,
+     "rrrrr"
+    ],
+    [
+     1.17,
+     6,
+     "rrrsrr"
+    ],
+    [
+     1.57,
+     5,
+     "srtst"
+    ],
+    [
+     1.97,
+     6,
+     "ssssrr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 70,
+    "spit": 42,
+    "thief": 14
+   },
+   "peak": 54,
+   "elite": null,
+   "shots": 459,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 1014.3666666666737,
+   "hits": 18,
+   "dmg": {
+    "ram:thief": 13,
+    "bullet": 178,
+    "ram:rust": 663,
+    "ram:spit": 83
+   },
+   "dmgTotal": 936.6747096286324,
+   "lapSec": 55.6,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 18,
+   "cap": 54,
+   "pump": true,
+   "liveSec": 55.6,
+   "aliveAvg": 46,
+   "stolenL": 9,
+   "spawned": 126,
+   "wrecks": 74,
+   "shotsPerGunnerMin": 27.1,
+   "hitRate": 0.039,
+   "dmgPerMin": 1010.8,
+   "meanGap": 1.08,
+   "meanGroup": 2.52,
+   "groupHist": {
+    "1": 26,
+    "2": 6,
+    "3": 4,
+    "4": 1,
+    "5": 6,
+    "6": 7
+   },
+   "spdExpect": {
+    "rust": 130.1,
+    "spit": 117.3,
+    "thief": 137.7
+   },
+   "spdSeen": {
+    "rust": 130.1,
+    "spit": 117.3,
+    "thief": 137.7
+   },
+   "top": 255,
+   "groupExpect": 5.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 13,
+   "car": 2,
+   "mode": "kite",
+   "openersQueued": 5,
+   "groups": [
+    [
+     0,
+     5,
+     "rrrrr"
+    ],
+    [
+     1.17,
+     5,
+     "rrrrs"
+    ],
+    [
+     1.6,
+     5,
+     "trrtr"
+    ],
+    [
+     2,
+     5,
+     "rsrrr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 37,
+    "spit": 13,
+    "thief": 9
+   },
+   "peak": 54,
+   "elite": null,
+   "shots": 80,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 237.36666666666818,
+   "hits": 9,
+   "dmg": {
+    "ram:rust": 50,
+    "bullet": 61
+   },
+   "dmgTotal": 111.191201150383,
+   "lapSec": 23.6,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 16,
+   "cap": 54,
+   "pump": false,
+   "liveSec": 23.6,
+   "aliveAvg": 39.8,
+   "stolenL": 6,
+   "spawned": 59,
+   "wrecks": 15,
+   "shotsPerGunnerMin": 20.2,
+   "hitRate": 0.113,
+   "dmgPerMin": 282.7,
+   "meanGap": 0.67,
+   "meanGroup": 4.21,
+   "groupHist": {
+    "1": 2,
+    "3": 2,
+    "5": 9,
+    "6": 1
+   },
+   "spdExpect": {
+    "rust": 109.7,
+    "spit": 98.9,
+    "thief": 116.1
+   },
+   "spdSeen": {
+    "rust": 109.7,
+    "spit": 98.9,
+    "thief": 116.1
+   },
+   "top": 215,
+   "groupExpect": 5.35,
+   "stolenG": 6,
+   "hoseMax": 1
+  },
+  {
+   "lap": 14,
+   "car": 0,
+   "mode": "kite",
+   "openersQueued": 5,
+   "groups": [
+    [
+     0,
+     5,
+     "rrrrr"
+    ],
+    [
+     1.17,
+     6,
+     "rrrrrs"
+    ],
+    [
+     1.53,
+     5,
+     "rrrts"
+    ],
+    [
+     1.97,
+     6,
+     "trrtts"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 35,
+    "spit": 17,
+    "thief": 10
+   },
+   "peak": 58,
+   "elite": null,
+   "shots": 100,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 254.8999999999996,
+   "hits": 2,
+   "dmg": {
+    "bullet": 16,
+    "ram:thief": 33,
+    "ram:rust": 279,
+    "ram:spit": 12
+   },
+   "dmgTotal": 338.90806642448325,
+   "lapSec": 21,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 17,
+   "cap": 58,
+   "pump": true,
+   "liveSec": 21,
+   "aliveAvg": 41.2,
+   "stolenL": 9,
+   "spawned": 62,
+   "wrecks": 5,
+   "shotsPerGunnerMin": 23.5,
+   "hitRate": 0.02,
+   "dmgPerMin": 968.3,
+   "meanGap": 1.13,
+   "meanGroup": 4.13,
+   "groupHist": {
+    "1": 4,
+    "4": 1,
+    "5": 6,
+    "6": 4
+   },
+   "spdExpect": {
+    "rust": 145.3,
+    "spit": 131.1,
+    "thief": 153.9
+   },
+   "spdSeen": {
+    "rust": 145.3,
+    "spit": 131.1,
+    "thief": 153.9
+   },
+   "top": 285,
+   "groupExpect": 5.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 14,
+   "car": 1,
+   "mode": "kite",
+   "openersQueued": 5,
+   "groups": [
+    [
+     0,
+     5,
+     "rrrrr"
+    ],
+    [
+     1.17,
+     6,
+     "rsttrr"
+    ],
+    [
+     1.7,
+     5,
+     "rtrss"
+    ],
+    [
+     2.13,
+     5,
+     "rrtst"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 42,
+    "spit": 15,
+    "thief": 11
+   },
+   "peak": 58,
+   "elite": null,
+   "shots": 80,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 208.70000000000113,
+   "hits": 5,
+   "dmg": {
+    "ram:rust": 214,
+    "bullet": 40,
+    "ram:spit": 14,
+    "ram:thief": 22
+   },
+   "dmgTotal": 289.6106398329319,
+   "lapSec": 21,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 16,
+   "cap": 58,
+   "pump": false,
+   "liveSec": 21,
+   "aliveAvg": 40.2,
+   "stolenL": 9,
+   "spawned": 68,
+   "wrecks": 14,
+   "shotsPerGunnerMin": 23,
+   "hitRate": 0.063,
+   "dmgPerMin": 827.5,
+   "meanGap": 0.93,
+   "meanGroup": 3.24,
+   "groupHist": {
+    "1": 8,
+    "2": 2,
+    "5": 10,
+    "6": 1
+   },
+   "spdExpect": {
+    "rust": 130.1,
+    "spit": 117.3,
+    "thief": 137.7
+   },
+   "spdSeen": {
+    "rust": 130.1,
+    "spit": 117.3,
+    "thief": 137.7
+   },
+   "top": 255,
+   "groupExpect": 5.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 14,
+   "car": 2,
+   "mode": "kite",
+   "openersQueued": 5,
+   "groups": [
+    [
+     0,
+     5,
+     "rrrrr"
+    ],
+    [
+     1.17,
+     6,
+     "sststs"
+    ],
+    [
+     1.57,
+     6,
+     "rsrssr"
+    ],
+    [
+     2.07,
+     6,
+     "rsrrrr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 86,
+    "spit": 46,
+    "thief": 19
+   },
+   "peak": 58,
+   "elite": null,
+   "shots": 368,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 818.9333333333345,
+   "hits": 25,
+   "dmg": {
+    "bullet": 224,
+    "ram:rust": 159,
+    "other": 4,
+    "ram:thief": 38,
+    "ram:spit": 153
+   },
+   "dmgTotal": 578.4200215664862,
+   "lapSec": 44.1,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 18,
+   "cap": 58,
+   "pump": true,
+   "liveSec": 44.1,
+   "aliveAvg": 46.6,
+   "stolenL": 9,
+   "spawned": 151,
+   "wrecks": 108,
+   "shotsPerGunnerMin": 27,
+   "hitRate": 0.068,
+   "dmgPerMin": 787,
+   "meanGap": 0.87,
+   "meanGroup": 3.15,
+   "groupHist": {
+    "1": 21,
+    "2": 3,
+    "3": 2,
+    "4": 1,
+    "5": 12,
+    "6": 9
+   },
+   "spdExpect": {
+    "rust": 109.7,
+    "spit": 98.9,
+    "thief": 116.1
+   },
+   "spdSeen": {
+    "rust": 109.7,
+    "spit": 98.9,
+    "thief": 116.1
+   },
+   "top": 215,
+   "groupExpect": 5.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 15,
+   "car": 0,
+   "mode": "kite",
+   "openersQueued": 6,
+   "groups": [
+    [
+     0,
+     6,
+     "rrrrrt"
+    ],
+    [
+     1.17,
+     5,
+     "rstrs"
+    ],
+    [
+     1.6,
+     5,
+     "rrrss"
+    ],
+    [
+     2,
+     5,
+     "tsrrr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 38,
+    "tow": 1,
+    "spit": 25,
+    "thief": 9
+   },
+   "peak": 62,
+   "elite": "tow",
+   "shots": 155,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 333.4333333333331,
+   "hits": 4,
+   "dmg": {
+    "ram:rust": 340,
+    "ram:spit": 27,
+    "bullet": 44,
+    "ram:thief": 8
+   },
+   "dmgTotal": 419.5452434467743,
+   "lapSec": 21,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 16,
+   "cap": 62,
+   "pump": true,
+   "liveSec": 21,
+   "aliveAvg": 42.8,
+   "stolenL": 9,
+   "spawned": 73,
+   "wrecks": 17,
+   "shotsPerGunnerMin": 27.9,
+   "hitRate": 0.026,
+   "dmgPerMin": 1198.7,
+   "meanGap": 1.02,
+   "meanGroup": 3.84,
+   "groupHist": {
+    "1": 4,
+    "2": 3,
+    "5": 9,
+    "6": 3
+   },
+   "spdExpect": {
+    "rust": 145.3,
+    "spit": 131.1,
+    "thief": 153.9
+   },
+   "spdSeen": {
+    "rust": 145.3,
+    "spit": 131.1,
+    "thief": 153.9
+   },
+   "top": 285,
+   "groupExpect": 5.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 15,
+   "car": 1,
+   "mode": "kite",
+   "openersQueued": 6,
+   "groups": [
+    [
+     0,
+     6,
+     "rrrrrt"
+    ],
+    [
+     1.17,
+     5,
+     "rsrss"
+    ],
+    [
+     1.6,
+     5,
+     "rsrrs"
+    ],
+    [
+     2,
+     6,
+     "rrrrrs"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 42,
+    "tow": 1,
+    "spit": 31,
+    "thief": 7
+   },
+   "peak": 62,
+   "elite": "tow",
+   "shots": 515,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 1117.2333333333454,
+   "hits": 24,
+   "dmg": {
+    "other": 28,
+    "ram:rust": 479,
+    "bullet": 247,
+    "ram:spit": 43,
+    "ram:thief": 20
+   },
+   "dmgTotal": 818.4088486521449,
+   "lapSec": 50,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 17,
+   "cap": 62,
+   "pump": true,
+   "liveSec": 50,
+   "aliveAvg": 53.4,
+   "stolenL": 8.9,
+   "spawned": 81,
+   "wrecks": 19,
+   "shotsPerGunnerMin": 27.7,
+   "hitRate": 0.047,
+   "dmgPerMin": 982.1,
+   "meanGap": 2.08,
+   "meanGroup": 3.68,
+   "groupHist": {
+    "1": 6,
+    "2": 3,
+    "3": 1,
+    "5": 6,
+    "6": 6
+   },
+   "spdExpect": {
+    "rust": 130.1,
+    "spit": 117.3,
+    "thief": 137.7
+   },
+   "spdSeen": {
+    "rust": 130.1,
+    "spit": 117.3,
+    "thief": 137.7
+   },
+   "top": 255,
+   "groupExpect": 5.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  },
+  {
+   "lap": 15,
+   "car": 2,
+   "mode": "kite",
+   "openersQueued": 6,
+   "groups": [
+    [
+     0,
+     6,
+     "rrrrrt"
+    ],
+    [
+     1.17,
+     5,
+     "rrrsr"
+    ],
+    [
+     1.67,
+     5,
+     "rstrr"
+    ],
+    [
+     2.2,
+     5,
+     "rrrtr"
+    ]
+   ],
+   "spawnTimes": [],
+   "types": {
+    "rust": 90,
+    "tow": 1,
+    "spit": 67,
+    "thief": 22
+   },
+   "peak": 62,
+   "elite": "tow",
+   "shots": 536,
+   "shotsPerGunnerSec": 0,
+   "gunnerSec": 1171.4666666666512,
+   "hits": 33,
+   "dmg": {
+    "ram:rust": 289,
+    "ram:tow": 408,
+    "bullet": 386,
+    "ram:thief": 26,
+    "ram:spit": 25
+   },
+   "dmgTotal": 1133.8290488911043,
+   "lapSec": 56.4,
+   "firstSpawn": 1.1,
+   "firstQueue": 0,
+   "pendPeak": 17,
+   "cap": 62,
+   "pump": true,
+   "liveSec": 56.4,
+   "aliveAvg": 51.3,
+   "stolenL": 9,
+   "spawned": 180,
+   "wrecks": 119,
+   "shotsPerGunnerMin": 27.5,
+   "hitRate": 0.062,
+   "dmgPerMin": 1206.2,
+   "meanGap": 0.9,
+   "meanGroup": 3,
+   "groupHist": {
+    "1": 22,
+    "2": 9,
+    "3": 4,
+    "4": 3,
+    "5": 16,
+    "6": 6
+   },
+   "spdExpect": {
+    "rust": 109.7,
+    "spit": 98.9,
+    "thief": 116.1
+   },
+   "spdSeen": {
+    "rust": 109.7,
+    "spit": 98.9,
+    "thief": 116.1
+   },
+   "top": 215,
+   "groupExpect": 5.35,
+   "stolenG": 9,
+   "hoseMax": 1
+  }
+ ],
+ "gun": [
+  {
+   "mode": "parked",
+   "lap": 1,
+   "shotsPerMin": 31,
+   "bulletsSeen": 31,
+   "hits": 31,
+   "hitRate": 1,
+   "dmgPerMin": 113,
+   "dmgPerShot": 3.6,
+   "gapMin": 1.53,
+   "gapMax": 2.2,
+   "gapMean": 1.9,
+   "meanDist": 300,
+   "inRangeShare": 1
+  },
+  {
+   "mode": "circle",
+   "lap": 1,
+   "shotsPerMin": 33,
+   "bulletsSeen": 33,
+   "hits": 16,
+   "hitRate": 0.48,
+   "dmgPerMin": 58,
+   "dmgPerShot": 3.6,
+   "gapMin": 1.53,
+   "gapMax": 2.17,
+   "gapMean": 1.82,
+   "meanDist": 237,
+   "inRangeShare": 1
+  },
+  {
+   "mode": "kite",
+   "lap": 1,
+   "shotsPerMin": 21,
+   "bulletsSeen": 21,
+   "hits": 5,
+   "hitRate": 0.24,
+   "dmgPerMin": 18,
+   "dmgPerShot": 3.6,
+   "gapMin": 1.53,
+   "gapMax": 6.03,
+   "gapMean": 2.63,
+   "meanDist": 579,
+   "inRangeShare": 0.56
+  },
+  {
+   "mode": "chase",
+   "lap": 1,
+   "shotsPerMin": 32,
+   "bulletsSeen": 2,
+   "hits": 2,
+   "hitRate": 0.06,
+   "dmgPerMin": 7,
+   "dmgPerShot": 3.6,
+   "gapMin": 1.63,
+   "gapMax": 1.63,
+   "gapMean": 1.63,
+   "meanDist": 47,
+   "inRangeShare": 1
+  },
+  {
+   "mode": "parked",
+   "lap": 3,
+   "shotsPerMin": 32,
+   "bulletsSeen": 32,
+   "hits": 31,
+   "hitRate": 0.97,
+   "dmgPerMin": 133,
+   "dmgPerShot": 4.3,
+   "gapMin": 1.53,
+   "gapMax": 2.2,
+   "gapMean": 1.88,
+   "meanDist": 300,
+   "inRangeShare": 1
+  },
+  {
+   "mode": "circle",
+   "lap": 3,
+   "shotsPerMin": 31,
+   "bulletsSeen": 31,
+   "hits": 19,
+   "hitRate": 0.61,
+   "dmgPerMin": 82,
+   "dmgPerShot": 4.3,
+   "gapMin": 1.53,
+   "gapMax": 2.2,
+   "gapMean": 1.9,
+   "meanDist": 237,
+   "inRangeShare": 1
+  },
+  {
+   "mode": "kite",
+   "lap": 3,
+   "shotsPerMin": 23,
+   "bulletsSeen": 23,
+   "hits": 5,
+   "hitRate": 0.22,
+   "dmgPerMin": 21,
+   "dmgPerShot": 4.3,
+   "gapMin": 1.57,
+   "gapMax": 6.57,
+   "gapMean": 2.57,
+   "meanDist": 540,
+   "inRangeShare": 0.64
+  },
+  {
+   "mode": "chase",
+   "lap": 3,
+   "shotsPerMin": 31,
+   "bulletsSeen": 2,
+   "hits": 2,
+   "hitRate": 0.06,
+   "dmgPerMin": 9,
+   "dmgPerShot": 4.3,
+   "gapMin": 1.83,
+   "gapMax": 1.83,
+   "gapMean": 1.83,
+   "meanDist": 47,
+   "inRangeShare": 1
+  },
+  {
+   "mode": "parked",
+   "lap": 5,
+   "shotsPerMin": 32,
+   "bulletsSeen": 32,
+   "hits": 32,
+   "hitRate": 1,
+   "dmgPerMin": 158,
+   "dmgPerShot": 5,
+   "gapMin": 1.57,
+   "gapMax": 2.2,
+   "gapMean": 1.85,
+   "meanDist": 300,
+   "inRangeShare": 1
+  },
+  {
+   "mode": "circle",
+   "lap": 5,
+   "shotsPerMin": 31,
+   "bulletsSeen": 31,
+   "hits": 12,
+   "hitRate": 0.39,
+   "dmgPerMin": 59,
+   "dmgPerShot": 5,
+   "gapMin": 1.57,
+   "gapMax": 2.2,
+   "gapMean": 1.9,
+   "meanDist": 237,
+   "inRangeShare": 1
+  },
+  {
+   "mode": "kite",
+   "lap": 5,
+   "shotsPerMin": 22,
+   "bulletsSeen": 22,
+   "hits": 6,
+   "hitRate": 0.27,
+   "dmgPerMin": 30,
+   "dmgPerShot": 5,
+   "gapMin": 1.6,
+   "gapMax": 5.97,
+   "gapMean": 2.63,
+   "meanDist": 566,
+   "inRangeShare": 0.58
+  },
+  {
+   "mode": "chase",
+   "lap": 5,
+   "shotsPerMin": 32,
+   "bulletsSeen": 1,
+   "hits": 1,
+   "hitRate": 0.03,
+   "dmgPerMin": 5,
+   "dmgPerShot": 5,
+   "gapMin": Infinity,
+   "gapMax": -Infinity,
+   "gapMean": NaN,
+   "meanDist": 47,
+   "inRangeShare": 1
+  },
+  {
+   "mode": "parked",
+   "lap": 10,
+   "shotsPerMin": 32,
+   "bulletsSeen": 32,
+   "hits": 32,
+   "hitRate": 1,
+   "dmgPerMin": 211,
+   "dmgPerShot": 6.6,
+   "gapMin": 1.53,
+   "gapMax": 2.2,
+   "gapMean": 1.83,
+   "meanDist": 300,
+   "inRangeShare": 1
+  },
+  {
+   "mode": "circle",
+   "lap": 10,
+   "shotsPerMin": 32,
+   "bulletsSeen": 32,
+   "hits": 19,
+   "hitRate": 0.59,
+   "dmgPerMin": 125,
+   "dmgPerShot": 6.6,
+   "gapMin": 1.53,
+   "gapMax": 2.17,
+   "gapMean": 1.82,
+   "meanDist": 237,
+   "inRangeShare": 1
+  },
+  {
+   "mode": "kite",
+   "lap": 10,
+   "shotsPerMin": 22,
+   "bulletsSeen": 22,
+   "hits": 8,
+   "hitRate": 0.36,
+   "dmgPerMin": 53,
+   "dmgPerShot": 6.6,
+   "gapMin": 1.57,
+   "gapMax": 7.2,
+   "gapMean": 2.76,
+   "meanDist": 561,
+   "inRangeShare": 0.6
+  },
+  {
+   "mode": "chase",
+   "lap": 10,
+   "shotsPerMin": 32,
+   "bulletsSeen": 1,
+   "hits": 1,
+   "hitRate": 0.03,
+   "dmgPerMin": 13,
+   "dmgPerShot": 13.2,
+   "gapMin": Infinity,
+   "gapMax": -Infinity,
+   "gapMean": NaN,
+   "meanDist": 46,
+   "inRangeShare": 1
+  },
+  {
+   "mode": "parked",
+   "lap": 15,
+   "shotsPerMin": 31,
+   "bulletsSeen": 31,
+   "hits": 31,
+   "hitRate": 1,
+   "dmgPerMin": 256,
+   "dmgPerShot": 8.3,
+   "gapMin": 1.53,
+   "gapMax": 2.2,
+   "gapMean": 1.87,
+   "meanDist": 300,
+   "inRangeShare": 1
+  },
+  {
+   "mode": "circle",
+   "lap": 15,
+   "shotsPerMin": 30,
+   "bulletsSeen": 30,
+   "hits": 19,
+   "hitRate": 0.63,
+   "dmgPerMin": 157,
+   "dmgPerShot": 8.3,
+   "gapMin": 1.57,
+   "gapMax": 2.2,
+   "gapMean": 1.92,
+   "meanDist": 237,
+   "inRangeShare": 1
+  },
+  {
+   "mode": "kite",
+   "lap": 15,
+   "shotsPerMin": 21,
+   "bulletsSeen": 20,
+   "hits": 7,
+   "hitRate": 0.33,
+   "dmgPerMin": 66,
+   "dmgPerShot": 9.4,
+   "gapMin": 1.73,
+   "gapMax": 7.2,
+   "gapMean": 2.87,
+   "meanDist": 533,
+   "inRangeShare": 0.64
+  },
+  {
+   "mode": "chase",
+   "lap": 15,
+   "shotsPerMin": 32,
+   "bulletsSeen": 2,
+   "hits": 2,
+   "hitRate": 0.06,
+   "dmgPerMin": 17,
+   "dmgPerShot": 8.3,
+   "gapMin": 1.87,
+   "gapMax": 1.87,
+   "gapMean": 1.87,
+   "meanDist": 46,
+   "inRangeShare": 1
+  }
+ ],
+ "errs": [
+  "[.WebGL-0x1de40016fe00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "menuRoute": {
+  "pauseGarage": {
+   "wave": 2,
+   "hp": 20,
+   "nitro": 0.05,
+   "scrap": 300,
+   "title": "Garasje \u00b7 toertje 2 afgebroken"
+  },
+  "menuContinue": {
+   "wave": 1,
+   "hp": 100,
+   "nitro": 1,
+   "scrap": 300,
+   "nextLap": 2
+  }
+ },
+ "driftSpam": [
+  {
+   "pattern": "short",
+   "lapSec": 30,
+   "lines": 17,
+   "driftLines": 14,
+   "perMin": 34,
+   "visible": [
+    "3\u00b70:21Slieren 441 \u00b7 +1 schroot",
+    "3\u00b70:23Slieren 441 \u00b7 +1 schroot",
+    "3\u00b70:26Slieren 441 \u00b7 +1 schroot",
+    "3\u00b70:28Slieren 441",
+    "3\u00b70:30Slieren 441",
+    "3\u00b70:30Toertje 3 gedaan: +12 schroot",
+    "3\u00b70:30Zonder nafte \u00b7 De garasje es open"
+   ]
+  },
+  {
+   "pattern": "long",
+   "lapSec": 30,
+   "lines": 15,
+   "driftLines": 12,
+   "perMin": 30,
+   "visible": [
+    "3\u00b70:18Slieren 83",
+    "3\u00b70:22Slieren 672 \u00b7 +2 schroot",
+    "3\u00b70:23Slieren 83",
+    "3\u00b70:27Slieren 672 \u00b7 +2 schroot",
+    "3\u00b70:28Slieren 83",
+    "3\u00b70:30Toertje 3 gedaan: +12 schroot",
+    "3\u00b70:30Zonder nafte \u00b7 De garasje es open"
+   ]
+  }
+ ],
+ "spawns": {
+  "samples": 5001,
+  "failed": 0,
+  "tooClose": 0,
+  "minD": 280,
+  "inObs": 0,
+  "onRampBody": 0,
+  "onRampLane": 91,
+  "onOil": 33,
+  "onPad": 292,
+  "inCraneLane": 452,
+  "outside": 0,
+  "offScreen": 0,
+  "nearWallBand": 0,
+  "dist": [
+   1385,
+   2092,
+   1523,
+   1
+  ]
+ },
+ "air": {
+  "bulletAtZ30": 0,
+  "spawnUnderAirborne": 0,
+  "crush": {
+   "dealt": 0,
+   "selfDmg": 0,
+   "bouncedUp": false
+  }
+ },
+ "crane": {
+  "laps": 30,
+  "swings": 30,
+  "hits": 2,
+  "enemyKills": 0,
+  "lapsWithSwing": 27,
+  "Rq": [
+   476,
+   1350,
+   1560
+  ],
+  "firstSwingRange": [
+   16,
+   25.5
+  ],
+  "gapRange": [
+   27.9,
+   38.2
+  ],
+  "warnRange": [
+   3.03,
+   3.03
+  ]
+ },
+ "blur": {
+  "state": "pause",
+  "pauseShown": true,
+  "keys": 0
+ },
+ "errs": [
+  "[.WebGL-0x2d5c00161a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+ ]
+}

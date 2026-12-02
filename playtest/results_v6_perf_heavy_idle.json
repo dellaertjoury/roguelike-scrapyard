@@ -1,0 +1,102 @@
+{
+ "heavy_24_False": {
+  "update_ms": {
+   "mean": 0.394,
+   "p95": 0.9,
+   "max": 4.1,
+   "enemies": 24,
+   "blasted": false
+  },
+  "caps": {
+   "maxParts": 332,
+   "maxTexts": 41,
+   "maxEbul": 5,
+   "maxFires": 51,
+   "maxBul": 7,
+   "maxMines": 0
+  },
+  "render": {
+   "calls": 309,
+   "triangles": 101464,
+   "geometries": 376,
+   "textures": 17,
+   "programs": 28
+  },
+  "render_ms": 7.5
+ },
+ "heavy_48_False": {
+  "update_ms": {
+   "mean": 0.764,
+   "p95": 3,
+   "max": 8.8,
+   "enemies": 48,
+   "blasted": false
+  },
+  "caps": {
+   "maxParts": 629,
+   "maxTexts": 41,
+   "maxEbul": 8,
+   "maxFires": 28,
+   "maxBul": 7,
+   "maxMines": 0
+  },
+  "render": {
+   "calls": 426,
+   "triangles": 110374,
+   "geometries": 746,
+   "textures": 17,
+   "programs": 28
+  },
+  "render_ms": 5.7
+ },
+ "heavy_72_False": {
+  "update_ms": {
+   "mean": 0.918,
+   "p95": 3.3,
+   "max": 9.3,
+   "enemies": 72,
+   "blasted": false
+  },
+  "caps": {
+   "maxParts": 901,
+   "maxTexts": 41,
+   "maxEbul": 15,
+   "maxFires": 43,
+   "maxBul": 7,
+   "maxMines": 0
+  },
+  "render": {
+   "calls": 622,
+   "triangles": 129000,
+   "geometries": 1106,
+   "textures": 17,
+   "programs": 28
+  },
+  "render_ms": 5.1
+ },
+ "heavy_48_True": {
+  "update_ms": {
+   "mean": 1.028,
+   "p95": 4.1,
+   "max": 10.2,
+   "enemies": 48,
+   "blasted": true
+  },
+  "caps": {
+   "maxParts": 625,
+   "maxTexts": 41,
+   "maxEbul": 12,
+   "maxFires": 53,
+   "maxBul": 10,
+   "maxMines": 0
+  },
+  "render": {
+   "calls": 522,
+   "triangles": 111554,
+   "geometries": 1152,
+   "textures": 18,
+   "programs": 28
+  },
+  "render_ms": 6.4
+ }
+}

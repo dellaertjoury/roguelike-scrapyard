@@ -1,0 +1,175 @@
+{
+ "wallBlast": [
+  {
+   "label": "player rams pump by the wall",
+   "broke": 8,
+   "framesInsideObs": 0,
+   "maxPen": 0,
+   "framesPastWall": 0,
+   "nan": false,
+   "hp": 43
+  }
+ ],
+ "crane": [
+  {
+   "car": "hatch",
+   "dmg": 45,
+   "armor": 0,
+   "kickSpeed": 520,
+   "slideT": 0.45,
+   "end": [
+    335,
+    821
+   ]
+  },
+  {
+   "car": "muscle",
+   "dmg": 45,
+   "armor": 0,
+   "kickSpeed": 520,
+   "slideT": 0.45,
+   "end": [
+    314,
+    821
+   ]
+  },
+  {
+   "car": "hearse",
+   "dmg": 40.5,
+   "armor": 0.1,
+   "kickSpeed": 520,
+   "slideT": 0.45,
+   "end": [
+    304,
+    821
+   ]
+  }
+ ],
+ "craneObj": {},
+ "pumpSpot": {
+  "tries": 600,
+  "fallback": 5,
+  "onOil": 0,
+  "inCraneLane": 0,
+  "nearRampLane": 0,
+  "none": 0,
+  "pads": {
+   "1": 1,
+   "2": 56,
+   "3": 543
+  }
+ },
+ "goWedge": {
+  "runs": 400,
+  "hits": 0,
+  "byKind": {},
+  "byKeys": {}
+ },
+ "laps": [
+  {
+   "car": 0,
+   "framesEnemyInObs": 0,
+   "framesPlayerInObs": 0,
+   "maxEnemyPen": 0,
+   "maxPlayerPen": 0,
+   "outside": 0,
+   "nan": 0,
+   "stuckEnemySec": 51.6,
+   "longestStuck": 0.8,
+   "enemies": 0,
+   "goHits": 0,
+   "goRuns": 15,
+   "pinReversals": 0,
+   "inRamp": 0,
+   "examples": []
+  },
+  {
+   "car": 0,
+   "framesEnemyInObs": 0,
+   "framesPlayerInObs": 0,
+   "maxEnemyPen": 0,
+   "maxPlayerPen": 0,
+   "outside": 0,
+   "nan": 0,
+   "stuckEnemySec": 36.2,
+   "longestStuck": 0.8,
+   "enemies": 0,
+   "goHits": 0,
+   "goRuns": 15,
+   "pinReversals": 0,
+   "inRamp": 0,
+   "examples": []
+  },
+  {
+   "car": 1,
+   "framesEnemyInObs": 0,
+   "framesPlayerInObs": 0,
+   "maxEnemyPen": 0,
+   "maxPlayerPen": 0,
+   "outside": 0,
+   "nan": 0,
+   "stuckEnemySec": 37.3,
+   "longestStuck": 1,
+   "enemies": 0,
+   "goHits": 0,
+   "goRuns": 15,
+   "pinReversals": 0,
+   "inRamp": 0,
+   "examples": []
+  },
+  {
+   "car": 1,
+   "framesEnemyInObs": 0,
+   "framesPlayerInObs": 0,
+   "maxEnemyPen": 0,
+   "maxPlayerPen": 0,
+   "outside": 0,
+   "nan": 0,
+   "stuckEnemySec": 34.9,
+   "longestStuck": 1.5,
+   "enemies": 0,
+   "goHits": 0,
+   "goRuns": 15,
+   "pinReversals": 0,
+   "inRamp": 0,
+   "examples": []
+  },
+  {
+   "car": 2,
+   "framesEnemyInObs": 96,
+   "framesPlayerInObs": 4,
+   "maxEnemyPen": 3.6,
+   "maxPlayerPen": 2.4,
+   "outside": 0,
+   "nan": 0,
+   "stuckEnemySec": 116.7,
+   "longestStuck": 0.9,
+   "enemies": 0,
+   "goHits": 0,
+   "goRuns": 15,
+   "pinReversals": 0,
+   "inRamp": 0,
+   "examples": []
+  },
+  {
+   "car": 2,
+   "framesEnemyInObs": 0,
+   "framesPlayerInObs": 0,
+   "maxEnemyPen": 0,
+   "maxPlayerPen": 0,
+   "outside": 0,
+   "nan": 0,
+   "stuckEnemySec": 111,
+   "longestStuck": 1,
+   "enemies": 0,
+   "goHits": 0,
+   "goRuns": 15,
+   "pinReversals": 0,
+   "inRamp": 0,
+   "examples": []
+  }
+ ],
+ "errs": [
+  "[.WebGL-0x95400bcaa00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+ ]
+}

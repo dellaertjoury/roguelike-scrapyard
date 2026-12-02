@@ -1,0 +1,285 @@
+CRASH {"kind": "pallet", "car": "hatch", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "hatch", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "hatch", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "hatch", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "hatch", "v": 140, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "hatch", "v": 140, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "hatch", "v": 200, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 150, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "hatch", "v": 200, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 153, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "hatch", "v": 285, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 224, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "hatch", "v": 285, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 224, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "hatch", "v": 400, "boost": true, "dmg": 2, "minGap": 0, "reboundSpeed": 321, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "hatch", "v": 400, "boost": true, "dmg": 2, "minGap": 0, "reboundSpeed": 329, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "hatch", "v": 60, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "hatch", "v": 60, "boost": false, "dmg": 1, "minGap": -0.0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "hatch", "v": 100, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "hatch", "v": 100, "boost": false, "dmg": 1, "minGap": -0.0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "hatch", "v": 140, "boost": false, "dmg": 3, "minGap": 0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "hatch", "v": 140, "boost": false, "dmg": 3, "minGap": 0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "hatch", "v": 200, "boost": false, "dmg": 3, "minGap": 0, "reboundSpeed": 151, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "hatch", "v": 200, "boost": false, "dmg": 3, "minGap": -0.0, "reboundSpeed": 153, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "hatch", "v": 285, "boost": false, "dmg": 3, "minGap": 0, "reboundSpeed": 224, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "hatch", "v": 285, "boost": false, "dmg": 3, "minGap": -0.0, "reboundSpeed": 223, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "hatch", "v": 400, "boost": true, "dmg": 5, "minGap": 0, "reboundSpeed": 320, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "hatch", "v": 400, "boost": true, "dmg": 5, "minGap": 0, "reboundSpeed": 329, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "hatch", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "hatch", "v": 60, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "hatch", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "hatch", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "hatch", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 106, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "hatch", "v": 140, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 106, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "hatch", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 151, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "hatch", "v": 200, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 150, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "hatch", "v": 285, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 225, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "hatch", "v": 285, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 222, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "hatch", "v": 400, "boost": true, "dmg": 0, "minGap": 0, "reboundSpeed": 323, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "hatch", "v": 400, "boost": true, "dmg": 0, "minGap": -0.0, "reboundSpeed": 321, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "hatch", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 17, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "hatch", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 17, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "hatch", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 28, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "hatch", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 28, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "hatch", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 40, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "hatch", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 40, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "hatch", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 57, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "hatch", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 57, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "hatch", "v": 285, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 83, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "hatch", "v": 285, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 83, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "hatch", "v": 400, "boost": true, "dmg": 0, "minGap": 0, "reboundSpeed": 121, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "hatch", "v": 400, "boost": true, "dmg": 0, "minGap": 0, "reboundSpeed": 121, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "hatch", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "hatch", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "hatch", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "hatch", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "hatch", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "hatch", "v": 140, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "hatch", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 153, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "hatch", "v": 200, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 150, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "hatch", "v": 285, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 221, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "hatch", "v": 285, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 225, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "hatch", "v": 400, "boost": true, "dmg": 0, "minGap": 0, "reboundSpeed": 329, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "hatch", "v": 400, "boost": true, "dmg": 0, "minGap": 0, "reboundSpeed": 328, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "hatch", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 15, "passedThrough": false, "nan": false, "pumpHp": 100, "pumpBroken": false, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "hatch", "v": 60, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 15, "passedThrough": false, "nan": false, "pumpHp": 100, "pumpBroken": false, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "hatch", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 24, "passedThrough": false, "nan": false, "pumpHp": 100, "pumpBroken": false, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "hatch", "v": 100, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 24, "passedThrough": false, "nan": false, "pumpHp": 100, "pumpBroken": false, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "hatch", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 34, "passedThrough": false, "nan": false, "pumpHp": 88.4, "pumpBroken": false, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "hatch", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 34, "passedThrough": false, "nan": false, "pumpHp": 88.4, "pumpBroken": false, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "hatch", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 48, "passedThrough": false, "nan": false, "pumpHp": 64.8, "pumpBroken": false, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "hatch", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 48, "passedThrough": false, "nan": false, "pumpHp": 64.8, "pumpBroken": false, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "hatch", "v": 285, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 71, "passedThrough": false, "nan": false, "pumpHp": 25.6, "pumpBroken": false, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "hatch", "v": 285, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 71, "passedThrough": false, "nan": false, "pumpHp": 25.6, "pumpBroken": false, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "hatch", "v": 400, "boost": true, "dmg": 27, "minGap": 0, "reboundSpeed": 638, "passedThrough": false, "nan": false, "pumpHp": 0, "pumpBroken": true, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "hatch", "v": 400, "boost": true, "dmg": 27, "minGap": 0, "reboundSpeed": 638, "passedThrough": false, "nan": false, "pumpHp": 0, "pumpBroken": true, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "muscle", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "muscle", "v": 60, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "muscle", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "muscle", "v": 100, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "muscle", "v": 140, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "muscle", "v": 140, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 106, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "muscle", "v": 200, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 150, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "muscle", "v": 200, "boost": false, "dmg": 1, "minGap": -0.0, "reboundSpeed": 152, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "muscle", "v": 255, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 199, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "muscle", "v": 255, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 198, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "muscle", "v": 400, "boost": true, "dmg": 2, "minGap": 0, "reboundSpeed": 301, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "muscle", "v": 400, "boost": true, "dmg": 2, "minGap": 0, "reboundSpeed": 303, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "muscle", "v": 60, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "muscle", "v": 60, "boost": false, "dmg": 1, "minGap": -0.0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "muscle", "v": 100, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "muscle", "v": 100, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "muscle", "v": 140, "boost": false, "dmg": 3, "minGap": 0, "reboundSpeed": 106, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "muscle", "v": 140, "boost": false, "dmg": 3, "minGap": -0.0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "muscle", "v": 200, "boost": false, "dmg": 3, "minGap": 0, "reboundSpeed": 154, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "muscle", "v": 200, "boost": false, "dmg": 3, "minGap": 0, "reboundSpeed": 153, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "muscle", "v": 255, "boost": false, "dmg": 3, "minGap": 0, "reboundSpeed": 196, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "muscle", "v": 255, "boost": false, "dmg": 3, "minGap": -0.0, "reboundSpeed": 201, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "muscle", "v": 400, "boost": true, "dmg": 5, "minGap": 0, "reboundSpeed": 296, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "muscle", "v": 400, "boost": true, "dmg": 5, "minGap": -0.0, "reboundSpeed": 302, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "muscle", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "muscle", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "muscle", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "muscle", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "muscle", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "muscle", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "muscle", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 154, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "muscle", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 152, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "muscle", "v": 255, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 200, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "muscle", "v": 255, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 197, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "muscle", "v": 400, "boost": true, "dmg": 0, "minGap": 0, "reboundSpeed": 303, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "muscle", "v": 400, "boost": true, "dmg": 0, "minGap": 0, "reboundSpeed": 296, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "muscle", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 17, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "muscle", "v": 60, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 17, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "muscle", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 28, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "muscle", "v": 100, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 28, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "muscle", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 40, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "muscle", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 40, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "muscle", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 57, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "muscle", "v": 200, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 57, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "muscle", "v": 255, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 74, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "muscle", "v": 255, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 74, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "muscle", "v": 400, "boost": true, "dmg": 0, "minGap": 0, "reboundSpeed": 112, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "muscle", "v": 400, "boost": true, "dmg": 0, "minGap": -0.0, "reboundSpeed": 112, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "muscle", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "muscle", "v": 60, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "muscle", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "muscle", "v": 100, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "muscle", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 106, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "muscle", "v": 140, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "muscle", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 152, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "muscle", "v": 200, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 153, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "muscle", "v": 255, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 200, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "muscle", "v": 255, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 200, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "muscle", "v": 400, "boost": true, "dmg": 0, "minGap": 0, "reboundSpeed": 302, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "muscle", "v": 400, "boost": true, "dmg": 0, "minGap": -0.0, "reboundSpeed": 296, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "muscle", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 15, "passedThrough": false, "nan": false, "pumpHp": 100, "pumpBroken": false, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "muscle", "v": 60, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 15, "passedThrough": false, "nan": false, "pumpHp": 100, "pumpBroken": false, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "muscle", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 24, "passedThrough": false, "nan": false, "pumpHp": 100, "pumpBroken": false, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "muscle", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 24, "passedThrough": false, "nan": false, "pumpHp": 100, "pumpBroken": false, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "muscle", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 34, "passedThrough": false, "nan": false, "pumpHp": 88.4, "pumpBroken": false, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "muscle", "v": 140, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 34, "passedThrough": false, "nan": false, "pumpHp": 88.4, "pumpBroken": false, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "muscle", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 48, "passedThrough": false, "nan": false, "pumpHp": 64.8, "pumpBroken": false, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "muscle", "v": 200, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 48, "passedThrough": false, "nan": false, "pumpHp": 64.8, "pumpBroken": false, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "muscle", "v": 255, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 63, "passedThrough": false, "nan": false, "pumpHp": 35.2, "pumpBroken": false, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "muscle", "v": 255, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 63, "passedThrough": false, "nan": false, "pumpHp": 35.2, "pumpBroken": false, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "muscle", "v": 400, "boost": true, "dmg": 27, "minGap": 0, "reboundSpeed": 643, "passedThrough": false, "nan": false, "pumpHp": 0, "pumpBroken": true, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "muscle", "v": 400, "boost": true, "dmg": 27, "minGap": 0, "reboundSpeed": 643, "passedThrough": false, "nan": false, "pumpHp": 0, "pumpBroken": true, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "hearse", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "hearse", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "hearse", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "hearse", "v": 100, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "hearse", "v": 140, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 106, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "hearse", "v": 140, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "hearse", "v": 200, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 152, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "hearse", "v": 200, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 151, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "hearse", "v": 215, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 168, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "hearse", "v": 215, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 169, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pallet", "car": "hearse", "v": 400, "boost": true, "dmg": 2, "minGap": 0, "reboundSpeed": 293, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "pallet", "car": "hearse", "v": 400, "boost": true, "dmg": 2, "minGap": 0, "reboundSpeed": 291, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "hearse", "v": 60, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "hearse", "v": 60, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "hearse", "v": 100, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "hearse", "v": 100, "boost": false, "dmg": 1, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "hearse", "v": 140, "boost": false, "dmg": 3, "minGap": 0, "reboundSpeed": 106, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "hearse", "v": 140, "boost": false, "dmg": 3, "minGap": -0.0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "hearse", "v": 200, "boost": false, "dmg": 3, "minGap": 0, "reboundSpeed": 152, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "hearse", "v": 200, "boost": false, "dmg": 3, "minGap": 0, "reboundSpeed": 153, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "hearse", "v": 215, "boost": false, "dmg": 3, "minGap": 0, "reboundSpeed": 167, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "hearse", "v": 215, "boost": false, "dmg": 3, "minGap": 0, "reboundSpeed": 169, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tower", "car": "hearse", "v": 400, "boost": true, "dmg": 5, "minGap": 0, "reboundSpeed": 289, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tower", "car": "hearse", "v": 400, "boost": true, "dmg": 5, "minGap": 0, "reboundSpeed": 294, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "hearse", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "hearse", "v": 60, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "hearse", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "hearse", "v": 100, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "hearse", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "hearse", "v": 140, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "hearse", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 153, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "hearse", "v": 200, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 152, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "hearse", "v": 215, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 166, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "hearse", "v": 215, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 167, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "tire", "car": "hearse", "v": 400, "boost": true, "dmg": 0, "minGap": 0, "reboundSpeed": 294, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "tire", "car": "hearse", "v": 400, "boost": true, "dmg": 0, "minGap": -0.0, "reboundSpeed": 295, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "hearse", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 17, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "hearse", "v": 60, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 17, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "hearse", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 28, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "hearse", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 28, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "hearse", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 40, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "hearse", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 40, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "hearse", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 57, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "hearse", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 57, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "hearse", "v": 215, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 62, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "hearse", "v": 215, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 62, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "hay", "car": "hearse", "v": 400, "boost": true, "dmg": 0, "minGap": 0, "reboundSpeed": 109, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "hay", "car": "hearse", "v": 400, "boost": true, "dmg": 0, "minGap": 0, "reboundSpeed": 109, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "hearse", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "hearse", "v": 60, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 82, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "hearse", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "hearse", "v": 100, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 81, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "hearse", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "hearse", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 107, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "hearse", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 152, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "hearse", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 153, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "hearse", "v": 215, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 169, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "hearse", "v": 215, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 169, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "rt", "car": "hearse", "v": 400, "boost": true, "dmg": 0, "minGap": 0, "reboundSpeed": 295, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0}
+CRASH {"kind": "rt", "car": "hearse", "v": 400, "boost": true, "dmg": 0, "minGap": -0.0, "reboundSpeed": 289, "passedThrough": false, "nan": false, "pumpHp": null, "pumpBroken": null, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "hearse", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 15, "passedThrough": false, "nan": false, "pumpHp": 100, "pumpBroken": false, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "hearse", "v": 60, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 15, "passedThrough": false, "nan": false, "pumpHp": 100, "pumpBroken": false, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "hearse", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 24, "passedThrough": false, "nan": false, "pumpHp": 100, "pumpBroken": false, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "hearse", "v": 100, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 24, "passedThrough": false, "nan": false, "pumpHp": 100, "pumpBroken": false, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "hearse", "v": 140, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 34, "passedThrough": false, "nan": false, "pumpHp": 88.4, "pumpBroken": false, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "hearse", "v": 140, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 34, "passedThrough": false, "nan": false, "pumpHp": 88.4, "pumpBroken": false, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "hearse", "v": 200, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 48, "passedThrough": false, "nan": false, "pumpHp": 64.8, "pumpBroken": false, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "hearse", "v": 200, "boost": false, "dmg": 0, "minGap": -0.0, "reboundSpeed": 48, "passedThrough": false, "nan": false, "pumpHp": 64.8, "pumpBroken": false, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "hearse", "v": 215, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 54, "passedThrough": false, "nan": false, "pumpHp": 53.1, "pumpBroken": false, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "hearse", "v": 215, "boost": false, "dmg": 0, "minGap": 0, "reboundSpeed": 54, "passedThrough": false, "nan": false, "pumpHp": 53.1, "pumpBroken": false, "stun": 0, "ang": 0.8}
+CRASH {"kind": "pump", "car": "hearse", "v": 400, "boost": true, "dmg": 24.3, "minGap": 0, "reboundSpeed": 637, "passedThrough": false, "nan": false, "pumpHp": 0, "pumpBroken": true, "stun": 0, "ang": 0}
+CRASH {"kind": "pump", "car": "hearse", "v": 400, "boost": true, "dmg": 24.3, "minGap": 0, "reboundSpeed": 637, "passedThrough": false, "nan": false, "pumpHp": 0, "pumpBroken": true, "stun": 0, "ang": 0.8}
+TUNNEL {"target": "rt", "v": 300, "inside": 0, "maxPen": 0, "through": false, "end": [924, 681], "z": 0, "nan": false}
+TUNNEL {"target": "rt", "v": 600, "inside": 0, "maxPen": 0, "through": false, "end": [842, 680], "z": 0, "nan": false}
+TUNNEL {"target": "rt", "v": 900, "inside": 0, "maxPen": 0, "through": false, "end": [725, 684], "z": 0, "nan": false}
+TUNNEL {"target": "rt", "v": 1200, "inside": 0, "maxPen": 0, "through": false, "end": [566, 742], "z": 0, "nan": false}
+TUNNEL {"target": "rt", "v": 1600, "inside": 0, "maxPen": 0, "through": false, "end": [374, 744], "z": 0, "nan": false}
+TUNNEL {"target": "hay", "v": 300, "inside": 0, "maxPen": 0, "through": false, "end": [932, 680], "z": 0, "nan": false}
+TUNNEL {"target": "hay", "v": 600, "inside": 0, "maxPen": 0, "through": false, "end": [901, 680], "z": 0, "nan": false}
+TUNNEL {"target": "hay", "v": 900, "inside": 0, "maxPen": 0, "through": false, "end": [854, 680], "z": 0, "nan": false}
+TUNNEL {"target": "hay", "v": 1200, "inside": 0, "maxPen": 0, "through": false, "end": [799, 680], "z": 0, "nan": false}
+TUNNEL {"target": "hay", "v": 1600, "inside": 0, "maxPen": 0, "through": false, "end": [700, 680], "z": 0, "nan": false}
+TUNNEL {"target": "ramp", "v": 300, "inside": 0, "maxPen": 0, "through": false, "end": [901, 700], "z": 0, "nan": false}
+TUNNEL {"target": "ramp", "v": 600, "inside": 0, "maxPen": 0, "through": false, "end": [851, 700], "z": 0, "nan": false}
+TUNNEL {"target": "ramp", "v": 900, "inside": 0, "maxPen": 0, "through": false, "end": [781, 700], "z": 0, "nan": false}
+TUNNEL {"target": "ramp", "v": 1200, "inside": 0, "maxPen": 0, "through": false, "end": [690, 700], "z": 0, "nan": false}
+TUNNEL {"target": "ramp", "v": 1600, "inside": 0, "maxPen": 0, "through": false, "end": [576, 700], "z": 0, "nan": false}
+TUNNEL {"target": "wall", "v": 300, "inside": 0, "maxPen": 0, "through": false, "end": [1883, 682], "z": 0, "nan": false}
+TUNNEL {"target": "wall", "v": 600, "inside": 0, "maxPen": 0, "through": false, "end": [1796, 676], "z": 0, "nan": false}
+TUNNEL {"target": "wall", "v": 900, "inside": 0, "maxPen": 0, "through": false, "end": [1686, 644], "z": 0, "nan": false}
+TUNNEL {"target": "wall", "v": 1200, "inside": 0, "maxPen": 0, "through": false, "end": [1499, 602], "z": 0, "nan": false}
+TUNNEL {"target": "wall", "v": 1600, "inside": 0, "maxPen": 0, "through": false, "end": [1262, 658], "z": 0, "nan": false}
+TUNNEL {"target": "car", "v": 300, "inside": 0, "maxPen": 0, "through": false, "end": [986, 680], "z": 0, "nan": false}
+TUNNEL {"target": "car", "v": 600, "inside": 0, "maxPen": 0, "through": false, "end": [1033, 680], "z": 0, "nan": false}
+TUNNEL {"target": "car", "v": 900, "inside": 0, "maxPen": 0, "through": false, "end": [1100, 680], "z": 0, "nan": false}
+TUNNEL {"target": "car", "v": 1200, "inside": 0, "maxPen": 0, "through": false, "end": [1143, 681], "z": 0, "nan": false}
+TUNNEL {"target": "car", "v": 1600, "inside": 0, "maxPen": 0, "through": false, "end": [1191, 692], "z": 0, "nan": false}
+TUNNEL {"target": "pump", "v": 300, "inside": 0, "maxPen": 0, "through": false, "end": [944, 680], "z": 0, "nan": false}
+TUNNEL {"target": "pump", "v": 600, "inside": 0, "maxPen": 0, "through": false, "end": [917, 680], "z": 0, "nan": false}
+TUNNEL {"target": "pump", "v": 900, "inside": 0, "maxPen": 0, "through": false, "end": [883, 680], "z": 0, "nan": false}
+TUNNEL {"target": "pump", "v": 1200, "inside": 0, "maxPen": 0, "through": false, "end": [828, 680], "z": 0, "nan": false}
+TUNNEL {"target": "pump", "v": 1600, "inside": 0, "maxPen": 0, "through": false, "end": [743, 680], "z": 0, "nan": false}
+OIL {"car": "hatch", "steer": "none", "boost": false, "v": 220, "slipSec": 1.03, "maxYawDegPerSec": 149, "headingChangeDeg": 154, "minSpeedOnOil": 284, "recoverSec": null, "endHeadingDeg": 154, "end": [683, 1106]}
+OIL {"car": "hatch", "steer": "counter", "boost": false, "v": 220, "slipSec": 1.07, "maxYawDegPerSec": 260, "headingChangeDeg": -2, "minSpeedOnOil": 284, "recoverSec": 0, "endHeadingDeg": -54, "end": [1864, 655]}
+OIL {"car": "hatch", "steer": "into", "boost": false, "v": 220, "slipSec": 0, "maxYawDegPerSec": 0, "headingChangeDeg": null, "minSpeedOnOil": 1000000000, "recoverSec": null, "endHeadingDeg": -106, "end": [823, 803]}
+OIL {"car": "hatch", "steer": "none", "boost": true, "v": 220, "slipSec": 0.97, "maxYawDegPerSec": 149, "headingChangeDeg": 144, "minSpeedOnOil": 426, "recoverSec": null, "endHeadingDeg": 144, "end": [871, 1301]}
+OIL {"car": "hatch", "steer": "counter", "boost": true, "v": 220, "slipSec": 0.97, "maxYawDegPerSec": 260, "headingChangeDeg": -1, "minSpeedOnOil": 426, "recoverSec": 0, "endHeadingDeg": 1, "end": [1870, 660]}
+OIL {"car": "muscle", "steer": "none", "boost": false, "v": 220, "slipSec": 1.07, "maxYawDegPerSec": 149, "headingChangeDeg": 159, "minSpeedOnOil": 254, "recoverSec": null, "endHeadingDeg": 159, "end": [751, 1007]}
+OIL {"car": "muscle", "steer": "counter", "boost": false, "v": 220, "slipSec": 1.1, "maxYawDegPerSec": 200, "headingChangeDeg": 1, "minSpeedOnOil": 254, "recoverSec": 0, "endHeadingDeg": 97, "end": [1867, 675]}
+OIL {"car": "muscle", "steer": "into", "boost": false, "v": 220, "slipSec": 0, "maxYawDegPerSec": 0, "headingChangeDeg": null, "minSpeedOnOil": 1000000000, "recoverSec": null, "endHeadingDeg": 111, "end": [936, 777]}
+OIL {"car": "muscle", "steer": "none", "boost": true, "v": 220, "slipSec": 0.97, "maxYawDegPerSec": 149, "headingChangeDeg": 144, "minSpeedOnOil": 381, "recoverSec": null, "endHeadingDeg": 144, "end": [940, 1224]}
+OIL {"car": "muscle", "steer": "counter", "boost": true, "v": 220, "slipSec": 0.97, "maxYawDegPerSec": 200, "headingChangeDeg": -4, "minSpeedOnOil": 381, "recoverSec": 0, "endHeadingDeg": -5, "end": [1829, 634]}
+OIL {"car": "hearse", "steer": "none", "boost": false, "v": 200, "slipSec": 1.17, "maxYawDegPerSec": 149, "headingChangeDeg": 174, "minSpeedOnOil": 214, "recoverSec": null, "endHeadingDeg": 174, "end": [853, 836]}
+OIL {"car": "hearse", "steer": "counter", "boost": false, "v": 200, "slipSec": 1.2, "maxYawDegPerSec": 164, "headingChangeDeg": -1, "minSpeedOnOil": 214, "recoverSec": 0, "endHeadingDeg": -1, "end": [1892, 659]}
+OIL {"car": "hearse", "steer": "into", "boost": false, "v": 200, "slipSec": 0, "maxYawDegPerSec": 0, "headingChangeDeg": null, "minSpeedOnOil": 1000000000, "recoverSec": null, "endHeadingDeg": 25, "end": [874, 726]}
+OIL {"car": "hearse", "steer": "none", "boost": true, "v": 200, "slipSec": 1.03, "maxYawDegPerSec": 149, "headingChangeDeg": -154, "minSpeedOnOil": 321, "recoverSec": null, "endHeadingDeg": -154, "end": [1025, 340]}
+OIL {"car": "hearse", "steer": "counter", "boost": true, "v": 200, "slipSec": 1.03, "maxYawDegPerSec": 164, "headingChangeDeg": -3, "minSpeedOnOil": 321, "recoverSec": 0, "endHeadingDeg": -5, "end": [1871, 645]}
+OILENEMY [{"type": "rust", "spd": 120, "oilFrames": 3, "maxYawDegPerSec": 110, "headingChangeDeg": null, "reachedPlayer": false}, {"type": "spit", "spd": 108, "oilFrames": 0, "maxYawDegPerSec": 0, "headingChangeDeg": null, "reachedPlayer": false}, {"type": "thief", "spd": 128, "oilFrames": 8, "maxYawDegPerSec": 117, "headingChangeDeg": null, "reachedPlayer": false}]
+GEN {"layouts": 2000, "oil": 4091, "oilOnPad": 0, "oilOnRamp": 0, "oilOnHand": 0, "oilInCrane": 0, "oilOnObs": 0, "oilOverlap": 0, "oilCount": {"0": 3, "1": 39, "2": 1822, "3": 136}, "ramps": {"0": 729, "1": 1146, "2": 125}, "obsOnHand": 0, "obsInCrane": 0, "conesInObs": 0, "conesOnOil": 0, "conesInCrane": 29, "conesOnHand": 0, "conesOutside": 0, "conesOnRamp": 0, "obsInCraneByKind": {}, "padsInCrane": 0, "padsOnHand": 0, "padsNearObs": 0, "padsOnOil": 0, "padCount": {"2": 55, "3": 1945}, "obsKinds": {"tower": 2000, "pallet": 10000, "tire": 8433, "hay": 11919, "rt": 22336}, "towerMoves": 0, "obsOverlap": 0, "rampLandingOutside": 0, "rampLaunchToWallMin": 380, "narrowGaps": 0, "hayRows": 0, "spawnOnOil": 0, "spawnSamples": 0, "spawnInObs": 0, "spawnInPumpPost": 0}
+PUMP {"car": "hatch", "v": 60, "boost": false, "hitsToBreak": null, "dmgPerHit": 0, "hits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+PUMP {"car": "hatch", "v": 100, "boost": false, "hitsToBreak": null, "dmgPerHit": 0, "hits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+PUMP {"car": "hatch", "v": 115, "boost": false, "hitsToBreak": null, "dmgPerHit": 0.7, "hits": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7]}
+PUMP {"car": "hatch", "v": 150, "boost": false, "hitsToBreak": 8, "dmgPerHit": 14, "hits": [14, 14, 14, 14, 14, 14, 14, 1.9]}
+PUMP {"car": "hatch", "v": 200, "boost": false, "hitsToBreak": 3, "dmgPerHit": 37.8, "hits": [37.8, 37.8, 24.4]}
+PUMP {"car": "hatch", "v": 285, "boost": false, "hitsToBreak": 2, "dmgPerHit": 71.2, "hits": [71.2, 28.8]}
+PUMP {"car": "hatch", "v": 380, "boost": true, "hitsToBreak": 1, "dmgPerHit": 100, "hits": [100]}
+PUMP {"car": "muscle", "v": 60, "boost": false, "hitsToBreak": null, "dmgPerHit": 0, "hits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+PUMP {"car": "muscle", "v": 100, "boost": false, "hitsToBreak": null, "dmgPerHit": 0, "hits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+PUMP {"car": "muscle", "v": 115, "boost": false, "hitsToBreak": null, "dmgPerHit": 0.7, "hits": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7]}
+PUMP {"car": "muscle", "v": 150, "boost": false, "hitsToBreak": 7, "dmgPerHit": 16, "hits": [16, 16, 16, 16, 16, 16, 4.2]}
+PUMP {"car": "muscle", "v": 200, "boost": false, "hitsToBreak": 3, "dmgPerHit": 37.8, "hits": [37.8, 37.8, 24.4]}
+PUMP {"car": "muscle", "v": 255, "boost": false, "hitsToBreak": 2, "dmgPerHit": 61.8, "hits": [61.8, 38.2]}
+PUMP {"car": "muscle", "v": 380, "boost": true, "hitsToBreak": 1, "dmgPerHit": 100, "hits": [100]}
+PUMP {"car": "hearse", "v": 60, "boost": false, "hitsToBreak": null, "dmgPerHit": 0, "hits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+PUMP {"car": "hearse", "v": 100, "boost": false, "hitsToBreak": null, "dmgPerHit": 0, "hits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+PUMP {"car": "hearse", "v": 115, "boost": false, "hitsToBreak": null, "dmgPerHit": 0.7, "hits": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7]}
+PUMP {"car": "hearse", "v": 150, "boost": false, "hitsToBreak": 8, "dmgPerHit": 14, "hits": [14, 14, 14, 14, 14, 14, 14, 1.9]}
+PUMP {"car": "hearse", "v": 200, "boost": false, "hitsToBreak": 3, "dmgPerHit": 35.2, "hits": [35.2, 35.2, 29.6]}
+PUMP {"car": "hearse", "v": 215, "boost": false, "hitsToBreak": 3, "dmgPerHit": 41.5, "hits": [41.5, 41.5, 16.9]}
+PUMP {"car": "hearse", "v": 380, "boost": true, "hitsToBreak": 1, "dmgPerHit": 100, "hits": [100]}
+BLAST {"enemies": [{"d": 60, "dmg": 78, "kick": 541}, {"d": 100, "dmg": 70, "kick": 441}, {"d": 150, "dmg": 60, "kick": 431}, {"d": 200, "dmg": 50, "kick": 356}, {"d": 250, "dmg": 40, "kick": 246}, {"d": 290, "dmg": 32, "kick": 217}, {"d": 320, "dmg": 0, "kick": 0}], "enemyRams": [{"type": "rust", "v": 150, "rams": 6, "pumpHp": 100, "broken": false}, {"type": "rust", "v": 400, "rams": 6, "pumpHp": 100, "broken": false}, {"type": "thief", "v": 300, "rams": 6, "pumpHp": 100, "broken": false}, {"type": "spit", "v": 250, "rams": 6, "pumpHp": 100, "broken": false}], "player": {"broken": true, "dist": 39, "dmg": 27, "kick": 724, "slideT": 0.6}, "wreck": {"broken": true, "empty": true, "fuelGainOnPad": 0, "debris": 7}}

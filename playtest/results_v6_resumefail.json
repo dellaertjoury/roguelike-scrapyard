@@ -1,0 +1,24 @@
+{
+ "afterFail": {
+  "state": "shop",
+  "save": false,
+  "contVisible": true,
+  "menuVisible": true,
+  "shopVisible": false,
+  "P": true,
+  "carsLocked": true
+ },
+ "secondContinueClick": {
+  "state": "shop",
+  "contVisible": true
+ },
+ "carClick": {
+  "state": "play",
+  "car": "hatch",
+  "wave": 1
+ },
+ "errs": [
+  "[.WebGL-0x14dc00c56a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "saved run could not be loaded Error: boom (test)\n    at M.G.on.shop (eval at evaluate (:311:30), <anonymous>:1:77)\n    at resumeRun (http://localhost:8783/src/game.js:282:52)\n    at http://localhost:8783/src/main.js:26:26\n    at HTMLDivElement.<anonymous> (http://localhost:8783/src/ui.js:236:41)"
+ ]
+}

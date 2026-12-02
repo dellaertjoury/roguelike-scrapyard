@@ -1,0 +1,47 @@
+{"lap": 2, "mode": "wander", "frames": 2700, "enemyFrames": 23594, "maxCount": 10, "towardP_pct": 89.4, "towardP_far_pct": 91.6, "outside": 0, "inObsFrames": 0, "deepObsFrames": 0, "inRampBodyFrames": 0, "overlapEnemyPairs": 0, "nan": 0, "revPct": 0.2, "pinTriggers": 0, "stuckTriggers": 3, "stuckEpisodes": 1, "stuckLongest": [{"frames": 93, "t": "rust", "x": 858, "y": 377, "d": 650}], "cornerEpisodes": 0, "cornerLongest": [], "jumps": 0, "eligibleFollowers": 0, "followed": 0, "enemyAirFrames": 0, "top": {"playerTopStat": 255, "enemySpd": ["thief:127", "rust:119"]}, "examples": [], "playerMeanSpeed": null}
+{"lap": 4, "mode": "wander", "frames": 2700, "enemyFrames": 45197, "maxCount": 18, "towardP_pct": 69.6, "towardP_far_pct": 88.1, "outside": 0, "inObsFrames": 0, "deepObsFrames": 0, "inRampBodyFrames": 0, "overlapEnemyPairs": 0, "nan": 0, "revPct": 1, "pinTriggers": 6, "stuckTriggers": 10, "stuckEpisodes": 3, "stuckLongest": [{"frames": 97, "t": "spit", "x": 379, "y": 821, "d": 328}, {"frames": 95, "t": "spit", "x": 353, "y": 769, "d": 273}, {"frames": 92, "t": "spit", "x": 399, "y": 797, "d": 147}], "cornerEpisodes": 0, "cornerLongest": [], "jumps": 0, "eligibleFollowers": 0, "followed": 0, "enemyAirFrames": 0, "top": {"playerTopStat": 255, "enemySpd": ["spit:109", "rust:121"]}, "examples": [], "playerMeanSpeed": null}
+{"lap": 8, "mode": "wander", "frames": 2700, "enemyFrames": 86953, "maxCount": 34, "towardP_pct": 68.4, "towardP_far_pct": 75.6, "outside": 0, "inObsFrames": 0, "deepObsFrames": 0, "inRampBodyFrames": 0, "overlapEnemyPairs": 30, "nan": 0, "revPct": 0.3, "pinTriggers": 0, "stuckTriggers": 10, "stuckEpisodes": 3, "stuckLongest": [{"frames": 110, "t": "spit", "x": 1255, "y": 883, "d": 415}, {"frames": 99, "t": "spit", "x": 1478, "y": 536, "d": 366}, {"frames": 97, "t": "spit", "x": 1449, "y": 543, "d": 188}], "cornerEpisodes": 0, "cornerLongest": [], "jumps": 2, "eligibleFollowers": 13, "followed": 2, "enemyAirFrames": 156, "top": {"playerTopStat": 255, "enemySpd": ["spit:113", "thief:133", "rust:125"]}, "examples": [], "playerMeanSpeed": null}
+{"lap": 12, "mode": "wander", "frames": 2700, "enemyFrames": 127115, "maxCount": 50, "towardP_pct": 66.7, "towardP_far_pct": 92.4, "outside": 0, "inObsFrames": 0, "deepObsFrames": 0, "inRampBodyFrames": 0, "overlapEnemyPairs": 15938, "nan": 0, "revPct": 1.1, "pinTriggers": 15, "stuckTriggers": 34, "stuckEpisodes": 21, "stuckLongest": [{"frames": 227, "t": "spit", "x": 1746, "y": 1276, "d": 177}, {"frames": 156, "t": "spit", "x": 1797, "y": 1309, "d": 118}, {"frames": 148, "t": "spit", "x": 1737, "y": 1309, "d": 187}, {"frames": 140, "t": "spit", "x": 1731, "y": 1279, "d": 170}, {"frames": 135, "t": "spit", "x": 1767, "y": 1279, "d": 171}], "cornerEpisodes": 29, "cornerLongest": [{"frames": 228, "t": "thief"}, {"frames": 184, "t": "spit", "open": true}, {"frames": 169, "t": "rust"}], "jumps": 0, "eligibleFollowers": 0, "followed": 0, "enemyAirFrames": 0, "top": {"playerTopStat": 255, "enemySpd": ["spit:117", "thief:137", "rust:130"]}, "examples": [], "playerMeanSpeed": null}
+{"lap": 15, "mode": "wander", "frames": 2700, "enemyFrames": 160889, "maxCount": 62, "towardP_pct": 75, "towardP_far_pct": 86.7, "outside": 0, "inObsFrames": 0, "deepObsFrames": 0, "inRampBodyFrames": 0, "overlapEnemyPairs": 6783, "nan": 0, "revPct": 0.6, "pinTriggers": 9, "stuckTriggers": 29, "stuckEpisodes": 8, "stuckLongest": [{"frames": 130, "t": "spit", "x": 777, "y": 402, "d": 434}, {"frames": 124, "t": "spit", "x": 1800, "y": 1289, "d": 182}, {"frames": 112, "t": "spit", "x": 1819, "y": 546, "d": 254}, {"frames": 100, "t": "rust", "x": 178, "y": 794, "d": 237}, {"frames": 96, "t": "rust", "x": 680, "y": 404, "d": 119}], "cornerEpisodes": 7, "cornerLongest": [{"frames": 195, "t": "spit"}, {"frames": 126, "t": "spit"}, {"frames": 119, "t": "spit"}], "jumps": 1, "eligibleFollowers": 12, "followed": 5, "enemyAirFrames": 140, "top": {"playerTopStat": 255, "enemySpd": ["spit:117", "rust:130", "thief:138"]}, "examples": [], "playerMeanSpeed": null}
+Traceback (most recent call last):
+  File "/home/claude/roguelike-scrapyard/playtest/v6_ai.py", line 94, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/claude/roguelike-scrapyard/playtest/v6_ai.py", line 88, in main
+    r = await g.ev(AI, {'lap': lap, 'frames': 2700, 'mode': mode, 'seed': 1})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/roguelike-scrapyard/playtest/harness.py", line 45, in ev
+    return await self.page.evaluate(js, arg) if arg is not None else await self.page.evaluate(js)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/playwright/async_api/_generated.py", line 9421, in evaluate
+    await self._impl_obj.evaluate(
+        expression=expression, arg=mapping.to_impl(arg)
+    )
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_page.py", line 478, in evaluate
+    return await self._main_frame.evaluate(expression, arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 346, in evaluate
+    await self._channel.send(
+    ...<6 lines>...
+    )
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.evaluate: TypeError: Cannot read properties of undefined (reading 'x')
+    at eval (eval at evaluate (:311:30), <anonymous>:18:38)
+    at UtilityScript.evaluate (<anonymous>:318:18)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)

@@ -1,0 +1,484 @@
+{
+ "runs": [
+  {
+   "car": 0,
+   "lap": 5,
+   "elite": "harvester",
+   "moves": 3,
+   "bladeBites": 0,
+   "hooks": 0,
+   "hookAirborne": 0,
+   "slams": 0,
+   "slamOutside": 0,
+   "slamInObs": 0,
+   "eliteDmg": 314,
+   "killedAt": 21.6,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 0.8,
+   "maxStuck": 0.4,
+   "lapSec": 24.4
+  },
+  {
+   "car": 0,
+   "lap": 5,
+   "elite": "harvester",
+   "moves": 2,
+   "bladeBites": 1,
+   "hooks": 0,
+   "hookAirborne": 0,
+   "slams": 0,
+   "slamOutside": 0,
+   "slamInObs": 0,
+   "eliteDmg": 56,
+   "killedAt": 27.6,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 0,
+   "maxStuck": 0,
+   "lapSec": 30.4
+  },
+  {
+   "car": 1,
+   "lap": 5,
+   "elite": "harvester",
+   "moves": 6,
+   "bladeBites": 0,
+   "hooks": 0,
+   "hookAirborne": 0,
+   "slams": 0,
+   "slamOutside": 0,
+   "slamInObs": 0,
+   "eliteDmg": 954,
+   "killedAt": 41.7,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 3.2,
+   "maxStuck": 0.8,
+   "lapSec": 44.5
+  },
+  {
+   "car": 1,
+   "lap": 5,
+   "elite": "harvester",
+   "moves": 2,
+   "bladeBites": 1,
+   "hooks": 0,
+   "hookAirborne": 0,
+   "slams": 0,
+   "slamOutside": 0,
+   "slamInObs": 0,
+   "eliteDmg": 10,
+   "killedAt": 26.6,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 7.2,
+   "maxStuck": 6.3,
+   "lapSec": 29.4
+  },
+  {
+   "car": 2,
+   "lap": 5,
+   "elite": "harvester",
+   "moves": 2,
+   "bladeBites": 0,
+   "hooks": 0,
+   "hookAirborne": 0,
+   "slams": 0,
+   "slamOutside": 0,
+   "slamInObs": 0,
+   "eliteDmg": 242,
+   "killedAt": 28.5,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 0.2,
+   "maxStuck": 0.1,
+   "lapSec": 31.3
+  },
+  {
+   "car": 2,
+   "lap": 5,
+   "elite": "harvester",
+   "moves": 5,
+   "bladeBites": 1,
+   "hooks": 0,
+   "hookAirborne": 0,
+   "slams": 0,
+   "slamOutside": 0,
+   "slamInObs": 0,
+   "eliteDmg": 596,
+   "killedAt": 50.5,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 3.9,
+   "maxStuck": 1.8,
+   "lapSec": 53.3
+  },
+  {
+   "car": 0,
+   "lap": 10,
+   "elite": "monster",
+   "moves": 2,
+   "bladeBites": 0,
+   "hooks": 0,
+   "hookAirborne": 0,
+   "slams": 2,
+   "slamOutside": 0,
+   "slamInObs": 0,
+   "eliteDmg": 43,
+   "killedAt": 25.8,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 0,
+   "maxStuck": 0,
+   "lapSec": 28.6
+  },
+  {
+   "car": 0,
+   "lap": 10,
+   "elite": "monster",
+   "moves": 2,
+   "bladeBites": 0,
+   "hooks": 0,
+   "hookAirborne": 0,
+   "slams": 2,
+   "slamOutside": 0,
+   "slamInObs": 1,
+   "eliteDmg": 72,
+   "killedAt": 25.4,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 0.1,
+   "maxStuck": 0.1,
+   "lapSec": 28.2
+  },
+  {
+   "car": 1,
+   "lap": 10,
+   "elite": "monster",
+   "moves": 4,
+   "bladeBites": 0,
+   "hooks": 0,
+   "hookAirborne": 0,
+   "slams": 4,
+   "slamOutside": 0,
+   "slamInObs": 0,
+   "eliteDmg": 322,
+   "killedAt": 22.6,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 0.1,
+   "maxStuck": 0,
+   "lapSec": 25.4
+  },
+  {
+   "car": 1,
+   "lap": 10,
+   "elite": "monster",
+   "moves": 10,
+   "bladeBites": 0,
+   "hooks": 0,
+   "hookAirborne": 0,
+   "slams": 10,
+   "slamOutside": 0,
+   "slamInObs": 1,
+   "eliteDmg": 864,
+   "killedAt": 57.9,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 2.3,
+   "maxStuck": 1.2,
+   "lapSec": 60.7
+  },
+  {
+   "car": 2,
+   "lap": 10,
+   "elite": "monster",
+   "moves": 1,
+   "bladeBites": 0,
+   "hooks": 0,
+   "hookAirborne": 0,
+   "slams": 1,
+   "slamOutside": 0,
+   "slamInObs": 1,
+   "eliteDmg": 43,
+   "killedAt": 23.7,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 0,
+   "maxStuck": 0,
+   "lapSec": 26.5
+  },
+  {
+   "car": 2,
+   "lap": 10,
+   "elite": "monster",
+   "moves": 9,
+   "bladeBites": 0,
+   "hooks": 0,
+   "hookAirborne": 0,
+   "slams": 9,
+   "slamOutside": 0,
+   "slamInObs": 2,
+   "eliteDmg": 685,
+   "killedAt": 49.7,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 0.4,
+   "maxStuck": 0.2,
+   "lapSec": 52.5
+  },
+  {
+   "car": 0,
+   "lap": 15,
+   "elite": "tow",
+   "moves": 3,
+   "bladeBites": 0,
+   "hooks": 0,
+   "hookAirborne": 0,
+   "slams": 0,
+   "slamOutside": 0,
+   "slamInObs": 0,
+   "eliteDmg": 425,
+   "killedAt": 21,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 0,
+   "maxStuck": 0,
+   "lapSec": 23.8
+  },
+  {
+   "car": 0,
+   "lap": 15,
+   "elite": "tow",
+   "moves": 3,
+   "bladeBites": 0,
+   "hooks": 1,
+   "hookAirborne": 0,
+   "slams": 0,
+   "slamOutside": 0,
+   "slamInObs": 0,
+   "eliteDmg": 214,
+   "killedAt": 33.6,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 0,
+   "maxStuck": 0,
+   "lapSec": 36.4
+  },
+  {
+   "car": 1,
+   "lap": 15,
+   "elite": "tow",
+   "moves": 3,
+   "bladeBites": 0,
+   "hooks": 0,
+   "hookAirborne": 0,
+   "slams": 0,
+   "slamOutside": 0,
+   "slamInObs": 0,
+   "eliteDmg": 214,
+   "killedAt": 21,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 1.3,
+   "maxStuck": 0.1,
+   "lapSec": 23.8
+  },
+  {
+   "car": 1,
+   "lap": 15,
+   "elite": "tow",
+   "moves": 2,
+   "bladeBites": 0,
+   "hooks": 2,
+   "hookAirborne": 0,
+   "slams": 0,
+   "slamOutside": 0,
+   "slamInObs": 0,
+   "eliteDmg": 201,
+   "killedAt": 21,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 0,
+   "maxStuck": 0,
+   "lapSec": 23.8
+  },
+  {
+   "car": 2,
+   "lap": 15,
+   "elite": "tow",
+   "moves": 4,
+   "bladeBites": 0,
+   "hooks": 3,
+   "hookAirborne": 0,
+   "slams": 0,
+   "slamOutside": 0,
+   "slamInObs": 0,
+   "eliteDmg": 357,
+   "killedAt": 23.1,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 0.5,
+   "maxStuck": 0.2,
+   "lapSec": 25.9
+  },
+  {
+   "car": 2,
+   "lap": 15,
+   "elite": "tow",
+   "moves": 2,
+   "bladeBites": 0,
+   "hooks": 0,
+   "hookAirborne": 0,
+   "slams": 0,
+   "slamOutside": 0,
+   "slamInObs": 0,
+   "eliteDmg": 68,
+   "killedAt": 25.6,
+   "nan": false,
+   "inObsFrames": 0,
+   "stuckSec": 0.1,
+   "maxStuck": 0.1,
+   "lapSec": 28.4
+  }
+ ],
+ "edge": {
+  "towAirborne": {
+   "framesHookedWhileAir": 0,
+   "hookState": "idle"
+  },
+  "towHookedThenAir": {
+   "hooked": true,
+   "stateAfter": "hooked",
+   "pulledSpeedGainInAir": 187
+  },
+  "towKilledWhileHooked": {
+   "dead": true,
+   "speedsAfter": [
+    16,
+    13,
+    11,
+    9,
+    8,
+    7
+   ]
+  },
+  "monsterSlams": [
+   {
+    "player": [
+     60,
+     680
+    ],
+    "target": null,
+    "landed": [
+     689,
+     691
+    ],
+    "outside": false,
+    "inObs": false
+   },
+   {
+    "player": [
+     1960,
+     680
+    ],
+    "target": null,
+    "landed": [
+     1240,
+     738
+    ],
+    "outside": false,
+    "inObs": false
+   },
+   {
+    "player": [
+     1000,
+     60
+    ],
+    "target": [
+     1023,
+     314
+    ],
+    "landed": [
+     1009,
+     315
+    ],
+    "outside": false,
+    "inObs": false
+   },
+   {
+    "player": [
+     1000,
+     1320
+    ],
+    "target": [
+     978,
+     1047
+    ],
+    "landed": [
+     979,
+     1041
+    ],
+    "outside": false,
+    "inObs": false
+   },
+   {
+    "player": [
+     60,
+     60
+    ],
+    "target": null,
+    "landed": [
+     714,
+     590
+    ],
+    "outside": false,
+    "inObs": false
+   },
+   {
+    "player": [
+     1960,
+     1320
+    ],
+    "target": null,
+    "landed": [
+     1231,
+     828
+    ],
+    "outside": false,
+    "inObs": false
+   }
+  ],
+  "monsterOnPile": {
+   "maxPen": 0,
+   "end": [
+    1175,
+    680
+   ]
+  },
+  "monsterKilledAir": {
+   "wasAir": true,
+   "gone": true,
+   "playerHit": false
+  },
+  "harvesterThroughHay": {
+   "maxBladeOut": 171,
+   "playerDmg": 0
+  },
+  "harvesterKilledMidMove": {
+   "sawWasOut": true,
+   "gone": true,
+   "playerHitAfter": false
+  },
+  "leftover": {
+   "wave": 6,
+   "enemies": 0,
+   "eliteDue": null,
+   "banner": null
+  }
+ },
+ "errs": [
+  "[.WebGL-0x136c001bda00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+ ]
+}

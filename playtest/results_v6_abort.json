@@ -1,0 +1,71 @@
+{
+ "seq": [
+  [
+   "click1",
+   {
+    "t": 1,
+    "sure": true,
+    "txt": "Zeker? Klik nog e keer",
+    "save": true,
+    "panelHidden": false
+   }
+  ],
+  [
+   "2.5s",
+   {
+    "t": 2530,
+    "sure": true,
+    "txt": "Zeker? Klik nog e keer",
+    "save": true,
+    "panelHidden": false
+   }
+  ],
+  [
+   "3.3s",
+   {
+    "t": 3517,
+    "sure": false,
+    "txt": "Run afbreken",
+    "save": true,
+    "panelHidden": false
+   }
+  ],
+  [
+   "click2",
+   {
+    "t": 3518,
+    "sure": true,
+    "txt": "Zeker? Klik nog e keer",
+    "save": true,
+    "panelHidden": false
+   }
+  ],
+  [
+   "1.5s later",
+   {
+    "t": 5392,
+    "sure": true,
+    "txt": "Zeker? Klik nog e keer",
+    "save": true,
+    "panelHidden": false
+   }
+  ],
+  [
+   "click3",
+   {
+    "t": 5395,
+    "sure": true,
+    "txt": "Zeker? Klik nog e keer",
+    "save": false,
+    "panelHidden": true
+   }
+  ]
+ ],
+ "carClick": {
+  "state": "play",
+  "car": "hearse"
+ },
+ "errs": [
+  "[.WebGL-0x21a40015d800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+ ]
+}

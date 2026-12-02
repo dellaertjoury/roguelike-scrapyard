@@ -1,0 +1,50 @@
+== 1920x1080
+  menu OV [] CLIP [] OFF []
+  menu_save OV [['#contPanel', '#contGo', 161, 48], ['#contPanel', '#contAbort', 146, 48]] CLIP [] OFF []
+  menu_abort OV [['#contPanel', '#contGo', 161, 48], ['#contPanel', '#contAbort', 215, 48]] CLIP [] OFF []
+  garage OV [['#cards', '#bpCanvas', 60, 497], ['#blueprint', '#bpCanvas', 795, 730], ['#build', '#bpCanvas', 59, 214], ['#lockHint', '#bpCanvas', 60, 19]] CLIP [] OFF []
+  lapstart OV [] CLIP [] OFF []
+  hud_busy OV [] CLIP [] OFF []
+  pause OV [['#pause', '#pGarage', 786, 48], ['#pause', '#pMenu', 786, 48], ['#pause', '#resume', 786, 48]] CLIP [] OFF []
+  over OV [['#over', '#again', 177, 48]] CLIP [] OFF []
+  cards [{"cls": "card t3 poor swap", "nmClip": false, "dClip": false, "off": false, "h": 103}, {"cls": "card locked poor", "nmClip": false, "dClip": false, "off": false, "h": 122}, {"cls": "card sold", "nmClip": false, "dClip": false, "off": false, "h": 103}, {"cls": "card poor swap", "nmClip": false, "dClip": false, "off": false, "h": 122}, {"cls": "card poor swap", "nmClip": false, "dClip": false, "off": false, "h": 122}] Page.hover: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("#cards .card[data-i=\"0\"]")
+  scroll {"scrollH": 1080, "clientH": 1080, "footPos": "relative", "footTop": 1017, "footBottom": 1080, "titlesOk": true, "title0": "Brede slicks: +15% grip, +8% beter droaien, per level", "chipTitles": ["Koepel (vaste): Dakmitraljeur Lv 1", "Tweede koepel: Kofferkoepel Lv 2", "Dak: Nafteradar Lv 3"], "afterScroll": {"scrollTop": 0, "buildBottom": 441, "footTop": 1017, "buildHiddenUnderFoot": false}}
+  errs ['[.WebGL-0x1ccc00162600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels']
+== 1366x768
+  menu OV [] CLIP [] OFF []
+  menu_save OV [['#contPanel', '#contGo', 161, 48], ['#contPanel', '#contAbort', 146, 48]] CLIP [] OFF []
+  menu_abort OV [['#contPanel', '#contGo', 161, 48], ['#contPanel', '#contAbort', 215, 48]] CLIP [] OFF []
+  garage OV [['#cards', '#bpCanvas', 41, 447], ['#blueprint', '#bpCanvas', 615, 447], ['#build', '#bpCanvas', 41, 189]] CLIP ['lv: "Lv 1" 22>17', 'lv: "Lv 2" 22>17', 'lv: "Lv 2" 22>19', 'sl: "VoorbarsjokKoeienvanger" 87>73', 'lv: "Lv 1" 22>18', 'sl: "AchterbarsjokMijnenlegger" 101>75', 'lv: "Lv 1" 22>16', 'lv: "Lv 2" 22>14', 'lv: "Lv 3" 22>18'] OFF []
+  lapstart OV [] CLIP [] OFF []
+  hud_busy OV [['#log', '#driftMtr', 76, 22]] CLIP [] OFF []
+  pause OV [['#pause', '#pGarage', 786, 48], ['#pause', '#pMenu', 786, 48], ['#pause', '#resume', 786, 48]] CLIP [] OFF []
+  over OV [['#over', '#again', 177, 48]] CLIP [] OFF []
+  cards [{"cls": "card t3 poor swap", "nmClip": false, "dClip": false, "off": false, "h": 111}, {"cls": "card locked poor", "nmClip": false, "dClip": false, "off": false, "h": 110}, {"cls": "card sold", "nmClip": false, "dClip": false, "off": false, "h": 110}, {"cls": "card poor swap", "nmClip": false, "dClip": false, "off": false, "h": 110}, {"cls": "card poor", "nmClip": false, "dClip": true, "off": false, "h": 110}] None
+  scroll {"scrollH": 768, "clientH": 768, "footPos": "relative", "footTop": 709, "footBottom": 768, "titlesOk": true, "title0": "V8 mee blower: +10% rapper, +13% beter optrekken, per level", "chipTitles": ["Koepel (vaste): Dakmitraljeur Lv 1", "Tweede koepel: Kofferkoepel Lv 2", "Dak: Nafteradar Lv 3"], "afterScroll": {"scrollTop": 0, "buildBottom": 397, "footTop": 709, "buildHiddenUnderFoot": false}}
+  errs ['[.WebGL-0xbb400161a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels']
+== 1280x720
+  menu OV [] CLIP [] OFF []
+  menu_save OV [['#contPanel', '#contGo', 161, 48], ['#contPanel', '#contAbort', 146, 48]] CLIP [] OFF []
+  menu_abort OV [['#contPanel', '#contGo', 161, 48], ['#contPanel', '#contAbort', 215, 48]] CLIP [] OFF []
+  garage OV [['#cards', '#reroll', 136, 25], ['#cards', '#repair', 67, 25], ['#cards', '#go', 135, 25], ['#cards', '#bpCanvas', 37, 405], ['#blueprint', '#bpCanvas', 572, 405], ['#build', '#bpCanvas', 38, 135]] CLIP ['lv: "Lv 1" 22>15', 'lv: "Lv 2" 22>15', 'lv: "Lv 3" 22>20', 'lv: "Lv 2" 22>17', 'sl: "VoorbarsjokKoeienvanger" 87>64', 'lv: "Lv 1" 22>16', 'chip on: "AchterbarsjokMijnenleggerLv 1Mijnenlegge" 141>137', 'sl: "AchterbarsjokMijnenlegger" 101>66', 'lv: "Lv 1" 22>14', 'lv: "Lv 2" 22>13', 'lv: "Lv 3" 22>16'] OFF []
+  lapstart OV [] CLIP [] OFF []
+  hud_busy OV [['#log', '#driftMtr', 76, 39]] CLIP [] OFF []
+  pause OV [['#pause', '#pGarage', 786, 48], ['#pause', '#pMenu', 786, 48], ['#pause', '#resume', 786, 48]] CLIP [] OFF []
+  over OV [['#over', '#again', 177, 48]] CLIP [] OFF []
+  cards [{"cls": "card t3 poor", "nmClip": false, "dClip": true, "off": false, "h": 128}, {"cls": "card t2 locked poor swap", "nmClip": false, "dClip": true, "off": false, "h": 146}, {"cls": "card sold", "nmClip": false, "dClip": true, "off": false, "h": 109}, {"cls": "card poor swap", "nmClip": false, "dClip": false, "off": false, "h": 109}, {"cls": "card poor swap", "nmClip": false, "dClip": false, "off": false, "h": 109}] None
+  scroll {"scrollH": 720, "clientH": 720, "footPos": "relative", "footTop": 667, "footBottom": 720, "titlesOk": true, "title0": "Dakmitraljeur: Sjiet vanzelf ip d'otto die 't dichtste es. Dubbele loop. 15 schade per kogel", "chipTitles": ["Koepel (vaste): Dakmitraljeur Lv 1", "Tweede koepel: Kofferkoepel Lv 2", "Dak: Nafteradar Lv 3"], "afterScroll": {"scrollTop": 0, "buildBottom": 343, "footTop": 667, "buildHiddenUnderFoot": false}}
+  errs ['[.WebGL-0xd04001bda00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels']
+== 390x844
+  menu OV [] CLIP [] OFF []
+  menu_save OV [['#contPanel', '#contGo', 160, 60], ['#contPanel', '#contAbort', 160, 60]] CLIP [] OFF ['#packs']
+  menu_abort OV [['#contPanel', '#contGo', 160, 60], ['#contPanel', '#contAbort', 160, 60]] CLIP [] OFF ['#packs']
+  garage OV [['#cards', '#reroll', 119, 44], ['#cards', '#repair', 151, 44], ['#cards', '#go', 112, 44], ['#blueprint', '#bpCanvas', 354, 239]] CLIP [] OFF ['#cards', '#build', '#lockHint', '#bpCanvas']
+  lapstart OV [['#log', '#banner', 225, 46], ['#log', '#touch', 226, 96], ['#hullPlate', '#touch', 172, 83], ['#scrapPlate', '#touch', 149, 77], ['#cluster', '#touch', 205, 142], ['#driftMtr', '#touch', 60, 235], ['#banner', '#touch', 359, 165], ['#touch', '#tPause', 48, 48]] CLIP [] OFF []
+  hud_busy OV [['#log', '#banner', 225, 62], ['#log', '#touch', 226, 112], ['#hullPlate', '#touch', 172, 83], ['#scrapPlate', '#touch', 160, 77], ['#cluster', '#touch', 205, 142], ['#driftMtr', '#touch', 60, 235], ['#banner', '#touch', 359, 165], ['#touch', '#tPause', 48, 48]] CLIP [] OFF []
+  pause OV [['#pause', '#pGarage', 354, 48], ['#pause', '#pMenu', 354, 48], ['#pause', '#resume', 354, 48]] CLIP [] OFF []
+  over OV [['#over', '#again', 177, 48]] CLIP [] OFF []
+  cards [{"cls": "card", "nmClip": false, "dClip": false, "off": false, "h": 141}, {"cls": "card t2 locked poor swap", "nmClip": false, "dClip": false, "off": true, "h": 159}, {"cls": "card sold", "nmClip": false, "dClip": false, "off": true, "h": 122}, {"cls": "card poor", "nmClip": false, "dClip": false, "off": true, "h": 141}, {"cls": "card poor swap", "nmClip": false, "dClip": false, "off": true, "h": 141}] None
+  scroll {"scrollH": 1757, "clientH": 844, "footPos": "fixed", "footTop": 727, "footBottom": 844, "titlesOk": true, "title0": "Slier-schorten: Slier-combo en ette goan 30% rapper omooge, per level", "chipTitles": ["Koepel (vaste): Dakmitraljeur Lv 1", "Tweede koepel: Kofferkoepel Lv 2", "Dak: Nafteradar Lv 3"], "afterScroll": {"scrollTop": 913, "buildBottom": 760, "footTop": 727, "buildHiddenUnderFoot": true}}
+  errs ['[.WebGL-0x25cc001bf200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels']

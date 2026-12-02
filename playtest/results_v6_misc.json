@@ -1,0 +1,853 @@
+{
+ "thief": [
+  {
+   "n": 1,
+   "lap": 2,
+   "mode": "parked",
+   "stolenTotal": 6,
+   "perThief": [
+    6
+   ],
+   "hooks": [
+    0
+   ],
+   "hoseOnAtEnd": 0,
+   "siphonFlag": false,
+   "hookedSiph": [],
+   "drops": [
+    2
+   ],
+   "maxHoses": 1,
+   "sameFrameHooks": 0,
+   "cap": 9
+  },
+  {
+   "n": 2,
+   "lap": 4,
+   "mode": "parked",
+   "stolenTotal": 9,
+   "perThief": [
+    6,
+    3
+   ],
+   "hooks": [
+    0,
+    5.53
+   ],
+   "hoseOnAtEnd": 1,
+   "siphonFlag": true,
+   "hookedSiph": [
+    3
+   ],
+   "drops": [
+    2
+   ],
+   "maxHoses": 1,
+   "sameFrameHooks": 0,
+   "cap": 9
+  },
+  {
+   "n": 4,
+   "lap": 8,
+   "mode": "parked",
+   "stolenTotal": 9,
+   "perThief": [
+    6,
+    3,
+    0,
+    0
+   ],
+   "hooks": [
+    0,
+    5.54
+   ],
+   "hoseOnAtEnd": 1,
+   "siphonFlag": true,
+   "hookedSiph": [
+    3
+   ],
+   "drops": [
+    2
+   ],
+   "maxHoses": 1,
+   "sameFrameHooks": 0,
+   "cap": 9
+  },
+  {
+   "n": 6,
+   "lap": 12,
+   "mode": "parked",
+   "stolenTotal": 9,
+   "perThief": [
+    6,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hooks": [
+    0,
+    5.53
+   ],
+   "hoseOnAtEnd": 1,
+   "siphonFlag": true,
+   "hookedSiph": [
+    3
+   ],
+   "drops": [
+    2
+   ],
+   "maxHoses": 1,
+   "sameFrameHooks": 0,
+   "cap": 9
+  },
+  {
+   "n": 4,
+   "lap": 8,
+   "mode": "circle",
+   "stolenTotal": 9,
+   "perThief": [
+    6,
+    3,
+    0,
+    0
+   ],
+   "hooks": [
+    0,
+    5.53
+   ],
+   "hoseOnAtEnd": 1,
+   "siphonFlag": true,
+   "hookedSiph": [
+    3
+   ],
+   "drops": [
+    2
+   ],
+   "maxHoses": 1,
+   "sameFrameHooks": 0,
+   "cap": 9
+  }
+ ],
+ "thiefKill": {
+  "siphBeforeKill": 2.1,
+  "hoseCdAtKill": 2.8,
+  "canL": 2.2,
+  "stolenAfterKill": 2.2,
+  "secondHookAfterSec": 2.8,
+  "stolenFinal": 2.2
+ },
+ "lethal": [
+  {
+   "src": "spawn lands on you",
+   "state": "dead",
+   "hp": 0
+  },
+  {
+   "src": "enemy bullet",
+   "state": "clear",
+   "hp": 21
+  },
+  {
+   "src": "rammed",
+   "state": "clear",
+   "hp": 21
+  },
+  {
+   "src": "tower/pallet crash",
+   "state": "dead",
+   "hp": 0
+  },
+  {
+   "src": "tower crash",
+   "state": "dead",
+   "hp": 0
+  },
+  {
+   "src": "crane",
+   "state": "clear",
+   "hp": 21
+  }
+ ],
+ "settle": [
+  {
+   "label": "wall",
+   "car": "hatch",
+   "maxPenObs": 0,
+   "maxPastWall": 29.3,
+   "playerJitterU": 0,
+   "end": [
+    1976,
+    680
+   ],
+   "nan": false
+  },
+  {
+   "label": "wall",
+   "car": "hearse",
+   "maxPenObs": 0,
+   "maxPastWall": 0,
+   "playerJitterU": 173.3,
+   "end": [
+    1758,
+    755
+   ],
+   "nan": false
+  },
+  {
+   "label": "tire",
+   "car": "hatch",
+   "maxPenObs": 20.61,
+   "maxPastWall": 0,
+   "playerJitterU": 0,
+   "end": [
+    1032,
+    683
+   ],
+   "nan": false
+  },
+  {
+   "label": "tire",
+   "car": "hearse",
+   "maxPenObs": 0,
+   "maxPastWall": 0,
+   "playerJitterU": 126.1,
+   "end": [
+    883,
+    566
+   ],
+   "nan": false
+  },
+  {
+   "label": "tower",
+   "car": "hatch",
+   "maxPenObs": 25.11,
+   "maxPastWall": 0,
+   "playerJitterU": 0,
+   "end": [
+    1031,
+    678
+   ],
+   "nan": false
+  },
+  {
+   "label": "tower",
+   "car": "hearse",
+   "maxPenObs": 0,
+   "maxPastWall": 0,
+   "playerJitterU": 48.9,
+   "end": [
+    954,
+    813
+   ],
+   "nan": false
+  },
+  {
+   "label": "pallet",
+   "car": "hatch",
+   "maxPenObs": 24.74,
+   "maxPastWall": 0,
+   "playerJitterU": 0,
+   "end": [
+    1031,
+    683
+   ],
+   "nan": false
+  },
+  {
+   "label": "pallet",
+   "car": "hearse",
+   "maxPenObs": 0,
+   "maxPastWall": 0,
+   "playerJitterU": 272.7,
+   "end": [
+    730,
+    902
+   ],
+   "nan": false
+  },
+  {
+   "label": "pit intro",
+   "ys": [
+    2039,
+    1934,
+    1829,
+    1724,
+    1619,
+    1514,
+    1413,
+    1318,
+    1227
+   ],
+   "jumped": false,
+   "handedOver": true
+  },
+  {
+   "label": "pit intro with a car at the gate",
+   "ys": [
+    2039,
+    1934,
+    1829,
+    1724,
+    1619,
+    1514,
+    1413,
+    1318,
+    1227
+   ],
+   "jumped": false,
+   "after": [
+    591,
+    1151
+   ],
+   "blocker": [
+    520,
+    1240
+   ],
+   "gap": 76
+  }
+ ],
+ "handover": [
+  {
+   "car": "hatch",
+   "top": 285,
+   "rows": [
+    {
+     "sp": 212,
+     "a": -15.8,
+     "slip": 62,
+     "x": 591,
+     "y": 1151,
+     "startT": 0,
+     "f": 90,
+     "after1_5s": {
+      "sp": 284,
+      "x": 909,
+      "y": 932,
+      "hp": true
+     }
+    },
+    {
+     "sp": 212,
+     "a": -15.8,
+     "slip": 62,
+     "x": 591,
+     "y": 1151,
+     "startT": 0,
+     "f": 90,
+     "after1_5s": {
+      "sp": 284,
+      "x": 909,
+      "y": 932,
+      "hp": true
+     }
+    }
+   ],
+   "spRange": [
+    212,
+    212
+   ],
+   "frames": [
+    90
+   ],
+   "lostHp": 0
+  },
+  {
+   "car": "muscle",
+   "top": 255,
+   "rows": [
+    {
+     "sp": 222,
+     "a": -15.8,
+     "slip": 64,
+     "x": 591,
+     "y": 1151,
+     "startT": 0,
+     "f": 90,
+     "after1_5s": {
+      "sp": 254,
+      "x": 869,
+      "y": 915,
+      "hp": true
+     }
+    },
+    {
+     "sp": 222,
+     "a": -15.8,
+     "slip": 64,
+     "x": 591,
+     "y": 1151,
+     "startT": 0,
+     "f": 90,
+     "after1_5s": {
+      "sp": 254,
+      "x": 869,
+      "y": 915,
+      "hp": true
+     }
+    }
+   ],
+   "spRange": [
+    222,
+    222
+   ],
+   "frames": [
+    90
+   ],
+   "lostHp": 0
+  },
+  {
+   "car": "hearse",
+   "top": 215,
+   "rows": [
+    {
+     "sp": 225,
+     "a": -15.8,
+     "slip": 65,
+     "x": 591,
+     "y": 1151,
+     "startT": 0,
+     "f": 90,
+     "after1_5s": {
+      "sp": 214,
+      "x": 822,
+      "y": 917,
+      "hp": true
+     }
+    },
+    {
+     "sp": 225,
+     "a": -15.8,
+     "slip": 65,
+     "x": 591,
+     "y": 1151,
+     "startT": 0,
+     "f": 90,
+     "after1_5s": {
+      "sp": 214,
+      "x": 822,
+      "y": 917,
+      "hp": true
+     }
+    }
+   ],
+   "spRange": [
+    225,
+    225
+   ],
+   "frames": [
+    90
+   ],
+   "lostHp": 0
+  }
+ ],
+ "scrapPop": {
+  "pile14": {
+   "popups": 1,
+   "finalText": [
+    "+42 schroot"
+   ],
+   "logLines": [
+    "Schroot opgeraapt: +42"
+   ]
+  },
+  "twoPiles": {
+   "logLines": [
+    "Schroot opgeraapt: +15"
+   ]
+  },
+  "interleaved": {
+   "logLines": [
+    "other message",
+    "Schroot opgeraapt: +3"
+   ]
+  }
+ },
+ "ftext": [
+  {
+   "t": "Test 20",
+   "fs": "28px"
+  },
+  {
+   "t": "12",
+   "fs": "18px"
+  }
+ ],
+ "thiefLaps": [
+  {
+   "car": 1,
+   "lap": 2,
+   "runs": [
+    {
+     "stolen": 0,
+     "maxH": 0,
+     "lapSec": 30,
+     "thieves": 0
+    },
+    {
+     "stolen": 0,
+     "maxH": 0,
+     "lapSec": 54.7,
+     "thieves": 0
+    },
+    {
+     "stolen": 2.7,
+     "maxH": 1,
+     "lapSec": 42.8,
+     "thieves": 0
+    },
+    {
+     "stolen": 0,
+     "maxH": 0,
+     "lapSec": 45.7,
+     "thieves": 0
+    }
+   ],
+   "meanStolen": 0.7,
+   "maxStolen": 2.7,
+   "meanLap": 43.3
+  },
+  {
+   "car": 1,
+   "lap": 3,
+   "runs": [
+    {
+     "stolen": 0,
+     "maxH": 0,
+     "lapSec": 29,
+     "thieves": 0
+    },
+    {
+     "stolen": 6,
+     "maxH": 1,
+     "lapSec": 44.3,
+     "thieves": 0
+    },
+    {
+     "stolen": 0.5,
+     "maxH": 1,
+     "lapSec": 29.7,
+     "thieves": 0
+    },
+    {
+     "stolen": 7.2,
+     "maxH": 1,
+     "lapSec": 54.8,
+     "thieves": 0
+    }
+   ],
+   "meanStolen": 3.4,
+   "maxStolen": 7.2,
+   "meanLap": 39.5
+  },
+  {
+   "car": 1,
+   "lap": 5,
+   "runs": [
+    {
+     "stolen": 9,
+     "maxH": 1,
+     "lapSec": 21,
+     "thieves": 0
+    },
+    {
+     "stolen": 4.3,
+     "maxH": 1,
+     "lapSec": 29.9,
+     "thieves": 0
+    },
+    {
+     "stolen": 0,
+     "maxH": 0,
+     "lapSec": 30,
+     "thieves": 0
+    },
+    {
+     "stolen": 9,
+     "maxH": 1,
+     "lapSec": 24.6,
+     "thieves": 0
+    }
+   ],
+   "meanStolen": 5.6,
+   "maxStolen": 9,
+   "meanLap": 26.4
+  },
+  {
+   "car": 1,
+   "lap": 8,
+   "runs": [
+    {
+     "stolen": 7.7,
+     "maxH": 1,
+     "lapSec": 21.5,
+     "thieves": 0
+    },
+    {
+     "stolen": 9,
+     "maxH": 1,
+     "lapSec": 34.7,
+     "thieves": 0
+    },
+    {
+     "stolen": 9,
+     "maxH": 1,
+     "lapSec": 21,
+     "thieves": 0
+    },
+    {
+     "stolen": 6,
+     "maxH": 1,
+     "lapSec": 23.8,
+     "thieves": 0
+    }
+   ],
+   "meanStolen": 7.9,
+   "maxStolen": 9,
+   "meanLap": 25.3
+  },
+  {
+   "car": 1,
+   "lap": 11,
+   "runs": [
+    {
+     "stolen": 9,
+     "maxH": 1,
+     "lapSec": 21,
+     "thieves": 0
+    },
+    {
+     "stolen": 9,
+     "maxH": 1,
+     "lapSec": 21,
+     "thieves": 0
+    },
+    {
+     "stolen": 1.5,
+     "maxH": 1,
+     "lapSec": 28.5,
+     "thieves": 0
+    },
+    {
+     "stolen": 0.5,
+     "maxH": 1,
+     "lapSec": 29.5,
+     "thieves": 0
+    }
+   ],
+   "meanStolen": 5,
+   "maxStolen": 9,
+   "meanLap": 25
+  },
+  {
+   "car": 1,
+   "lap": 14,
+   "runs": [
+    {
+     "stolen": 9,
+     "maxH": 1,
+     "lapSec": 56.6,
+     "thieves": 0
+    },
+    {
+     "stolen": 9,
+     "maxH": 1,
+     "lapSec": 50.8,
+     "thieves": 0
+    },
+    {
+     "stolen": 9,
+     "maxH": 1,
+     "lapSec": 47.7,
+     "thieves": 0
+    },
+    {
+     "stolen": 9,
+     "maxH": 1,
+     "lapSec": 21,
+     "thieves": 0
+    }
+   ],
+   "meanStolen": 9,
+   "maxStolen": 9,
+   "meanLap": 44
+  }
+ ],
+ "log": {
+  "car": 0,
+  "perLap": [
+   {
+    "lap": 1,
+    "lapSec": 53.1,
+    "lines": 15,
+    "perMin": 16.9,
+    "kinds": {
+     "#e TOERTJE \u00b7 Volle tank: # lieters \u00b7 Tank bij an de pompe": 1,
+     "Slieren #": 6,
+     "Pompe open": 1,
+     "Schroot opgeraapt: +#": 4,
+     "Pompe ontploft!": 1,
+     "Toertje # gedaan: +# schroot": 1,
+     "Zonder nafte \u00b7 De garasje es open": 1
+    },
+    "lapsWrong": [],
+    "tMax": 47.33333333333321,
+    "sample": [
+     "1\u00b70.0 1e TOERTJE \u00b7 Volle tank: 30 lieters \u00b7 Tank bij an de pompe",
+     "1\u00b73.4 Slieren 176",
+     "1\u00b78.0 Pompe open",
+     "1\u00b78.6 Slieren 123",
+     "1\u00b714.8 Schroot opgeraapt: +9",
+     "1\u00b719.2 Slieren 97",
+     "1\u00b721.0 Pompe ontploft!",
+     "1\u00b721.2 Schroot opgeraapt: +6",
+     "1\u00b726.8 Schroot opgeraapt: +3",
+     "1\u00b729.7 Schroot opgeraapt: +3",
+     "1\u00b734.9 Slieren 60",
+     "1\u00b738.8 Slieren 57"
+    ]
+   },
+   {
+    "lap": 2,
+    "lapSec": 45.7,
+    "lines": 19,
+    "perMin": 24.9,
+    "kinds": {
+     "#e TOERTJE \u00b7 Nieuw: naftepikkers pakken # L# Rij ze kass\u00e9 en je \u00e8 't were#": 1,
+     "Slieren #": 7,
+     "Pompe open": 1,
+     "Schroot opgeraapt: +#": 6,
+     "Pompe ontploft!": 1,
+     "SLOOPHAMER!": 1,
+     "Toertje # gedaan: +# schroot": 1,
+     "Zonder nafte \u00b7 De garasje es open": 1
+    },
+    "lapsWrong": [],
+    "tMax": 39.93333333333363,
+    "sample": [
+     "2\u00b70.0 2e TOERTJE \u00b7 Nieuw: naftepikkers pakken 6 L. Rij ze kass\u00e9 en je \u00e8 't were.",
+     "2\u00b71.6 Slieren 89",
+     "2\u00b73.5 Slieren 71",
+     "2\u00b77.8 Slieren 55",
+     "2\u00b78.0 Pompe open",
+     "2\u00b714.3 Schroot opgeraapt: +12",
+     "2\u00b715.8 Pompe ontploft!",
+     "2\u00b716.5 Schroot opgeraapt: +3",
+     "2\u00b717.1 Slieren 224",
+     "2\u00b718.0 SLOOPHAMER!",
+     "2\u00b719.8 Slieren 57",
+     "2\u00b720.3 Schroot opgeraapt: +6"
+    ]
+   },
+   {
+    "lap": 3,
+    "lapSec": 51.9,
+    "lines": 21,
+    "perMin": 24.3,
+    "kinds": {
+     "#e TOERTJE \u00b7 Nieuw: spuwers blijven op afstand en skietn rode kogels# Ontwijk ze en rij d'r up#": 1,
+     "Slieren #": 7,
+     "Pompe open": 1,
+     "Schroot opgeraapt: +#": 8,
+     "SLOOPHAMER!": 1,
+     "Pompe ontploft!": 1,
+     "Toertje # gedaan: +# schroot": 1,
+     "Zonder nafte \u00b7 De garasje es open": 1
+    },
+    "lapsWrong": [],
+    "tMax": 46.099999999999945,
+    "sample": [
+     "3\u00b70.0 3e TOERTJE \u00b7 Nieuw: spuwers blijven op afstand en skietn rode kogels. Ontwijk ze en rij d'r up.",
+     "3\u00b72.8 Slieren 181",
+     "3\u00b78.0 Pompe open",
+     "3\u00b714.4 Schroot opgeraapt: +6",
+     "3\u00b715.0 Slieren 188",
+     "3\u00b716.4 SLOOPHAMER!",
+     "3\u00b716.9 Pompe ontploft!",
+     "3\u00b717.3 Schroot opgeraapt: +6",
+     "3\u00b718.8 Slieren 245",
+     "3\u00b719.9 Schroot opgeraapt: +15",
+     "3\u00b723.6 Slieren 83",
+     "3\u00b724.2 Schroot opgeraapt: +3"
+    ]
+   },
+   {
+    "lap": 4,
+    "lapSec": 31.4,
+    "lines": 5,
+    "perMin": 9.6,
+    "kinds": {
+     "SLOOPHAMER!": 1,
+     "Slieren #": 1,
+     "Schroot opgeraapt: +#": 1,
+     "Toertje # gedaan: +# schroot": 1,
+     "Zonder nafte \u00b7 De garasje es open": 1
+    },
+    "lapsWrong": [],
+    "tMax": 25.60000000000043,
+    "sample": [
+     "4\u00b720.6 SLOOPHAMER!",
+     "4\u00b723.1 Slieren 48",
+     "4\u00b724.4 Schroot opgeraapt: +12",
+     "4\u00b725.6 Toertje 4 gedaan: +21 schroot",
+     "4\u00b725.6 Zonder nafte \u00b7 De garasje es open"
+    ]
+   },
+   {
+    "lap": 5,
+    "lapSec": 33.3,
+    "lines": 0,
+    "perMin": 0,
+    "kinds": {},
+    "lapsWrong": [],
+    "tMax": -Infinity,
+    "sample": []
+   },
+   {
+    "lap": 6,
+    "lapSec": 56.7,
+    "lines": 0,
+    "perMin": 0,
+    "kinds": {},
+    "lapsWrong": [],
+    "tMax": -Infinity,
+    "sample": []
+   }
+  ],
+  "maxDomRows": 7,
+  "domNow": [
+   {
+    "text": "6\u00b70:30Schroot opgeraapt: +48",
+    "clipped": false
+   },
+   {
+    "text": "6\u00b70:40Schroot opgeraapt: +6",
+    "clipped": false
+   },
+   {
+    "text": "6\u00b70:41Pompe ontploft!",
+    "clipped": false
+   },
+   {
+    "text": "6\u00b70:42Schroot opgeraapt: +12",
+    "clipped": false
+   },
+   {
+    "text": "6\u00b70:48Slieren 98",
+    "clipped": false
+   },
+   {
+    "text": "6\u00b70:50Toertje 6 gedaan: +108 schroot",
+    "clipped": false
+   },
+   {
+    "text": "6\u00b70:50Zonder nafte \u00b7 De garasje es open",
+    "clipped": false
+   }
+  ]
+ },
+ "errs": [
+  "[.WebGL-0x1f04001d5a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+ ]
+}

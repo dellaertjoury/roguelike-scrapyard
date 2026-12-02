@@ -1,0 +1,2285 @@
+{
+ "1920x1080": {
+  "menu": {
+   "W": 1920,
+   "H": 1080,
+   "rects": {
+    "#title": {
+     "x": 100,
+     "y": 26,
+     "w": 402,
+     "h": 162,
+     "off": false
+    },
+    "#bestLine": {
+     "x": 100,
+     "y": 204,
+     "w": 1720,
+     "h": 28,
+     "off": false
+    },
+    "#cars": {
+     "x": 100,
+     "y": 248,
+     "w": 1720,
+     "h": 565,
+     "off": false
+    },
+    "#packs": {
+     "x": 100,
+     "y": 829,
+     "w": 1720,
+     "h": 183,
+     "off": false
+    },
+    "#mSettings": {
+     "x": 1668,
+     "y": 26,
+     "w": 152,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [],
+   "clipped": []
+  },
+  "menu_save": {
+   "W": 1920,
+   "H": 1080,
+   "rects": {
+    "#title": {
+     "x": 100,
+     "y": 26,
+     "w": 402,
+     "h": 162,
+     "off": false
+    },
+    "#bestLine": {
+     "x": 100,
+     "y": 204,
+     "w": 1720,
+     "h": 28,
+     "off": false
+    },
+    "#contPanel": {
+     "x": 100,
+     "y": 248,
+     "w": 1720,
+     "h": 72,
+     "off": false
+    },
+    "#cars": {
+     "x": 100,
+     "y": 337,
+     "w": 1720,
+     "h": 477,
+     "off": false
+    },
+    "#packs": {
+     "x": 100,
+     "y": 829,
+     "w": 1720,
+     "h": 183,
+     "off": false
+    },
+    "#mSettings": {
+     "x": 1668,
+     "y": 26,
+     "w": 152,
+     "h": 48,
+     "off": false
+    },
+    "#contGo": {
+     "x": 1485,
+     "y": 260,
+     "w": 161,
+     "h": 48,
+     "off": false
+    },
+    "#contAbort": {
+     "x": 1656,
+     "y": 260,
+     "w": 146,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#contPanel",
+     "#contGo",
+     161,
+     48
+    ],
+    [
+     "#contPanel",
+     "#contAbort",
+     146,
+     48
+    ]
+   ],
+   "clipped": []
+  },
+  "menu_abort": {
+   "W": 1920,
+   "H": 1080,
+   "rects": {
+    "#title": {
+     "x": 100,
+     "y": 26,
+     "w": 402,
+     "h": 162,
+     "off": false
+    },
+    "#bestLine": {
+     "x": 100,
+     "y": 204,
+     "w": 1720,
+     "h": 28,
+     "off": false
+    },
+    "#contPanel": {
+     "x": 100,
+     "y": 248,
+     "w": 1720,
+     "h": 72,
+     "off": false
+    },
+    "#cars": {
+     "x": 100,
+     "y": 337,
+     "w": 1720,
+     "h": 477,
+     "off": false
+    },
+    "#packs": {
+     "x": 100,
+     "y": 829,
+     "w": 1720,
+     "h": 183,
+     "off": false
+    },
+    "#mSettings": {
+     "x": 1668,
+     "y": 26,
+     "w": 152,
+     "h": 48,
+     "off": false
+    },
+    "#contGo": {
+     "x": 1416,
+     "y": 260,
+     "w": 161,
+     "h": 48,
+     "off": false
+    },
+    "#contAbort": {
+     "x": 1587,
+     "y": 260,
+     "w": 215,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#contPanel",
+     "#contGo",
+     161,
+     48
+    ],
+    [
+     "#contPanel",
+     "#contAbort",
+     215,
+     48
+    ]
+   ],
+   "clipped": []
+  },
+  "garage": {
+   "W": 1920,
+   "H": 1080,
+   "rects": {
+    "#cards": {
+     "x": 140,
+     "y": 119,
+     "w": 497,
+     "h": 605,
+     "off": false
+    },
+    "#blueprint": {
+     "x": 657,
+     "y": 119,
+     "w": 795,
+     "h": 838,
+     "off": false
+    },
+    "#build": {
+     "x": 1472,
+     "y": 98,
+     "w": 308,
+     "h": 343,
+     "off": false
+    },
+    "#reroll": {
+     "x": 297,
+     "y": 1032,
+     "w": 148,
+     "h": 48,
+     "off": false
+    },
+    "#repair": {
+     "x": 455,
+     "y": 1032,
+     "w": 192,
+     "h": 48,
+     "off": false
+    },
+    "#go": {
+     "x": 140,
+     "y": 1032,
+     "w": 147,
+     "h": 48,
+     "off": false
+    },
+    "#shopScrap": {
+     "x": 1659,
+     "y": 54,
+     "w": 121,
+     "h": 28,
+     "off": false
+    },
+    "#lockHint": {
+     "x": 140,
+     "y": 734,
+     "w": 497,
+     "h": 19,
+     "off": false
+    },
+    "#bpCanvas": {
+     "x": 577,
+     "y": 227,
+     "w": 954,
+     "h": 730,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#cards",
+     "#bpCanvas",
+     60,
+     497
+    ],
+    [
+     "#blueprint",
+     "#bpCanvas",
+     795,
+     730
+    ],
+    [
+     "#build",
+     "#bpCanvas",
+     59,
+     214
+    ],
+    [
+     "#lockHint",
+     "#bpCanvas",
+     60,
+     19
+    ]
+   ],
+   "clipped": []
+  },
+  "garage_cards": [
+   {
+    "cls": "card t3 poor swap",
+    "nmClip": false,
+    "dClip": false,
+    "off": false,
+    "h": 103
+   },
+   {
+    "cls": "card locked poor",
+    "nmClip": false,
+    "dClip": false,
+    "off": false,
+    "h": 122
+   },
+   {
+    "cls": "card sold",
+    "nmClip": false,
+    "dClip": false,
+    "off": false,
+    "h": 103
+   },
+   {
+    "cls": "card poor swap",
+    "nmClip": false,
+    "dClip": false,
+    "off": false,
+    "h": 122
+   },
+   {
+    "cls": "card poor swap",
+    "nmClip": false,
+    "dClip": false,
+    "off": false,
+    "h": 122
+   }
+  ],
+  "hoverErr": "Page.hover: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"#cards .card[data-i=\\\"0\\\"]\")",
+  "garage_scroll": {
+   "scrollH": 1080,
+   "clientH": 1080,
+   "footPos": "relative",
+   "footTop": 1017,
+   "footBottom": 1080,
+   "titlesOk": true,
+   "title0": "Brede slicks: +15% grip, +8% beter droaien, per level",
+   "chipTitles": [
+    "Koepel (vaste): Dakmitraljeur Lv 1",
+    "Tweede koepel: Kofferkoepel Lv 2",
+    "Dak: Nafteradar Lv 3"
+   ],
+   "afterScroll": {
+    "scrollTop": 0,
+    "buildBottom": 441,
+    "footTop": 1017,
+    "buildHiddenUnderFoot": false
+   }
+  },
+  "lapstart": {
+   "W": 1920,
+   "H": 1080,
+   "rects": {
+    "#log": {
+     "x": 1526,
+     "y": 872,
+     "w": 380,
+     "h": 195,
+     "off": false
+    },
+    "#hullPlate": {
+     "x": 16,
+     "y": 16,
+     "w": 300,
+     "h": 104,
+     "off": false
+    },
+    "#scrapPlate": {
+     "x": 1719,
+     "y": 16,
+     "w": 185,
+     "h": 97,
+     "off": false
+    },
+    "#cluster": {
+     "x": 10,
+     "y": 829,
+     "w": 350,
+     "h": 243,
+     "off": false
+    },
+    "#driftMtr": {
+     "x": 1830,
+     "y": 383,
+     "w": 76,
+     "h": 315,
+     "off": false
+    },
+    "#banner": {
+     "x": 586,
+     "y": 194,
+     "w": 748,
+     "h": 269,
+     "off": false
+    }
+   },
+   "overlaps": [],
+   "clipped": []
+  },
+  "hud_busy": {
+   "W": 1920,
+   "H": 1080,
+   "rects": {
+    "#log": {
+     "x": 1526,
+     "y": 832,
+     "w": 380,
+     "h": 234,
+     "off": false
+    },
+    "#hullPlate": {
+     "x": 16,
+     "y": 16,
+     "w": 300,
+     "h": 104,
+     "off": false
+    },
+    "#scrapPlate": {
+     "x": 1660,
+     "y": 16,
+     "w": 244,
+     "h": 97,
+     "off": false
+    },
+    "#cluster": {
+     "x": 10,
+     "y": 829,
+     "w": 350,
+     "h": 243,
+     "off": false
+    },
+    "#driftMtr": {
+     "x": 1830,
+     "y": 383,
+     "w": 76,
+     "h": 315,
+     "off": false
+    }
+   },
+   "overlaps": [],
+   "clipped": []
+  },
+  "pause": {
+   "W": 1920,
+   "H": 1080,
+   "rects": {
+    "#pause": {
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "off": false
+    },
+    "#pGarage": {
+     "x": 567,
+     "y": 557,
+     "w": 786,
+     "h": 48,
+     "off": false
+    },
+    "#pMenu": {
+     "x": 567,
+     "y": 615,
+     "w": 786,
+     "h": 48,
+     "off": false
+    },
+    "#resume": {
+     "x": 567,
+     "y": 441,
+     "w": 786,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#pause",
+     "#pGarage",
+     786,
+     48
+    ],
+    [
+     "#pause",
+     "#pMenu",
+     786,
+     48
+    ],
+    [
+     "#pause",
+     "#resume",
+     786,
+     48
+    ]
+   ],
+   "clipped": []
+  },
+  "over": {
+   "W": 1920,
+   "H": 1080,
+   "rects": {
+    "#over": {
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "off": false
+    },
+    "#again": {
+     "x": 872,
+     "y": 615,
+     "w": 177,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#over",
+     "#again",
+     177,
+     48
+    ]
+   ],
+   "clipped": []
+  },
+  "errs": [
+   "[.WebGL-0x1ccc00162600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+  ]
+ },
+ "1366x768": {
+  "menu": {
+   "W": 1366,
+   "H": 768,
+   "rects": {
+    "#title": {
+     "x": 41,
+     "y": 18,
+     "w": 286,
+     "h": 115,
+     "off": false
+    },
+    "#bestLine": {
+     "x": 41,
+     "y": 145,
+     "w": 1284,
+     "h": 23,
+     "off": false
+    },
+    "#cars": {
+     "x": 41,
+     "y": 180,
+     "w": 1284,
+     "h": 395,
+     "off": false
+    },
+    "#packs": {
+     "x": 41,
+     "y": 586,
+     "w": 1284,
+     "h": 133,
+     "off": false
+    },
+    "#mSettings": {
+     "x": 1173,
+     "y": 18,
+     "w": 152,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [],
+   "clipped": []
+  },
+  "menu_save": {
+   "W": 1366,
+   "H": 768,
+   "rects": {
+    "#title": {
+     "x": 41,
+     "y": 18,
+     "w": 286,
+     "h": 115,
+     "off": false
+    },
+    "#bestLine": {
+     "x": 41,
+     "y": 145,
+     "w": 1284,
+     "h": 23,
+     "off": false
+    },
+    "#contPanel": {
+     "x": 41,
+     "y": 180,
+     "w": 1284,
+     "h": 72,
+     "off": false
+    },
+    "#cars": {
+     "x": 41,
+     "y": 263,
+     "w": 1284,
+     "h": 311,
+     "off": false
+    },
+    "#packs": {
+     "x": 41,
+     "y": 586,
+     "w": 1284,
+     "h": 133,
+     "off": false
+    },
+    "#mSettings": {
+     "x": 1173,
+     "y": 18,
+     "w": 152,
+     "h": 48,
+     "off": false
+    },
+    "#contGo": {
+     "x": 990,
+     "y": 192,
+     "w": 161,
+     "h": 48,
+     "off": false
+    },
+    "#contAbort": {
+     "x": 1161,
+     "y": 192,
+     "w": 146,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#contPanel",
+     "#contGo",
+     161,
+     48
+    ],
+    [
+     "#contPanel",
+     "#contAbort",
+     146,
+     48
+    ]
+   ],
+   "clipped": []
+  },
+  "menu_abort": {
+   "W": 1366,
+   "H": 768,
+   "rects": {
+    "#title": {
+     "x": 41,
+     "y": 18,
+     "w": 286,
+     "h": 115,
+     "off": false
+    },
+    "#bestLine": {
+     "x": 41,
+     "y": 145,
+     "w": 1284,
+     "h": 23,
+     "off": false
+    },
+    "#contPanel": {
+     "x": 41,
+     "y": 180,
+     "w": 1284,
+     "h": 72,
+     "off": false
+    },
+    "#cars": {
+     "x": 41,
+     "y": 263,
+     "w": 1284,
+     "h": 311,
+     "off": false
+    },
+    "#packs": {
+     "x": 41,
+     "y": 586,
+     "w": 1284,
+     "h": 133,
+     "off": false
+    },
+    "#mSettings": {
+     "x": 1173,
+     "y": 18,
+     "w": 152,
+     "h": 48,
+     "off": false
+    },
+    "#contGo": {
+     "x": 921,
+     "y": 192,
+     "w": 161,
+     "h": 48,
+     "off": false
+    },
+    "#contAbort": {
+     "x": 1092,
+     "y": 192,
+     "w": 215,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#contPanel",
+     "#contGo",
+     161,
+     48
+    ],
+    [
+     "#contPanel",
+     "#contAbort",
+     215,
+     48
+    ]
+   ],
+   "clipped": []
+  },
+  "garage": {
+   "W": 1366,
+   "H": 768,
+   "rects": {
+    "#cards": {
+     "x": 44,
+     "y": 75,
+     "w": 384,
+     "h": 580,
+     "off": false
+    },
+    "#blueprint": {
+     "x": 448,
+     "y": 75,
+     "w": 615,
+     "h": 580,
+     "off": false
+    },
+    "#build": {
+     "x": 1084,
+     "y": 54,
+     "w": 238,
+     "h": 343,
+     "off": false
+    },
+    "#reroll": {
+     "x": 201,
+     "y": 720,
+     "w": 148,
+     "h": 48,
+     "off": false
+    },
+    "#repair": {
+     "x": 359,
+     "y": 720,
+     "w": 192,
+     "h": 48,
+     "off": false
+    },
+    "#go": {
+     "x": 44,
+     "y": 720,
+     "w": 147,
+     "h": 48,
+     "off": false
+    },
+    "#shopScrap": {
+     "x": 1201,
+     "y": 16,
+     "w": 121,
+     "h": 28,
+     "off": false
+    },
+    "#bpCanvas": {
+     "x": 387,
+     "y": 208,
+     "w": 738,
+     "h": 447,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#cards",
+     "#bpCanvas",
+     41,
+     447
+    ],
+    [
+     "#blueprint",
+     "#bpCanvas",
+     615,
+     447
+    ],
+    [
+     "#build",
+     "#bpCanvas",
+     41,
+     189
+    ]
+   ],
+   "clipped": [
+    "lv: \"Lv 1\" 22>17",
+    "lv: \"Lv 2\" 22>17",
+    "lv: \"Lv 2\" 22>19",
+    "sl: \"VoorbarsjokKoeienvanger\" 87>73",
+    "lv: \"Lv 1\" 22>18",
+    "sl: \"AchterbarsjokMijnenlegger\" 101>75",
+    "lv: \"Lv 1\" 22>16",
+    "lv: \"Lv 2\" 22>14",
+    "lv: \"Lv 3\" 22>18"
+   ]
+  },
+  "garage_cards": [
+   {
+    "cls": "card t3 poor swap",
+    "nmClip": false,
+    "dClip": false,
+    "off": false,
+    "h": 111
+   },
+   {
+    "cls": "card locked poor",
+    "nmClip": false,
+    "dClip": false,
+    "off": false,
+    "h": 110
+   },
+   {
+    "cls": "card sold",
+    "nmClip": false,
+    "dClip": false,
+    "off": false,
+    "h": 110
+   },
+   {
+    "cls": "card poor swap",
+    "nmClip": false,
+    "dClip": false,
+    "off": false,
+    "h": 110
+   },
+   {
+    "cls": "card poor",
+    "nmClip": false,
+    "dClip": true,
+    "off": false,
+    "h": 110
+   }
+  ],
+  "garage_scroll": {
+   "scrollH": 768,
+   "clientH": 768,
+   "footPos": "relative",
+   "footTop": 709,
+   "footBottom": 768,
+   "titlesOk": true,
+   "title0": "V8 mee blower: +10% rapper, +13% beter optrekken, per level",
+   "chipTitles": [
+    "Koepel (vaste): Dakmitraljeur Lv 1",
+    "Tweede koepel: Kofferkoepel Lv 2",
+    "Dak: Nafteradar Lv 3"
+   ],
+   "afterScroll": {
+    "scrollTop": 0,
+    "buildBottom": 397,
+    "footTop": 709,
+    "buildHiddenUnderFoot": false
+   }
+  },
+  "lapstart": {
+   "W": 1366,
+   "H": 768,
+   "rects": {
+    "#log": {
+     "x": 972,
+     "y": 560,
+     "w": 380,
+     "h": 195,
+     "off": false
+    },
+    "#hullPlate": {
+     "x": 16,
+     "y": 16,
+     "w": 300,
+     "h": 104,
+     "off": false
+    },
+    "#scrapPlate": {
+     "x": 1165,
+     "y": 16,
+     "w": 185,
+     "h": 97,
+     "off": false
+    },
+    "#cluster": {
+     "x": 10,
+     "y": 517,
+     "w": 350,
+     "h": 243,
+     "off": false
+    },
+    "#driftMtr": {
+     "x": 1276,
+     "y": 227,
+     "w": 76,
+     "h": 315,
+     "off": false
+    }
+   },
+   "overlaps": [],
+   "clipped": []
+  },
+  "hud_busy": {
+   "W": 1366,
+   "H": 768,
+   "rects": {
+    "#log": {
+     "x": 972,
+     "y": 520,
+     "w": 380,
+     "h": 234,
+     "off": false
+    },
+    "#hullPlate": {
+     "x": 16,
+     "y": 16,
+     "w": 300,
+     "h": 104,
+     "off": false
+    },
+    "#scrapPlate": {
+     "x": 1106,
+     "y": 16,
+     "w": 244,
+     "h": 97,
+     "off": false
+    },
+    "#cluster": {
+     "x": 10,
+     "y": 517,
+     "w": 350,
+     "h": 243,
+     "off": false
+    },
+    "#driftMtr": {
+     "x": 1276,
+     "y": 227,
+     "w": 76,
+     "h": 315,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#log",
+     "#driftMtr",
+     76,
+     22
+    ]
+   ],
+   "clipped": []
+  },
+  "pause": {
+   "W": 1366,
+   "H": 768,
+   "rects": {
+    "#pause": {
+     "x": 0,
+     "y": 0,
+     "w": 1366,
+     "h": 768,
+     "off": false
+    },
+    "#pGarage": {
+     "x": 290,
+     "y": 401,
+     "w": 786,
+     "h": 48,
+     "off": false
+    },
+    "#pMenu": {
+     "x": 290,
+     "y": 459,
+     "w": 786,
+     "h": 48,
+     "off": false
+    },
+    "#resume": {
+     "x": 290,
+     "y": 285,
+     "w": 786,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#pause",
+     "#pGarage",
+     786,
+     48
+    ],
+    [
+     "#pause",
+     "#pMenu",
+     786,
+     48
+    ],
+    [
+     "#pause",
+     "#resume",
+     786,
+     48
+    ]
+   ],
+   "clipped": []
+  },
+  "over": {
+   "W": 1366,
+   "H": 768,
+   "rects": {
+    "#over": {
+     "x": 0,
+     "y": 0,
+     "w": 1366,
+     "h": 768,
+     "off": false
+    },
+    "#again": {
+     "x": 595,
+     "y": 459,
+     "w": 177,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#over",
+     "#again",
+     177,
+     48
+    ]
+   ],
+   "clipped": []
+  },
+  "errs": [
+   "[.WebGL-0xbb400161a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+  ]
+ },
+ "1280x720": {
+  "menu": {
+   "W": 1280,
+   "H": 720,
+   "rects": {
+    "#title": {
+     "x": 38,
+     "y": 17,
+     "w": 268,
+     "h": 108,
+     "off": false
+    },
+    "#bestLine": {
+     "x": 38,
+     "y": 136,
+     "w": 1203,
+     "h": 23,
+     "off": false
+    },
+    "#cars": {
+     "x": 38,
+     "y": 170,
+     "w": 1203,
+     "h": 366,
+     "off": false
+    },
+    "#packs": {
+     "x": 38,
+     "y": 547,
+     "w": 1203,
+     "h": 126,
+     "off": false
+    },
+    "#mSettings": {
+     "x": 1090,
+     "y": 17,
+     "w": 152,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [],
+   "clipped": []
+  },
+  "menu_save": {
+   "W": 1280,
+   "H": 720,
+   "rects": {
+    "#title": {
+     "x": 38,
+     "y": 17,
+     "w": 268,
+     "h": 108,
+     "off": false
+    },
+    "#bestLine": {
+     "x": 38,
+     "y": 136,
+     "w": 1203,
+     "h": 23,
+     "off": false
+    },
+    "#contPanel": {
+     "x": 38,
+     "y": 170,
+     "w": 1203,
+     "h": 72,
+     "off": false
+    },
+    "#cars": {
+     "x": 38,
+     "y": 253,
+     "w": 1203,
+     "h": 283,
+     "off": false
+    },
+    "#packs": {
+     "x": 38,
+     "y": 547,
+     "w": 1203,
+     "h": 126,
+     "off": false
+    },
+    "#mSettings": {
+     "x": 1090,
+     "y": 17,
+     "w": 152,
+     "h": 48,
+     "off": false
+    },
+    "#contGo": {
+     "x": 906,
+     "y": 182,
+     "w": 161,
+     "h": 48,
+     "off": false
+    },
+    "#contAbort": {
+     "x": 1077,
+     "y": 182,
+     "w": 146,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#contPanel",
+     "#contGo",
+     161,
+     48
+    ],
+    [
+     "#contPanel",
+     "#contAbort",
+     146,
+     48
+    ]
+   ],
+   "clipped": []
+  },
+  "menu_abort": {
+   "W": 1280,
+   "H": 720,
+   "rects": {
+    "#title": {
+     "x": 38,
+     "y": 17,
+     "w": 268,
+     "h": 108,
+     "off": false
+    },
+    "#bestLine": {
+     "x": 38,
+     "y": 136,
+     "w": 1203,
+     "h": 23,
+     "off": false
+    },
+    "#contPanel": {
+     "x": 38,
+     "y": 170,
+     "w": 1203,
+     "h": 72,
+     "off": false
+    },
+    "#cars": {
+     "x": 38,
+     "y": 253,
+     "w": 1203,
+     "h": 283,
+     "off": false
+    },
+    "#packs": {
+     "x": 38,
+     "y": 547,
+     "w": 1203,
+     "h": 126,
+     "off": false
+    },
+    "#mSettings": {
+     "x": 1090,
+     "y": 17,
+     "w": 152,
+     "h": 48,
+     "off": false
+    },
+    "#contGo": {
+     "x": 838,
+     "y": 182,
+     "w": 161,
+     "h": 48,
+     "off": false
+    },
+    "#contAbort": {
+     "x": 1009,
+     "y": 182,
+     "w": 215,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#contPanel",
+     "#contGo",
+     161,
+     48
+    ],
+    [
+     "#contPanel",
+     "#contAbort",
+     215,
+     48
+    ]
+   ],
+   "clipped": []
+  },
+  "garage": {
+   "W": 1280,
+   "H": 720,
+   "rects": {
+    "#cards": {
+     "x": 44,
+     "y": 75,
+     "w": 358,
+     "h": 628,
+     "off": false
+    },
+    "#blueprint": {
+     "x": 422,
+     "y": 75,
+     "w": 572,
+     "h": 538,
+     "off": false
+    },
+    "#build": {
+     "x": 1014,
+     "y": 54,
+     "w": 222,
+     "h": 289,
+     "off": false
+    },
+    "#reroll": {
+     "x": 189,
+     "y": 678,
+     "w": 136,
+     "h": 42,
+     "off": false
+    },
+    "#repair": {
+     "x": 335,
+     "y": 678,
+     "w": 180,
+     "h": 42,
+     "off": false
+    },
+    "#go": {
+     "x": 44,
+     "y": 678,
+     "w": 135,
+     "h": 42,
+     "off": false
+    },
+    "#shopScrap": {
+     "x": 1115,
+     "y": 16,
+     "w": 121,
+     "h": 28,
+     "off": false
+    },
+    "#bpCanvas": {
+     "x": 365,
+     "y": 208,
+     "w": 687,
+     "h": 405,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#cards",
+     "#reroll",
+     136,
+     25
+    ],
+    [
+     "#cards",
+     "#repair",
+     67,
+     25
+    ],
+    [
+     "#cards",
+     "#go",
+     135,
+     25
+    ],
+    [
+     "#cards",
+     "#bpCanvas",
+     37,
+     405
+    ],
+    [
+     "#blueprint",
+     "#bpCanvas",
+     572,
+     405
+    ],
+    [
+     "#build",
+     "#bpCanvas",
+     38,
+     135
+    ]
+   ],
+   "clipped": [
+    "lv: \"Lv 1\" 22>15",
+    "lv: \"Lv 2\" 22>15",
+    "lv: \"Lv 3\" 22>20",
+    "lv: \"Lv 2\" 22>17",
+    "sl: \"VoorbarsjokKoeienvanger\" 87>64",
+    "lv: \"Lv 1\" 22>16",
+    "chip on: \"AchterbarsjokMijnenleggerLv 1Mijnenlegge\" 141>137",
+    "sl: \"AchterbarsjokMijnenlegger\" 101>66",
+    "lv: \"Lv 1\" 22>14",
+    "lv: \"Lv 2\" 22>13",
+    "lv: \"Lv 3\" 22>16"
+   ]
+  },
+  "garage_cards": [
+   {
+    "cls": "card t3 poor",
+    "nmClip": false,
+    "dClip": true,
+    "off": false,
+    "h": 128
+   },
+   {
+    "cls": "card t2 locked poor swap",
+    "nmClip": false,
+    "dClip": true,
+    "off": false,
+    "h": 146
+   },
+   {
+    "cls": "card sold",
+    "nmClip": false,
+    "dClip": true,
+    "off": false,
+    "h": 109
+   },
+   {
+    "cls": "card poor swap",
+    "nmClip": false,
+    "dClip": false,
+    "off": false,
+    "h": 109
+   },
+   {
+    "cls": "card poor swap",
+    "nmClip": false,
+    "dClip": false,
+    "off": false,
+    "h": 109
+   }
+  ],
+  "garage_scroll": {
+   "scrollH": 720,
+   "clientH": 720,
+   "footPos": "relative",
+   "footTop": 667,
+   "footBottom": 720,
+   "titlesOk": true,
+   "title0": "Dakmitraljeur: Sjiet vanzelf ip d'otto die 't dichtste es. Dubbele loop. 15 schade per kogel",
+   "chipTitles": [
+    "Koepel (vaste): Dakmitraljeur Lv 1",
+    "Tweede koepel: Kofferkoepel Lv 2",
+    "Dak: Nafteradar Lv 3"
+   ],
+   "afterScroll": {
+    "scrollTop": 0,
+    "buildBottom": 343,
+    "footTop": 667,
+    "buildHiddenUnderFoot": false
+   }
+  },
+  "lapstart": {
+   "W": 1280,
+   "H": 720,
+   "rects": {
+    "#log": {
+     "x": 886,
+     "y": 512,
+     "w": 380,
+     "h": 195,
+     "off": false
+    },
+    "#hullPlate": {
+     "x": 16,
+     "y": 16,
+     "w": 300,
+     "h": 104,
+     "off": false
+    },
+    "#scrapPlate": {
+     "x": 1079,
+     "y": 16,
+     "w": 185,
+     "h": 97,
+     "off": false
+    },
+    "#cluster": {
+     "x": 10,
+     "y": 481,
+     "w": 333,
+     "h": 231,
+     "off": false
+    },
+    "#driftMtr": {
+     "x": 1190,
+     "y": 210,
+     "w": 76,
+     "h": 301,
+     "off": false
+    },
+    "#banner": {
+     "x": 272,
+     "y": 130,
+     "w": 735,
+     "h": 269,
+     "off": false
+    }
+   },
+   "overlaps": [],
+   "clipped": []
+  },
+  "hud_busy": {
+   "W": 1280,
+   "H": 720,
+   "rects": {
+    "#log": {
+     "x": 886,
+     "y": 472,
+     "w": 380,
+     "h": 234,
+     "off": false
+    },
+    "#hullPlate": {
+     "x": 16,
+     "y": 16,
+     "w": 300,
+     "h": 104,
+     "off": false
+    },
+    "#scrapPlate": {
+     "x": 1020,
+     "y": 16,
+     "w": 244,
+     "h": 97,
+     "off": false
+    },
+    "#cluster": {
+     "x": 10,
+     "y": 481,
+     "w": 333,
+     "h": 231,
+     "off": false
+    },
+    "#driftMtr": {
+     "x": 1190,
+     "y": 210,
+     "w": 76,
+     "h": 301,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#log",
+     "#driftMtr",
+     76,
+     39
+    ]
+   ],
+   "clipped": []
+  },
+  "pause": {
+   "W": 1280,
+   "H": 720,
+   "rects": {
+    "#pause": {
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 720,
+     "off": false
+    },
+    "#pGarage": {
+     "x": 247,
+     "y": 377,
+     "w": 786,
+     "h": 48,
+     "off": false
+    },
+    "#pMenu": {
+     "x": 247,
+     "y": 435,
+     "w": 786,
+     "h": 48,
+     "off": false
+    },
+    "#resume": {
+     "x": 247,
+     "y": 261,
+     "w": 786,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#pause",
+     "#pGarage",
+     786,
+     48
+    ],
+    [
+     "#pause",
+     "#pMenu",
+     786,
+     48
+    ],
+    [
+     "#pause",
+     "#resume",
+     786,
+     48
+    ]
+   ],
+   "clipped": []
+  },
+  "over": {
+   "W": 1280,
+   "H": 720,
+   "rects": {
+    "#over": {
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 720,
+     "off": false
+    },
+    "#again": {
+     "x": 552,
+     "y": 435,
+     "w": 177,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#over",
+     "#again",
+     177,
+     48
+    ]
+   ],
+   "clipped": []
+  },
+  "errs": [
+   "[.WebGL-0xd04001bda00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+  ]
+ },
+ "390x844": {
+  "menu": {
+   "W": 390,
+   "H": 844,
+   "rects": {
+    "#title": {
+     "x": 12,
+     "y": 20,
+     "w": 314,
+     "h": 127,
+     "off": false
+    },
+    "#bestLine": {
+     "x": 12,
+     "y": 219,
+     "w": 366,
+     "h": 46,
+     "off": false
+    },
+    "#cars": {
+     "x": 12,
+     "y": 279,
+     "w": 366,
+     "h": 250,
+     "off": false
+    },
+    "#packs": {
+     "x": 12,
+     "y": 541,
+     "w": 366,
+     "h": 281,
+     "off": false
+    },
+    "#mSettings": {
+     "x": 226,
+     "y": 159,
+     "w": 152,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [],
+   "clipped": []
+  },
+  "menu_save": {
+   "W": 390,
+   "H": 844,
+   "rects": {
+    "#title": {
+     "x": 12,
+     "y": 20,
+     "w": 314,
+     "h": 127,
+     "off": false
+    },
+    "#bestLine": {
+     "x": 12,
+     "y": 219,
+     "w": 366,
+     "h": 46,
+     "off": false
+    },
+    "#contPanel": {
+     "x": 12,
+     "y": 279,
+     "w": 366,
+     "h": 209,
+     "off": false
+    },
+    "#cars": {
+     "x": 12,
+     "y": 500,
+     "w": 366,
+     "h": 220,
+     "off": false
+    },
+    "#packs": {
+     "x": 12,
+     "y": 733,
+     "w": 366,
+     "h": 281,
+     "off": true
+    },
+    "#mSettings": {
+     "x": 226,
+     "y": 159,
+     "w": 152,
+     "h": 48,
+     "off": false
+    },
+    "#contGo": {
+     "x": 30,
+     "y": 415,
+     "w": 160,
+     "h": 60,
+     "off": false
+    },
+    "#contAbort": {
+     "x": 200,
+     "y": 415,
+     "w": 160,
+     "h": 60,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#contPanel",
+     "#contGo",
+     160,
+     60
+    ],
+    [
+     "#contPanel",
+     "#contAbort",
+     160,
+     60
+    ]
+   ],
+   "clipped": []
+  },
+  "menu_abort": {
+   "W": 390,
+   "H": 844,
+   "rects": {
+    "#title": {
+     "x": 12,
+     "y": 20,
+     "w": 314,
+     "h": 127,
+     "off": false
+    },
+    "#bestLine": {
+     "x": 12,
+     "y": 219,
+     "w": 366,
+     "h": 46,
+     "off": false
+    },
+    "#contPanel": {
+     "x": 12,
+     "y": 279,
+     "w": 366,
+     "h": 209,
+     "off": false
+    },
+    "#cars": {
+     "x": 12,
+     "y": 500,
+     "w": 366,
+     "h": 220,
+     "off": false
+    },
+    "#packs": {
+     "x": 12,
+     "y": 733,
+     "w": 366,
+     "h": 281,
+     "off": true
+    },
+    "#mSettings": {
+     "x": 226,
+     "y": 159,
+     "w": 152,
+     "h": 48,
+     "off": false
+    },
+    "#contGo": {
+     "x": 30,
+     "y": 415,
+     "w": 160,
+     "h": 60,
+     "off": false
+    },
+    "#contAbort": {
+     "x": 200,
+     "y": 415,
+     "w": 160,
+     "h": 60,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#contPanel",
+     "#contGo",
+     160,
+     60
+    ],
+    [
+     "#contPanel",
+     "#contAbort",
+     160,
+     60
+    ]
+   ],
+   "clipped": []
+  },
+  "garage": {
+   "W": 390,
+   "H": 844,
+   "rects": {
+    "#cards": {
+     "x": 18,
+     "y": 551,
+     "w": 354,
+     "h": 736,
+     "off": true
+    },
+    "#blueprint": {
+     "x": 18,
+     "y": 100,
+     "w": 354,
+     "h": 416,
+     "off": false
+    },
+    "#build": {
+     "x": 18,
+     "y": 1330,
+     "w": 210,
+     "h": 343,
+     "off": true
+    },
+    "#reroll": {
+     "x": 138,
+     "y": 738,
+     "w": 119,
+     "h": 44,
+     "off": false
+    },
+    "#repair": {
+     "x": 12,
+     "y": 790,
+     "w": 157,
+     "h": 44,
+     "off": false
+    },
+    "#go": {
+     "x": 12,
+     "y": 738,
+     "w": 118,
+     "h": 44,
+     "off": false
+    },
+    "#shopScrap": {
+     "x": 18,
+     "y": 51,
+     "w": 121,
+     "h": 28,
+     "off": false
+    },
+    "#lockHint": {
+     "x": 18,
+     "y": 1298,
+     "w": 354,
+     "h": 19,
+     "off": true
+    },
+    "#bpCanvas": {
+     "x": -17,
+     "y": 277,
+     "w": 425,
+     "h": 239,
+     "off": true
+    }
+   },
+   "overlaps": [
+    [
+     "#cards",
+     "#reroll",
+     119,
+     44
+    ],
+    [
+     "#cards",
+     "#repair",
+     151,
+     44
+    ],
+    [
+     "#cards",
+     "#go",
+     112,
+     44
+    ],
+    [
+     "#blueprint",
+     "#bpCanvas",
+     354,
+     239
+    ]
+   ],
+   "clipped": []
+  },
+  "garage_cards": [
+   {
+    "cls": "card",
+    "nmClip": false,
+    "dClip": false,
+    "off": false,
+    "h": 141
+   },
+   {
+    "cls": "card t2 locked poor swap",
+    "nmClip": false,
+    "dClip": false,
+    "off": true,
+    "h": 159
+   },
+   {
+    "cls": "card sold",
+    "nmClip": false,
+    "dClip": false,
+    "off": true,
+    "h": 122
+   },
+   {
+    "cls": "card poor",
+    "nmClip": false,
+    "dClip": false,
+    "off": true,
+    "h": 141
+   },
+   {
+    "cls": "card poor swap",
+    "nmClip": false,
+    "dClip": false,
+    "off": true,
+    "h": 141
+   }
+  ],
+  "garage_scroll": {
+   "scrollH": 1757,
+   "clientH": 844,
+   "footPos": "fixed",
+   "footTop": 727,
+   "footBottom": 844,
+   "titlesOk": true,
+   "title0": "Slier-schorten: Slier-combo en ette goan 30% rapper omooge, per level",
+   "chipTitles": [
+    "Koepel (vaste): Dakmitraljeur Lv 1",
+    "Tweede koepel: Kofferkoepel Lv 2",
+    "Dak: Nafteradar Lv 3"
+   ],
+   "afterScroll": {
+    "scrollTop": 913,
+    "buildBottom": 760,
+    "footTop": 727,
+    "buildHiddenUnderFoot": true
+   }
+  },
+  "lapstart": {
+   "W": 390,
+   "H": 844,
+   "rects": {
+    "#log": {
+     "x": 150,
+     "y": 169,
+     "w": 226,
+     "h": 96,
+     "off": false
+    },
+    "#hullPlate": {
+     "x": 16,
+     "y": 16,
+     "w": 172,
+     "h": 83,
+     "off": false
+    },
+    "#scrapPlate": {
+     "x": 225,
+     "y": 16,
+     "w": 149,
+     "h": 77,
+     "off": false
+    },
+    "#cluster": {
+     "x": 8,
+     "y": 518,
+     "w": 205,
+     "h": 142,
+     "off": false
+    },
+    "#driftMtr": {
+     "x": 316,
+     "y": 440,
+     "w": 60,
+     "h": 235,
+     "off": false
+    },
+    "#banner": {
+     "x": 16,
+     "y": 219,
+     "w": 359,
+     "h": 165,
+     "off": false
+    },
+    "#touch": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "off": false
+    },
+    "#tPause": {
+     "x": 16,
+     "y": 680,
+     "w": 48,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#log",
+     "#banner",
+     225,
+     46
+    ],
+    [
+     "#log",
+     "#touch",
+     226,
+     96
+    ],
+    [
+     "#hullPlate",
+     "#touch",
+     172,
+     83
+    ],
+    [
+     "#scrapPlate",
+     "#touch",
+     149,
+     77
+    ],
+    [
+     "#cluster",
+     "#touch",
+     205,
+     142
+    ],
+    [
+     "#driftMtr",
+     "#touch",
+     60,
+     235
+    ],
+    [
+     "#banner",
+     "#touch",
+     359,
+     165
+    ],
+    [
+     "#touch",
+     "#tPause",
+     48,
+     48
+    ]
+   ],
+   "clipped": []
+  },
+  "hud_busy": {
+   "W": 390,
+   "H": 844,
+   "rects": {
+    "#log": {
+     "x": 150,
+     "y": 169,
+     "w": 226,
+     "h": 112,
+     "off": false
+    },
+    "#hullPlate": {
+     "x": 16,
+     "y": 16,
+     "w": 172,
+     "h": 83,
+     "off": false
+    },
+    "#scrapPlate": {
+     "x": 214,
+     "y": 16,
+     "w": 160,
+     "h": 77,
+     "off": false
+    },
+    "#cluster": {
+     "x": 8,
+     "y": 518,
+     "w": 205,
+     "h": 142,
+     "off": false
+    },
+    "#driftMtr": {
+     "x": 316,
+     "y": 440,
+     "w": 60,
+     "h": 235,
+     "off": false
+    },
+    "#banner": {
+     "x": 16,
+     "y": 219,
+     "w": 359,
+     "h": 165,
+     "off": false
+    },
+    "#touch": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "off": false
+    },
+    "#tPause": {
+     "x": 16,
+     "y": 680,
+     "w": 48,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#log",
+     "#banner",
+     225,
+     62
+    ],
+    [
+     "#log",
+     "#touch",
+     226,
+     112
+    ],
+    [
+     "#hullPlate",
+     "#touch",
+     172,
+     83
+    ],
+    [
+     "#scrapPlate",
+     "#touch",
+     160,
+     77
+    ],
+    [
+     "#cluster",
+     "#touch",
+     205,
+     142
+    ],
+    [
+     "#driftMtr",
+     "#touch",
+     60,
+     235
+    ],
+    [
+     "#banner",
+     "#touch",
+     359,
+     165
+    ],
+    [
+     "#touch",
+     "#tPause",
+     48,
+     48
+    ]
+   ],
+   "clipped": []
+  },
+  "pause": {
+   "W": 390,
+   "H": 844,
+   "rects": {
+    "#pause": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "off": false
+    },
+    "#pGarage": {
+     "x": 18,
+     "y": 414,
+     "w": 354,
+     "h": 48,
+     "off": false
+    },
+    "#pMenu": {
+     "x": 18,
+     "y": 472,
+     "w": 354,
+     "h": 48,
+     "off": false
+    },
+    "#resume": {
+     "x": 18,
+     "y": 298,
+     "w": 354,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#pause",
+     "#pGarage",
+     354,
+     48
+    ],
+    [
+     "#pause",
+     "#pMenu",
+     354,
+     48
+    ],
+    [
+     "#pause",
+     "#resume",
+     354,
+     48
+    ]
+   ],
+   "clipped": []
+  },
+  "over": {
+   "W": 390,
+   "H": 844,
+   "rects": {
+    "#over": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "off": false
+    },
+    "#again": {
+     "x": 107,
+     "y": 473,
+     "w": 177,
+     "h": 48,
+     "off": false
+    }
+   },
+   "overlaps": [
+    [
+     "#over",
+     "#again",
+     177,
+     48
+    ]
+   ],
+   "clipped": []
+  },
+  "errs": [
+   "[.WebGL-0x25cc001bf200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+  ]
+ }
+}
