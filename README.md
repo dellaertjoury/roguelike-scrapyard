@@ -22,13 +22,14 @@ The run builds up slowly. Each new thing joins on its own lap and gets a "Nieuw:
 |---|---|
 | 1 | Rammers only: they line up and charge |
 | 2 | Shooters: roof turret, keep their distance and lead their shots |
-| 5 | Fuel thieves: hook a hose onto you and drain up to 6 L each (9 L per lap at most); wreck them to get a jerrycan with your fuel back. Also the first elite |
+| 5 | Fuel thieves: hook a hose onto you and drain up to 6 L each (9 L per lap at most); wreck them to get a jerrycan with your fuel back |
 | 6 | Gas pump: always opens on lap 6, after that in about 45% of laps |
-| 10 | Wrecking ball: a crane in the top-left corner sweeps a ball across the arena every 22–34 s, after a 3 s GEVAAR sign |
+| 10 | The first elite (then another one every 5 laps) |
+| 11 | Wrecking ball: a crane in the top-left corner sweeps a ball across the arena every 22–34 s, after a 3 s GEVAAR sign |
 
 On the lap a new enemy type joins, the first car out at GO is one of them. The laps are set in `UNLOCK` in `src/game.js`.
 
-- **Elites.** One every five laps, each with a special move: the Harvester (chained saw blades), Big Wheel (leaps and slams) and the Wrecker (tow hook that reels you in; nitro breaks free).
+- **Elites.** From lap 10, one every five laps (10, 15, 20, …), each with a special move: the Harvester (chained saw blades), Big Wheel (leaps and slams) and the Wrecker (tow hook that reels you in; nitro breaks free).
 - **Scenery.** Tyre piles (springy), hay bales, pallet piles and a radio tower (crashing into those costs hull), ramps (land on a car to crush it), traffic cones, oil slicks.
 
 ## Controls

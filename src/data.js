@@ -95,7 +95,7 @@ export const ENEMY = n => ({
   // fuel thief: fast, weak, steals fuel on contact, then flees; drops it back as a jerrycan when wrecked
   thief: { r: 16, len: 40, wid: 22, hp: 32 + n * 10, spd: 180 + n * 5, dmg: 3, mass: .7, turn: 3, sc: 2, col: '#5fbf4a' },
   brute: { r: 28, len: 62, wid: 32, hp: 110 + n * 27, spd: 70 + n * 2, dmg: 18 + n * 1.5, mass: 2.6, turn: 1.6, sc: 4 },
-  // elites: one every 5 laps, in this order, each with its own special move
+  // elites: the first on lap UNLOCK.elite (game.js), then one every 5 laps, in this order, each with its own special move
   harvester: { r: 46, len: 112, wid: 56, hp: 850 * (n / 5) + n * 80, spd: 80, dmg: 30 + n, mass: 8, turn: 1.3, sc: 40, elite: true, col: '#e0b040' },
   monster:   { r: 36, len: 72, wid: 48, hp: 730 * (n / 5) + n * 72, spd: 88, dmg: 26 + n, mass: 6, turn: 1.7, sc: 40, elite: true, col: '#7a3ab0' },
   tow:       { r: 36, len: 88, wid: 38, hp: 680 * (n / 5) + n * 65, spd: 96, dmg: 22 + n, mass: 5, turn: 1.6, sc: 40, elite: true, col: '#e8a020' }

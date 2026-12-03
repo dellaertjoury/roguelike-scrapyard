@@ -342,7 +342,8 @@ export function start(i, resuming) {
   if (!resuming) nextWave();
 }
 // The run builds up slowly: lap 1 is rammers only, and each feature joins from its lap here.
-export const UNLOCK = { spit: 2, thief: 5, pump: 6, crane: 10 };
+export const UNLOCK = { spit: 2, thief: 5, pump: 6, elite: 10, crane: 11 };
+const ELITE_EVERY = 5; // after the first elite, another one every 5 laps
 /** Has this feature (a key of UNLOCK) joined the game by lap w? */
 export const unlocked = (k, w = G.wave) => w >= UNLOCK[k];
 /**
@@ -354,10 +355,10 @@ export function nextWave() {
   if (!G.retry) G.wave++; G.retry = false; G.lapScrap0 = G.scrap; G.stolen = 0; G.lapClock = 0; G.hoseCd = 0; G.filling = false; G.stuntScrap = 0; G.fuel = G.tank; G.pump = null; G.pumpNext = null; G.pumpT = unlocked('pump') && (G.wave === UNLOCK.pump || Math.random() < G.S.pumpChance) ? PUMP_FIRST : Infinity; G.cans = []; G.spawnT = 1.2; G.state = 'play'; G.startT = START_T; G.enemies = []; G.pend = []; G.ebul = []; makeObs(); // new field layout every lap (ramps only on some laps); pumps only show up some laps (S.pumpChance)
   G.crane = { st: 'idle', t: rnd(16, 26), side: G.crane ? G.crane.side : 0, a: CRANE.rest[G.crane ? G.crane.side : 0], R: 900, hit: new Set() };
   Object.assign(G.P, { x: GATE.x, y: GATE.y0, a: -Math.PI / 2, vx: 0, vy: 0, z: 0, vz: 0, air: false, intro: true, iy: GATE.y0, ix: GATE.x, iwl: null, stun: 0 }); G.gateV = 1; G.cam.x = GATE.x; G.cam.y = AH + 420;
-  const elite = G.wave % 5 === 0 ? ELITES[(G.wave / 5 - 1) % ELITES.length] : null;
+  const ek = G.wave - UNLOCK.elite, elite = ek >= 0 && ek % ELITE_EVERY === 0 ? ELITES[ek / ELITE_EVERY % ELITES.length] : null; // Harvester, Big Wheel, Wrecker, …
   G.banner = { s: ['lap', { n: G.wave }], elite, sub: elite ? ['eliteSub', { name: L().elites[elite][0], hint: L().elites[elite][1] }] : ['tankFull', { l: G.tank }], id: Math.random() };
   // everything new gets a line in the message history the lap it first shows up
-  if (!again) for (const [k, w] of Object.entries(UNLOCK)) if (G.wave === w) logMsg(t(k + 'Intro'), '#ffc23d');
+  if (!again) for (const [k, w] of Object.entries(UNLOCK)) if (G.wave === w && k !== 'elite') logMsg(t(k + 'Intro'), '#ffc23d'); // the elite has its own line
   G.eliteDue = elite; // queued at GO, like every other spawn
   // on the lap a new enemy type joins, the first car at GO is one of them
   G.newDue = ['spit', 'thief'].find(k => G.wave === UNLOCK[k]) || null;
