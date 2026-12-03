@@ -8,7 +8,7 @@ Drifting heats your weapons (up to +80% fire rate), ramming at speed wrecks cars
 ## How a run works
 
 - **Fuel is the lap clock.** A 30 L tank burns 1 L/s (2 L/s on nitro), so a lap lasts 30 s unless you refuel. The Reservetank part adds 10 L per level.
-- **Gas pump.** In about 45% of laps a pump opens on a free pad (the Nafteradar roof part raises the chance). Stand on the pad and it pours its 30 L in at 6 L/s. Ramming it hard (≥ 140 u/s) dents it; three hard hits blow it up.
+- **Gas pump** (from lap 6). A pump opens on a free pad in about 45% of laps (the Nafteradar roof part raises the chance; it's only offered once the pump exists). Stand on the pad and it pours its 30 L in at 6 L/s. Ramming it hard (≥ 140 u/s) dents it; three hard hits blow it up.
 - **Pit start.** Every lap starts in the garage below the arena. During the 3-2-1 countdown the car drives up the driveway, the gate shuts behind it, and you take over mid-slide at GO. Nothing spawns before GO.
 - **End of a lap.** When the tank is empty the lap ends: scrap within reach of your magnet is collected, you repair 20% of your hull, and the garage opens.
 - **Garage.** Eight slots (two gun mounts, roof, hood, front and rear bumper, boot, sides). Each slot holds one part that you can level up or swap. Five cards are for sale each visit; higher-tier cards (Lv 2/3 straight away) get more common in later laps. Lock a card to keep it for the next visit, reroll the rest for scrap, or repair 50% of your hull.
@@ -16,9 +16,19 @@ Drifting heats your weapons (up to +80% fire rate), ramming at speed wrecks cars
 
 ## What's on the field
 
-- **Enemies.** Rammers (line up and charge), gunners (roof turret, lead their shots) and fuel thieves (from lap 2: hook a hose onto you and drain up to 6 L each, 9 L per lap at most; wreck them to get a jerrycan with your fuel back).
+The run builds up slowly. Each new thing joins on its own lap and gets a "Nieuw:" line in the message history:
+
+| Lap | Joins |
+|---|---|
+| 1 | Rammers only: they line up and charge |
+| 2 | Shooters: roof turret, keep their distance and lead their shots |
+| 5 | Fuel thieves: hook a hose onto you and drain up to 6 L each (9 L per lap at most); wreck them to get a jerrycan with your fuel back. Also the first elite |
+| 6 | Gas pump: always opens on lap 6, after that in about 45% of laps |
+| 10 | Wrecking ball: a crane in the top-left corner sweeps a ball across the arena every 22–34 s, after a 3 s GEVAAR sign |
+
+On the lap a new enemy type joins, the first car out at GO is one of them. The laps are set in `UNLOCK` in `src/game.js`.
+
 - **Elites.** One every five laps, each with a special move: the Harvester (chained saw blades), Big Wheel (leaps and slams) and the Wrecker (tow hook that reels you in; nitro breaks free).
-- **Wrecking ball.** From lap 2 a crane in the top-left corner sweeps a ball across the arena every 22–34 s, after a 3 s GEVAAR sign and a red arc on the ground.
 - **Scenery.** Tyre piles (springy), hay bales, pallet piles and a radio tower (crashing into those costs hull), ramps (land on a car to crush it), traffic cones, oil slicks.
 
 ## Controls
@@ -88,6 +98,7 @@ Every function has a short comment above it that says what it does.
 - Car speed, grip and handling: `CARS` in `src/data.js`.
 - Part effects and prices: `PARTS` in `src/data.js`; weapon numbers per level in `WSTAT`.
 - Enemy health, speed and damage per lap: `ENEMY` in `src/data.js`.
+- When each enemy type, the pump and the crane join: `UNLOCK` in `src/game.js`.
 - Lap flow, fuel, pump, thieves and the crane: the constants near the top of each section in `src/game.js`.
 
 ## Testing

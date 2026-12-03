@@ -341,20 +341,26 @@ export function start(i, resuming) {
   G.towerPos = null; makeGround(); G.cam.x = G.P.x; G.cam.y = G.P.y;
   if (!resuming) nextWave();
 }
+// The run builds up slowly: lap 1 is rammers only, and each feature joins from its lap here.
+export const UNLOCK = { spit: 2, thief: 5, pump: 6, crane: 10 };
+/** Has this feature (a key of UNLOCK) joined the game by lap w? */
+export const unlocked = (k, w = G.wave) => w >= UNLOCK[k];
 /**
  * Start the next lap (or retry the same lap after quitting): full tank, new field, pit intro, spawn timers, banner.
  */
 export function nextWave() {
-  if (!G.retry) G.wave++; G.retry = false; G.lapScrap0 = G.scrap; G.stolen = 0; G.lapClock = 0; G.hoseCd = 0; G.filling = false; G.stuntScrap = 0; G.fuel = G.tank; G.pump = null; G.pumpNext = null; G.pumpT = Math.random() < G.S.pumpChance ? PUMP_FIRST : Infinity; G.cans = []; G.spawnT = 1.2; G.state = 'play'; G.startT = START_T; G.enemies = []; G.pend = []; G.ebul = []; makeObs(); // new field layout every lap (ramps only on some laps); pumps only show up some laps (S.pumpChance)
+  const again = G.retry; // retrying the same lap after quitting it
+  // the pump joins at UNLOCK.pump and always opens on that first lap; after that it is a G.S.pumpChance roll
+  if (!G.retry) G.wave++; G.retry = false; G.lapScrap0 = G.scrap; G.stolen = 0; G.lapClock = 0; G.hoseCd = 0; G.filling = false; G.stuntScrap = 0; G.fuel = G.tank; G.pump = null; G.pumpNext = null; G.pumpT = unlocked('pump') && (G.wave === UNLOCK.pump || Math.random() < G.S.pumpChance) ? PUMP_FIRST : Infinity; G.cans = []; G.spawnT = 1.2; G.state = 'play'; G.startT = START_T; G.enemies = []; G.pend = []; G.ebul = []; makeObs(); // new field layout every lap (ramps only on some laps); pumps only show up some laps (S.pumpChance)
   G.crane = { st: 'idle', t: rnd(16, 26), side: G.crane ? G.crane.side : 0, a: CRANE.rest[G.crane ? G.crane.side : 0], R: 900, hit: new Set() };
   Object.assign(G.P, { x: GATE.x, y: GATE.y0, a: -Math.PI / 2, vx: 0, vy: 0, z: 0, vz: 0, air: false, intro: true, iy: GATE.y0, ix: GATE.x, iwl: null, stun: 0 }); G.gateV = 1; G.cam.x = GATE.x; G.cam.y = AH + 420;
   const elite = G.wave % 5 === 0 ? ELITES[(G.wave / 5 - 1) % ELITES.length] : null;
   G.banner = { s: ['lap', { n: G.wave }], elite, sub: elite ? ['eliteSub', { name: L().elites[elite][0], hint: L().elites[elite][1] }] : ['tankFull', { l: G.tank }], id: Math.random() };
-  // each enemy type gets a line in the banner the lap it first shows up
-  if (G.wave === 1) G.banner.elite = 'rust';
-  if (G.wave === 2) Object.assign(G.banner, { elite: 'thief', sub: ['thiefIntro'] });
-  if (G.wave === 3) Object.assign(G.banner, { elite: 'spit', sub: ['spitIntro'] });
+  // everything new gets a line in the message history the lap it first shows up
+  if (!again) for (const [k, w] of Object.entries(UNLOCK)) if (G.wave === w) logMsg(t(k + 'Intro'), '#ffc23d');
   G.eliteDue = elite; // queued at GO, like every other spawn
+  // on the lap a new enemy type joins, the first car at GO is one of them
+  G.newDue = ['spit', 'thief'].find(k => G.wave === UNLOCK[k]) || null;
   // gentle start: 1 car on lap 1, slowly more after that
   G.openers = Math.min(5, Math.floor((G.wave - 1) / 2)); // lap 2–3: 1, 4–5: 1–2, ... // the lap's first wreckers are queued at GO
   G.on.play && G.on.play();
@@ -555,7 +561,7 @@ export const descOf = it => {
 /** Scrap price of a 50% repair in the garage on this lap. */
 export const repairCost = () => Math.round(8 * priceScale()) + G.wave;
 /** Can this part still be offered (not at its max level yet)? */
-const canOffer = it => lvlOf(it) < PART[it.id].max;
+const canOffer = it => lvlOf(it) < PART[it.id].max && (it.id !== 'radar' || G.wave >= UNLOCK.pump - 1); // no pump radar before the pump exists
 const OFFER = 5;
 // Locked cards survive rerolls and stay in the garage for the next lap.
 function roll() {
@@ -748,7 +754,7 @@ export const CRANE = { x: -150, y: -150, ball: 38, warn: 3, swing: 2.4, rest: [-
 function craneStep(dt, live) {
   const C = G.crane, P = G.P;
   if (C.st === 'idle') {
-    if (!live || G.wave < 2) return;
+    if (!live || !unlocked('crane')) return;
     C.t -= dt; if (C.t > 0) return;
     // aim the sweep at the player's distance from the pivot, with a little slop
     C.R = clamp(Math.hypot(P.x - CRANE.x, P.y - CRANE.y) + rnd(-90, 90), 420, 1560);
@@ -1057,7 +1063,7 @@ export function update(dt) {
   if (G.state !== 'play') return;
   const P = G.P, S = G.S, W = G.W, CD = G.CD, drift = G.drift;
   fadeMarks(dt); if (G.cones) coneStep(dt); gateStep(dt);
-  if (G.startT > 0) { G.startT = G.startT - dt < 1e-6 ? 0 : G.startT - dt; if (G.startT === 0) { for (let i = 0; i < (G.openers || 0); i++) queue('rust'); G.openers = 0; if (G.eliteDue) { queue(G.eliteDue); G.eliteDue = null } } }
+  if (G.startT > 0) { G.startT = G.startT - dt < 1e-6 ? 0 : G.startT - dt; if (G.startT === 0) { if (G.newDue) { queue(G.newDue); G.newDue = null } for (let i = 0; i < (G.openers || 0); i++) queue('rust'); G.openers = 0; if (G.eliteDue) { queue(G.eliteDue); G.eliteDue = null } } }
   const live = G.startT <= 0; // nothing spawns, moves in or shoots until the countdown says GO
   G.siphon = false;
 
@@ -1137,7 +1143,7 @@ export function update(dt) {
     const gm = 1 + Math.max(0, G.wave - 2.5) * .4, n = Math.floor(gm) + (Math.random() < gm % 1 ? 1 : 0), cap = Math.min(72, 2 + G.wave * 4);
     for (let i = 0; i < n && G.enemies.length + G.pend.length < cap; i++) {
       const r = Math.random();
-      queue(G.wave >= 2 && r > .85 ? 'thief' : G.wave >= 3 && r < (G.wave === 3 ? .2 : .35) ? 'spit' : 'rust'); // three kinds for now: rammers, gunners, fuel thieves
+      queue(unlocked('thief') && r > .85 ? 'thief' : unlocked('spit') && r < (G.wave === UNLOCK.spit ? .2 : .35) ? 'spit' : 'rust'); // rammers, gunners (UNLOCK.spit) and fuel thieves (UNLOCK.thief)
     }
   }
   if (live) for (const s of G.pend) {
